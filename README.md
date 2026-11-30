@@ -26,7 +26,7 @@ FDE 已从少数公司的组织实践扩展为企业 AI 和数字化转型的重
 - **即将进入客户现场** · 从[第二章 · 现场问题发现](https://yeasy.gitbook.io/forward_deployed_engineering_guide/di-yi-bu-fen-ru-men-pian-li-jie-fde/02_discovery)开始。选一条业务流程，记录现状与约束，写出第一轮试点要验证的假设。
 - **准备将试点转入生产** · 从[用户上线与运营切换](https://yeasy.gitbook.io/forward_deployed_engineering_guide/di-san-bu-fen-sheng-chan-pian-ai-yuan-sheng-xi-tong/11_production/11.4_launch)开始，制定分批切换计划，用[交付证据包模板](appendix/templates.md)检查数据、安全、LLMOps 和运维证据，以及回滚和接管的条件与负责人。
 
-想完整演练一次交付，可以用[综合实战](appendix/capstone.md)中的制造案例，从现场调研做起，交付一份可供客户接管评审的证据包。
+想完整演练一次交付，可以用[综合实战](appendix/capstone.md)中的制造案例，从现场调研做起，交付一份可供客户接管评审的证据包。可从[交付证据包模板](appendix/templates.md)填写基线和现场约束，最后用[硬失败条件](appendix/capstone.md#硬失败条件)检查接管结果。
 
 <details>
 
