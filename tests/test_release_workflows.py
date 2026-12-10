@@ -106,20 +106,45 @@ class ReleaseWorkflowTests(unittest.TestCase):
             lines = text.splitlines()
             for number, line in enumerate(lines, 1):
                 match = re.search(r"\buses:\s*([^\s#]+)(?:\s+#\s*(\S+))?", line)
-                if match and (not FULL_SHA.fullmatch(match.group(1)) or not (match.group(2) or "").startswith("v")):
-                    failures.append(f"{name}:{number}:{line.strip()}")
+                if match:
+                    action, version = match.groups()
+                    shared_automerge = (
+                        name == "dependabot-automerge.yml"
+                        and action.startswith("yeasy/AgentGo/.github/actions/dependency-automerge@")
+                    )
+                    if not FULL_SHA.fullmatch(action) or (
+                        not shared_automerge and not (version or "").startswith("v")
+                    ):
+                        failures.append(f"{name}:{number}:{line.strip()}")
                 if "uses: actions/checkout@" in line:
                     self.assertIn("persist-credentials: false", "\n".join(lines[number - 1 : number + 8]))
         self.assertEqual(failures, [])
+
+    def test_shared_dependency_merge_requires_successful_checks(self):
+        text = self.text("dependabot-automerge.yml")
+        self.assertRegex(
+            text, r"yeasy/AgentGo/\.github/actions/dependency-automerge@[0-9a-f]{40}"
+        )
+        self.assertIn("required-checks: '[\"check-commit-identity\",\"build\"]'", text)
+        self.assertIn("github.event.workflow_run.event == 'pull_request'", text)
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", text)
+        self.assertIn("inputs.dry_run", text)
+        self.assertIn("default: true", text)
+
+    def test_printed_contents_keep_nested_sections(self):
+        output = (ROOT / "book.yaml").read_text(encoding="utf-8").split("\noutput:\n", 1)[1]
+        self.assertRegex(output, r"(?m)^  toc: true$")
+        self.assertRegex(output, r"(?m)^  toc_max_depth: 0$")
 
     def test_publication_builds_are_read_only_complete_and_fail_closed(self):
         for name in PUBLICATION:
             text = self.text(name)
             build = job_text(text, "build")
             self.assertIn("permissions:\n      contents: read", build, name)
+            install_channel = '"$MDPRESS_CHANNEL"' if name == "ci.yaml" else "locked"
+            self.assertIn(f"bash tools/install-mdpress-ci.sh {install_channel}", build, name)
             for marker in (
                 "python3 -m unittest discover",
-                "checksums.txt",
                 "PANDOC_SHA256",
                 "sha256sum -c -",
                 "npm ci --prefix tools/mermaid --ignore-scripts",

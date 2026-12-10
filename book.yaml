@@ -27,7 +27,8 @@ output:
     - pdf
     - epub
   toc: true
-  toc_max_depth: 3
+  # Keep the detailed printed contents when SUMMARY folders add nesting.
+  toc_max_depth: 0
   cover: true
   header: true
   footer: true
