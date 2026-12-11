@@ -67,9 +67,8 @@ FDE 已从少数公司的组织实践扩展为企业 AI 和数字化转型的重
 在仓库根目录安装并运行 [mdPress](https://github.com/yeasy/mdPress)，启动本地预览。
 
 ```bash
-brew tap yeasy/tap
-brew install mdpress
-mdpress serve .
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve .
 ```
 
 检查 Markdown 链接与代码块围栏，并构建静态站点、PDF 和 ePub。
