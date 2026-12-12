@@ -2,7 +2,7 @@
 
 从发现客户现场的问题，到交付可运维、可接管的生产系统。
 
-**[在 GitBook 阅读第一章](https://yeasy.gitbook.io/forward_deployed_engineering_guide/di-yi-bu-fen-ru-men-pian-li-jie-fde/01_role)**
+**[在线阅读](https://baohua.ai/books/forward_deployed_engineering_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/forward_deployed_engineering_guide/di-yi-bu-fen-ru-men-pian-li-jie-fde/01_role)
 
 [全书目录（GitHub）](https://github.com/yeasy/forward_deployed_engineering_guide/blob/main/SUMMARY.md) · [正式 PDF 和单文件 HTML（发布页）](https://github.com/yeasy/forward_deployed_engineering_guide/releases/latest)
 
@@ -67,9 +67,8 @@ FDE 已从少数公司的组织实践扩展为企业 AI 和数字化转型的重
 在仓库根目录安装并运行 [mdPress](https://github.com/yeasy/mdPress)，启动本地预览。
 
 ```bash
-brew tap yeasy/tap
-brew install mdpress
-mdpress serve .
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve .
 ```
 
 检查 Markdown 链接与代码块围栏，并构建静态站点、PDF 和 ePub。
