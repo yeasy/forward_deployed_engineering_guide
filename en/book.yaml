@@ -1,0 +1,30 @@
+book:
+  title: "Forward Deployed Engineering Guide"
+  subtitle: "From field discovery to production AI systems"
+  author: "Baohua Yang"
+  language: "en-US"
+  description: "How to identify problems on site and deliver production systems that customers can run themselves."
+
+style:
+  theme: "technical"
+  page_size: "A4"
+  code_theme: "github"
+  line_height: 1.6
+  margin:
+    top: 25
+    bottom: 25
+    left: 22
+    right: 22
+
+output:
+  formats:
+    - site
+    - pdf
+    - epub
+  toc: true
+  toc_chapter_numbers: false
+  toc_max_depth: 0
+  cover: true
+  header: true
+  footer: true
+  generate_bookmarks: true

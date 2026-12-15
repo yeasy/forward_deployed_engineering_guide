@@ -1,0 +1,105 @@
+# Forward Deployed Engineering Guide
+
+How to identify problems on site and deliver production systems that customers can run themselves.
+
+**[Read online](https://baohua.ai/books/forward_deployed_engineering_guide/en/)** · [Chinese edition](https://baohua.ai/books/forward_deployed_engineering_guide/) · [GitBook (Chinese)](https://yeasy.gitbook.io/forward_deployed_engineering_guide/di-yi-bu-fen-ru-men-pian-li-jie-fde/01_role)
+
+[Contents on GitHub](https://github.com/yeasy/forward_deployed_engineering_guide/blob/main/en/SUMMARY.md) · [PDF and HTML releases (Chinese)](https://github.com/yeasy/forward_deployed_engineering_guide/releases/latest)
+
+<a href="https://baohua.ai/"><img src="../cover.jpg" width="210" alt="Cover of Forward Deployed Engineering Guide"></a>
+
+## About This Book
+
+In forward deployed engineering (FDE), engineers work alongside customers to solve operational problems with software, data, and AI. Their role extends beyond presales support, contracted implementation, or a one-time consulting engagement. They start with a loosely defined problem and deliver a production system the customer can run, monitor, govern, and improve.
+
+FDE has grown from an organizational practice at a handful of companies into a major delivery model for enterprise AI and digital transformation:
+
+- Palantir’s FDE practice brought the role to the industry’s attention. Its Foundry documentation also covers [AI FDE](https://www.palantir.com/docs/foundry/ai-fde/overview).
+- OpenAI launched the [OpenAI Deployment Company](https://openai.com/index/openai-launches-the-deployment-company/), emphasizing the role of embedded engineers in identifying high-impact use cases and redesigning critical workflows.
+- Accenture and Microsoft established an [FDE practice](https://newsroom.accenture.com/news/2026/accenture-launches-microsoft-forward-deployed-engineering-practice-to-help-organizations-scale-ai-across-the-enterprise) to help enterprises scale AI.
+
+This book is for engineers, technical leads, product managers, solutions architects, platform engineers, AI application developers, and enterprise digital transformation leaders who want a systematic understanding of FDE.
+
+## Where to Start
+
+- **New to FDE** · Start with [Chapter 1 · The Scope of the FDE Role](01_role/README.md) to understand how FDE, presales, solutions architects, and platform teams divide responsibilities.
+- **About to start working on-site with a customer** · Start with [Chapter 2 · Problem Discovery in the Field](02_discovery/README.md). Choose one business process, document its current state and constraints, and write down the hypotheses the first pilot will test.
+- **Preparing to move a pilot into production** · Start with [User Rollout and Operational Cutover](11_production/11.4_launch.md) and plan a phased cutover. Use the [Delivery Evidence Package Templates](appendix/templates.md) to review the evidence for data, security, LLMOps, and operations, along with the conditions for rollback and handover and who is responsible for each.
+
+The manufacturing case in the [Capstone Project](appendix/capstone.md) covers a complete delivery cycle, from field research to handoff. Use the [Delivery Evidence Package Templates](appendix/templates.md) to record baseline performance and operating constraints. Assemble the evidence the customer needs to assess readiness, then check the result against the [Automatic Failure Criteria](appendix/capstone.md#automatic-failure-criteria).
+
+<details>
+
+<summary>Reading paths by role</summary>
+
+- **Forward deployed engineers and solutions engineers** · Read from [The Scope of the FDE Role](01_role/README.md) through Chapter 4 to document field findings, make architectural decisions, and develop a delivery plan. Then read Chapters 7–8 and 10–12 and use the appendix templates to prepare evidence for launch.
+- **Platform and DevOps engineers** · Start with [Cloud-Native Runtime Infrastructure](05_cloud_native/README.md). Read Chapters 5–6, 8, and 12–13 in order to plan how to promote the same artifact across environments, roll it back, and operate it.
+- **AI application engineers** · Start with [Connecting Data Sources and Defining Data Contracts](07_data/7.1_contract.md). Then read Chapters 8–12 and 16 to define data access permissions, evaluation thresholds, and conditions for human takeover in a RAG system or agent.
+- **Technical and product leads** · Read [The Scope of the FDE Role](01_role/README.md) and [Delivery Cadence and Team Collaboration](04_delivery/README.md) first. Then use Chapters 11–12 and 14–16 and the appendix templates to clarify delivery responsibilities, define handover criteria, and identify opportunities to turn project work into product features.
+
+</details>
+
+## Book Structure
+
+- **Introduction · Understanding FDE (Chapters 1–4)** · Read [The Scope of the FDE Role](01_role/README.md) first, then explore problem discovery in the field, architectural trade-offs, and collaboration during delivery.
+- **Engineering · Cloud-Native Systems and Automated Delivery (Chapters 5–8)** · Start with [Cloud-Native Runtime Infrastructure](05_cloud_native/README.md) to learn about Kubernetes, GitOps, infrastructure as code, data integration, security, and compliance.
+- **Production · AI-Native Systems (Chapters 9–12)** · Start with [AI-Native FDE](09_ai_native/README.md) to learn how to integrate LLMs, RAG, and agents into business workflows and use evaluation and observability to support launch and field operations.
+- **Practice · Scaling and Industry Deployments (Chapters 13–16)** · Start with [The Tooling Ecosystem and Platform Development](13_tooling/README.md). Cases from finance, manufacturing, healthcare, and other industries illustrate how platforms and organizations enable teams to reuse delivery capabilities.
+
+The appendices include a [Glossary](appendix/glossary.md), [References](appendix/references.md), a [Tool Index](appendix/tools.md), a [Delivery Evidence Package Templates](appendix/templates.md), a [Capstone Project](appendix/capstone.md), the [Chapter 14 Claim Ledger](appendix/claim_ledger.md), and a [Verification Checklist for Rapidly Changing Facts](appendix/volatile_facts.md).
+
+## Further Reading
+
+- **Containers, images, and Kubernetes** · [Docker: From Fundamentals to Practice](https://yeasy.gitbook.io/docker_practice/)
+- **Task decomposition, prompt design, and evaluation** · [Prompt Engineering Guide for Large Language Models](https://yeasy.gitbook.io/prompt_engineering_guide/)
+- **RAG, memory, and context management** · [The Definitive Guide to Context Engineering for Large Language Models](https://yeasy.gitbook.io/context_engineering_guide/)
+- **Agent runtimes, tool layers, and observability** · [Agent Harness Engineering Guide](https://yeasy.gitbook.io/harness_engineering_guide/)
+- **Prompt injection, data leaks, and AI governance** · [The Definitive Guide to Large Language Model Security](https://yeasy.gitbook.io/ai_security_guide/)
+
+## Feedback and Contributions
+
+Report errors or suggest improvements through [GitHub Issues](https://github.com/yeasy/forward_deployed_engineering_guide/issues), or [submit a pull request](https://github.com/yeasy/forward_deployed_engineering_guide/pulls).
+
+<details>
+
+<summary>Local preview and builds</summary>
+
+From the repository root, install and run [mdPress](https://github.com/yeasy/mdPress) to start a local preview.
+
+```bash
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve .
+```
+
+Check Markdown links and code fences, then build the static site, PDF, and ePub.
+
+```bash
+python3 check_project_rules.py
+mdpress build --format site,pdf,epub .
+```
+
+Building a single-file HTML edition for offline reading requires Pandoc 3.5, Chrome, and Node.js. Set `CHROME_BIN` to the path of the Chrome executable on your machine.
+
+```bash
+PUPPETEER_SKIP_DOWNLOAD=true npm ci --prefix tools/mermaid --ignore-scripts
+export PATH="$PWD/tools/mermaid/node_modules/.bin:$PATH"
+export CHROME_BIN="/path/to/chrome"
+python3 tools/render_mermaid.py --book-dir . --svg-out /tmp/fde-mermaid --strict
+python3 tools/build_html_reader.py --book-dir . --title "Forward Deployed Engineering Guide" \
+  --svg-dir /tmp/fde-mermaid --out forward_deployed_engineering_guide.html --strict
+```
+
+</details>
+
+<details>
+
+<summary>Preview editions, continuous integration, and releases</summary>
+
+The preview edition tracks changes to the default branch. It includes a [PDF](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide.pdf), [single-file HTML](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide.html), and [SHA256SUMS](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/SHA256SUMS). Official releases also include build provenance attestations.
+
+- `CI` runs tests and project checks on pushes to `main`, on pull requests, and when triggered manually. It also builds and verifies the PDF, single-file HTML, and checksums.
+- `Update Preview Publications` builds and verifies the PDF, HTML, and checksums in a read-only job. A separate job publishes them to `preview-pdf`.
+- `Auto Release` builds the PDF, HTML, and checksums when a `v*` tag is pushed. A separate job generates build provenance attestations and publishes the release to GitHub Releases. Manual runs produce only verified build artifacts.
+- `Dependabot auto-merge` enables automatic merging only for low-risk patch and minor version updates to GitHub Actions. The target branch must have required checks configured.
+
+</details>
