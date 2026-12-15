@@ -6,7 +6,7 @@
 
 [全书目录（GitHub）](https://github.com/yeasy/forward_deployed_engineering_guide/blob/main/SUMMARY.md) · [正式 PDF 和单文件 HTML（发布页）](https://github.com/yeasy/forward_deployed_engineering_guide/releases/latest)
 
-<img src="cover.png" width="210" alt="前线部署工程实践指南封面">
+<a href="https://baohua.ai/"><img src="cover.jpg" width="210" alt="前线部署工程实践指南封面"></a>
 
 ## 关于本书
 

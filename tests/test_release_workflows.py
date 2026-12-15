@@ -143,6 +143,12 @@ class ReleaseWorkflowTests(unittest.TestCase):
             self.assertIn("permissions:\n      contents: read", build, name)
             install_channel = '"$MDPRESS_CHANNEL"' if name == "ci.yaml" else "locked"
             self.assertIn(f"bash tools/install-mdpress-ci.sh {install_channel}", build, name)
+            self.assertIn("python3-pikepdf", text, name)
+            self.assertRegex(
+                text,
+                r'--output ("?dist/\S+\.pdf"?)\s+/usr/bin/python3 tools/apply_cover\.py \1\s',
+                f"{name}: apply the linked cover to the built PDF before verification",
+            )
             for marker in (
                 "python3 -m unittest discover",
                 "PANDOC_SHA256",
