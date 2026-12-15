@@ -4,7 +4,7 @@ How to identify problems on site and deliver production systems that customers c
 
 **[Read online](https://baohua.ai/books/forward_deployed_engineering_guide/en/)** · [Chinese edition](https://baohua.ai/books/forward_deployed_engineering_guide/) · [GitBook (Chinese)](https://yeasy.gitbook.io/forward_deployed_engineering_guide/di-yi-bu-fen-ru-men-pian-li-jie-fde/01_role)
 
-[Contents on GitHub](https://github.com/yeasy/forward_deployed_engineering_guide/blob/main/en/SUMMARY.md) · [PDF and HTML releases (Chinese)](https://github.com/yeasy/forward_deployed_engineering_guide/releases/latest)
+[Contents on GitHub](https://github.com/yeasy/forward_deployed_engineering_guide/blob/main/en/SUMMARY.md) · [Download PDF](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide-en.pdf)
 
 <a href="https://baohua.ai/"><img src="cover.png" width="210" alt="Cover of Forward Deployed Engineering Guide"></a>
 
@@ -95,7 +95,7 @@ python3 tools/build_html_reader.py --book-dir . --title "Forward Deployed Engine
 
 <summary>Preview editions, continuous integration, and releases</summary>
 
-The preview edition tracks changes to the default branch. It includes a [PDF](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide.pdf), [single-file HTML](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide.html), and [SHA256SUMS](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/SHA256SUMS). Official releases also include build provenance attestations.
+The preview edition tracks changes to the default branch. It includes a [PDF](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide-en.pdf), [single-file HTML](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide.html), and [SHA256SUMS](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/SHA256SUMS). Official releases also include build provenance attestations.
 
 - `CI` runs tests and project checks on pushes to `main`, on pull requests, and when triggered manually. It also builds and verifies the PDF, single-file HTML, and checksums.
 - `Update Preview Publications` builds and verifies the PDF, HTML, and checksums in a read-only job. A separate job publishes them to `preview-pdf`.
