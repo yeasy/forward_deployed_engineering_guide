@@ -6,7 +6,7 @@ How to identify problems on site and deliver production systems that customers c
 
 [Contents on GitHub](https://github.com/yeasy/forward_deployed_engineering_guide/blob/main/en/SUMMARY.md) · [PDF and HTML releases (Chinese)](https://github.com/yeasy/forward_deployed_engineering_guide/releases/latest)
 
-<a href="https://baohua.ai/"><img src="../cover.jpg" width="210" alt="Cover of Forward Deployed Engineering Guide"></a>
+<a href="https://baohua.ai/"><img src="cover.png" width="210" alt="Cover of Forward Deployed Engineering Guide"></a>
 
 ## About This Book
 
