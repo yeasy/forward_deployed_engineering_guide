@@ -11,7 +11,7 @@ These references are grouped by topic, with priority given to foundational sourc
 5. [Palantir Ontology Overview](https://www.palantir.com/docs/foundry/ontology/overview)
 6. [Accenture and Microsoft FDE Practice Announcement](https://newsroom.accenture.com/news/2026/accenture-launches-microsoft-forward-deployed-engineering-practice-to-help-organizations-scale-ai-across-the-enterprise)
 7. [a16z Services-Led Growth](https://a16z.com/services-led-growth/)
-8. [Docker: From Basics to Practice](https://yeasy.gitbook.io/docker_practice/)
+8. [Docker Practice](https://baohua.ai/books/docker_practice/en/)
 9. [Beijing Municipal Measures to Accelerate Agent-Led Development (Jing Fa Gai [2026] No. 1185)](https://www.beijing.gov.cn/zhengce/zhengcefagui/202607/t20260723_4781085.html)
 
 ### Product Discovery, Workflows, and Delivery Management

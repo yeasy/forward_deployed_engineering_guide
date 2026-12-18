@@ -50,11 +50,11 @@ FDE 已从少数公司的组织实践扩展为企业 AI 和数字化转型的重
 
 ## 延伸阅读
 
-- **容器、镜像和 Kubernetes** · [Docker 从入门到实践](https://yeasy.gitbook.io/docker_practice/)
-- **任务拆解、提示词设计和评测** · [大模型提示词工程指南](https://yeasy.gitbook.io/prompt_engineering_guide/)
-- **RAG、记忆与上下文管理** · [大模型上下文工程权威指南](https://yeasy.gitbook.io/context_engineering_guide/)
-- **Agent 运行时、工具层和可观测性** · [智能体 Harness 工程指南](https://yeasy.gitbook.io/harness_engineering_guide/)
-- **提示注入、数据泄露和 AI 治理** · [大模型安全权威指南](https://yeasy.gitbook.io/ai_security_guide/)
+- **容器、镜像和 Kubernetes** · [Docker 从入门到实践](https://baohua.ai/books/docker_practice/)
+- **任务拆解、提示词设计和评测** · [大模型提示词工程指南](https://baohua.ai/books/prompt_engineering_guide/)
+- **RAG、记忆与上下文管理** · [大模型上下文工程权威指南](https://baohua.ai/books/context_engineering_guide/)
+- **Agent 运行时、工具层和可观测性** · [智能体 Harness 工程指南](https://baohua.ai/books/harness_engineering_guide/)
+- **提示注入、数据泄露和 AI 治理** · [大模型安全权威指南](https://baohua.ai/books/ai_security_guide/)
 
 ## 反馈与贡献
 

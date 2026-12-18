@@ -50,11 +50,11 @@ The appendices include a [Glossary](appendix/glossary.md), [References](appendix
 
 ## Further Reading
 
-- **Containers, images, and Kubernetes** · [Docker: From Fundamentals to Practice](https://yeasy.gitbook.io/docker_practice/)
-- **Task decomposition, prompt design, and evaluation** · [Prompt Engineering Guide for Large Language Models](https://yeasy.gitbook.io/prompt_engineering_guide/)
-- **RAG, memory, and context management** · [The Definitive Guide to Context Engineering for Large Language Models](https://yeasy.gitbook.io/context_engineering_guide/)
-- **Agent runtimes, tool layers, and observability** · [Agent Harness Engineering Guide](https://yeasy.gitbook.io/harness_engineering_guide/)
-- **Prompt injection, data leaks, and AI governance** · [The Definitive Guide to Large Language Model Security](https://yeasy.gitbook.io/ai_security_guide/)
+- **Containers, images, and Kubernetes** · [Docker Practice](https://baohua.ai/books/docker_practice/en/)
+- **Task decomposition, prompt design, and evaluation** · [Prompt Engineering Guide](https://baohua.ai/books/prompt_engineering_guide/en/)
+- **RAG, memory, and context management** · [Context Engineering Guide](https://baohua.ai/books/context_engineering_guide/en/)
+- **Agent runtimes, tool layers, and observability** · [Harness Engineering Guide](https://baohua.ai/books/harness_engineering_guide/en/)
+- **Prompt injection, data leaks, and AI governance** · [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/)
 
 ## Feedback and Contributions
 
