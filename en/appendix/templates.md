@@ -107,7 +107,7 @@ When launching an AI feature, manage prompts, models, retrieval, tools, evaluati
 | Prompt | prompt_id, version, owner, intended scenarios, prohibited uses, change history | Prompt diff, evaluation report, rollback version |
 | Model routing | provider, model_id, region, project/API key boundaries, fallback, rate limits | Routing configuration, provider quotas, degradation drill |
 | RAG index | index_id, source owner, ACL fields, refresh SLA, retention/deletion policy | Index contract, access filtering tests, plan to roll back to the previous index |
-| Tool calls | tool_id, permission scope, idempotency key, approval requirements, compensating actions | Tool schema, negative tests for unauthorized access, approval records for write operations |
+| Tool calls | tool_id, owner, environment, action category, side effects, outbound data transfers, authorized principals and permission scope, approval requirements, idempotency key, compensating actions, conditions for disabling the tool | Tool schema, negative tests for unauthorized access, approval records for write operations |
 | Evaluation set | eval_set_id, sample sources, scenarios covered, scoring function, failure handling | Baseline report, regression thresholds, manually scored samples |
 | Trace | trace schema, sensitivity level, sampling rate, retention period, roles with access | Masked examples, query permissions, deletion procedure |
 | Cost budget | Token limit, budget by tenant/feature, hard cap, degradation strategy | Cost dashboard, budget alerts, billing reconciliation procedure |
@@ -120,7 +120,7 @@ Recipients must be able to verify release and security evidence independently. A
 | --- | --- | --- |
 | Release Manifest | release_id, artifact digest, source revision, builder, SBOM/ML-BOM, provenance, test report, eval set, approvals, rollback version | Verify that the digest, signature, provenance subject, builder/source/buildType, tests, and approvals all match |
 | Promotion Record | Environment, candidate version, admission gates, change window, metrics to monitor, rollback owner, pause criteria | Confirm that rehearsals covered the rollout scope, observation window, and rollback procedure |
-| Threat-to-Acceptance Card | Threat, attack path, affected assets, controls, test evidence, residual risk | Every open risk must have an expiration date, compensating controls, and a risk acceptor |
+| Threat-to-Acceptance Card | `threat_id`, asset, trust boundary, abuse scenario (including the attack path), controls, negative test, expected denial/degradation/logging behavior, evidence path, owner, residual risk decision | Every open risk must have an expiration date, compensating controls, and a risk acceptor |
 | Residual Risk Register | risk_id, impact, likelihood, compensating controls, risk acceptor, expiration date, review triggers | Block production release for any risk that lacks an owner, expiration date, or review trigger |
 | Compliance Evidence Manifest | Regulatory/contractual clauses, evidence paths, owner, update frequency, scope, gaps | Verify that the team can locate evidence before an audit and avoid applying old evidence to a new scope |
 

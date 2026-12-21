@@ -4,6 +4,18 @@ This capstone brings together the skills covered throughout the book in a single
 
 The following constraints apply throughout the scenario. The first release provides only traceable recommendations. Changes are written back only after a scheduler approves them. Client data may be processed only in approved environments. Rules governing high-value customers, manually locked orders, and safety stock are hard constraints. Any automated write requires separate approval. Reviewers should cross-check the same set of requirements, samples, architecture decisions, evaluation results, release records, and operational evidence for consistency across stages.
 
+## Data and How to Check Your Results
+
+The [accompanying data](https://github.com/yeasy/forward_deployed_engineering_guide/tree/main/examples/capstone) is synthetic. It contains 458 orders, 112 exception messages, and 103 rescheduling decisions from three plants, covering a four-week baseline and a two-week pilot. It includes problems common in real deployments: missing fields, plants in different time zones, conflicting status in ERP and MES, and duplicate messages.
+
+1. **Get the data.** Clone the book's repository and open `examples/capstone/`. Read the field descriptions in `README.en.md`, but leave the script for later.
+2. **Set the definitions.** Write down the deduplication key, time zone conversions, status rules, and the denominator for each ratio before you calculate anything.
+3. **Calculate.** Produce the five baseline metrics in CAP-02 by plant and exception type, then write the thresholds for CAP-03.
+4. **Compare.** Run `python3 examples/capstone/baseline.py` and trace any difference to a specific definition.
+5. **Check your answer.** Use the [worked answer](capstone_answer.md) to review your baseline, data contract, and acceptance decision.
+
+The order numbers and durations in the [Delivery Evidence Package Templates](templates.md) only show how to fill in the forms. They do not come from this data.
+
 ## Scoring Rules
 
 The project is worth 100 points, with 10 points for each of 10 deliverable categories. Scores count only if none of the automatic failure conditions apply. Each deliverable must be complete, provide verifiable evidence, define clear boundaries, and give the owner enough information to act. Document titles alone and empty templates earn no points.
@@ -22,7 +34,7 @@ Submit an interview plan, an on-site process map, a table distinguishing facts, 
 
 ### CAP-02 Baseline and Domain Language Package (10 Points)
 
-Submit a common glossary, an order state machine, key events, system boundaries, and a baseline that reviewers can recalculate. At a minimum, the baseline must cover the volume of orders with exceptions, manual handling time, recommendation acceptance rate, risk of erroneous changes, and missing data rate. Specify the measurement window, denominators, exclusions, and time zone. When business definitions and system fields disagree, record who owns the decision. Do not use averages to obscure differences across plants or order types.
+Submit a common glossary, an order state machine, key events, system boundaries, and a baseline that reviewers can recalculate. At a minimum, the baseline must cover the volume of orders with exceptions, manual handling time, recommendation acceptance rate, risk of erroneous changes, and missing data rate. Specify the measurement window, denominators, exclusions, and time zone. You can calculate all five metrics from the accompanying data. When business definitions and system fields disagree, record who owns the decision. Do not use averages to obscure differences across plants or order types.
 
 <!-- capstone-stage: framing -->
 

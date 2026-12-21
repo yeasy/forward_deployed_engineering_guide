@@ -26,7 +26,7 @@ This book is for engineers, technical leads, product managers, solutions archite
 - **About to start working on-site with a customer** · Start with [Chapter 2 · Problem Discovery in the Field](02_discovery/README.md). Choose one business process, document its current state and constraints, and write down the hypotheses the first pilot will test.
 - **Preparing to move a pilot into production** · Start with [User Rollout and Operational Cutover](11_production/11.4_launch.md) and plan a phased cutover. Use the [Delivery Evidence Package Templates](appendix/templates.md) to review the evidence for data, security, LLMOps, and operations, along with the conditions for rollback and handover and who is responsible for each.
 
-The manufacturing case in the [Capstone Project](appendix/capstone.md) covers a complete delivery cycle, from field research to handoff. Use the [Delivery Evidence Package Templates](appendix/templates.md) to record baseline performance and operating constraints. Assemble the evidence the customer needs to assess readiness, then check the result against the [Automatic Failure Criteria](appendix/capstone.md#automatic-failure-criteria).
+The manufacturing case in the [Capstone Project](appendix/capstone.md) covers a complete delivery cycle, from field research to handoff. It comes with [synthetic data and a script](https://github.com/yeasy/forward_deployed_engineering_guide/tree/main/examples/capstone). After calculating your baseline, use the [worked answer](appendix/capstone_answer.md) to check your numbers, data contract, and acceptance decision. Use the [Delivery Evidence Package Templates](appendix/templates.md) to record baseline performance and operating constraints. Assemble the evidence the customer needs to assess readiness, then check the result against the [Automatic Failure Criteria](appendix/capstone.md#automatic-failure-criteria).
 
 <details>
 
@@ -46,7 +46,7 @@ The manufacturing case in the [Capstone Project](appendix/capstone.md) covers a 
 - **Production · AI-Native Systems (Chapters 9–12)** · Start with [AI-Native FDE](09_ai_native/README.md) to learn how to integrate LLMs, RAG, and agents into business workflows and use evaluation and observability to support launch and field operations.
 - **Practice · Scaling and Industry Deployments (Chapters 13–16)** · Start with [The Tooling Ecosystem and Platform Development](13_tooling/README.md). Cases from finance, manufacturing, healthcare, and other industries illustrate how platforms and organizations enable teams to reuse delivery capabilities.
 
-The appendices include a [Glossary](appendix/glossary.md), [References](appendix/references.md), a [Tool Index](appendix/tools.md), a [Delivery Evidence Package Templates](appendix/templates.md), a [Capstone Project](appendix/capstone.md), the [Chapter 14 Claim Ledger](appendix/claim_ledger.md), and a [Verification Checklist for Rapidly Changing Facts](appendix/volatile_facts.md).
+The appendices include a [Glossary](appendix/glossary.md), [References](appendix/references.md), a [Tool Index](appendix/tools.md), a [Delivery Evidence Package Templates](appendix/templates.md), a [Capstone Project](appendix/capstone.md) with a [worked answer](appendix/capstone_answer.md), the [Chapter 14 Claim Ledger](appendix/claim_ledger.md), and a [Verification Checklist for Rapidly Changing Facts](appendix/volatile_facts.md).
 
 ## Further Reading
 

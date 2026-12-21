@@ -1,12 +1,12 @@
 ## 6.6 Chapter Summary
 
-An automated delivery pipeline encodes engineering judgment in a chain of evidence. Continuous integration provides fast feedback. Continuous delivery turns verified code into artifacts ready to deploy at any time. GitOps stores the desired state of each environment in Git and uses controllers to continuously reconcile the actual state with it. Infrastructure as code turns manually configured networks, compute resources, data, and permissions into assets that teams can version, review, and reproduce. Environment promotion moves the same immutable artifact and release manifest through each environment without rebuilding. Release strategies limit risk exposure through rolling deployments, blue-green deployments, canary releases, and feature flags.
+**A pipeline delivers a verified artifact, along with the evidence that it can be released and rolled back.**
 
-Three principles guide delivery.
-
-1. Keep artifacts and evidence separate but linked. Pin deployable artifacts by digest. Bind the SBOM, signatures, SLSA provenance, ML-BOM, internal AI asset inventory, test reports, evaluation sets, RAG indexes, and model and system cards to the same release in an evidence bundle.
-2. Declare environment changes in versioned configuration. Account for drift, suspended synchronization, disconnected sites, and customer approvals. Otherwise, automation can amplify manual errors.
-3. Define rollback procedures and quality gates in advance and rehearse them regularly. Teams need a tested recovery path before an incident occurs.
+- **Continuous integration and delivery.** Build the code once to produce an artifact ready to deploy at any time. Bind the SBOM, signatures, provenance, test reports, and AI asset inventory to the same release in an evidence bundle.
+- **GitOps.** Declare the desired state of each environment in Git and let controllers reconcile it continuously. Plan for drift, suspended synchronization, disconnected sites, and customer approvals. Otherwise, automation can amplify manual errors.
+- **Infrastructure as code.** Networks, compute resources, data, and permissions become assets that teams can version, review, and reproduce. Review the plan before applying it, and protect state as a sensitive asset.
+- **Environment promotion and rollback.** Move the same immutable artifact and release manifest through each environment without rebuilding. A rollback path that has never been tested does not count as a production capability.
+- **Release strategies and quality gates.** Rolling, blue-green, and canary releases and feature flags limit risk exposure. Design gates in advance and rehearse them regularly.
 
 ```mermaid
 mindmap

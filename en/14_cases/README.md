@@ -2,7 +2,15 @@
 
 Forward deployed engineers adapt software to the customer’s business problem, data, workflows, existing systems, and organizational constraints. This chapter examines five settings: government and public services, financial risk management, manufacturing and supply chains, healthcare and life sciences, and critical infrastructure in energy and telecommunications. It focuses on three questions. How do teams identify constraints at a customer site? How do engineering systems fit into existing business workflows? What public evidence supports the reported benefits, limitations, and risks of each case, and where might marketing claims overstate them?
 
-These cases do not establish a single correct approach for any industry. Government services emphasize user research, compliance, and auditable governance. Payment risk management requires millisecond response times and controls on false declines. Manufacturers need continuity across materials, equipment, and process data. Healthcare and life sciences teams must address model validation, clinical workflows, and privacy before delivery. Critical infrastructure places resilience, safety, and human oversight ahead of efficiency. Across these settings, forward deployed engineers share a responsibility to turn abstract capabilities into systems that people in the field can operate, explain, and maintain under their specific constraints.
+These cases do not establish a single correct approach for any industry. Each one puts different constraints first.
+
+- **Government services** emphasize user research, compliance, and auditable governance.
+- **Payment risk management** requires millisecond response times and controls on false declines.
+- **Manufacturers** need continuity across materials, equipment, and process data.
+- **Healthcare and life sciences** teams must address model validation, clinical workflows, and privacy before delivery.
+- **Critical infrastructure** places resilience, safety, and human oversight ahead of efficiency.
+
+Across these settings, forward deployed engineers share a responsibility to turn abstract capabilities into systems that people in the field can operate, explain, and maintain under their specific constraints.
 
 This chapter samples only five industries with markedly different constraints. It does not cover every setting, such as logistics, defense, retail, SaaS, or education. When applying these lessons elsewhere, look for similar patterns of constraints across industries. Regulatory responsibilities, real-time requirements, physical safety, financial exposure, data sensitivity, and the limits of human authorization have more influence on deployment decisions than the industry label.
 

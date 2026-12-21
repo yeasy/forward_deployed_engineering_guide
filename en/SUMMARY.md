@@ -139,5 +139,6 @@
   * [Tool Index](appendix/tools.md)
   * [Delivery Evidence Package Templates](appendix/templates.md)
   * [Capstone Project: From Discovery to Customer Handoff](appendix/capstone.md)
+  * [Capstone Worked Answer](appendix/capstone_answer.md)
   * [Chapter 14 Claims Ledger](appendix/claim_ledger.md)
   * [Verification Checklist for Rapidly Changing Facts](appendix/volatile_facts.md)

@@ -107,7 +107,7 @@ AI 功能上线时，要把 prompt、模型、检索、工具、评测和 trace 
 | Prompt | prompt_id、版本、owner、适用场景、禁止用途、变更记录 | Prompt diff、评测报告、回滚版本 |
 | 模型路由 | provider、model_id、区域、项目/API key 边界、fallback、限流 | 路由配置、供应商配额、降级演练 |
 | RAG 索引 | index_id、source owner、ACL 字段、刷新 SLA、保留/删除策略 | 索引契约、权限过滤测试、旧索引回滚方案 |
-| 工具调用 | tool_id、权限范围、幂等键、审批要求、补偿动作 | 工具 schema、越权负例、写动作审批记录 |
+| 工具调用 | tool_id、owner、环境、动作分类、副作用、数据外发、允许主体和权限范围、审批要求、幂等键、补偿动作、禁用条件 | 工具 schema、越权负例、写动作审批记录 |
 | 评测集 | eval_set_id、样本来源、覆盖场景、评分函数、失败处置 | 基线报告、回归阈值、人工判分样本 |
 | Trace | trace schema、敏感级别、采样率、保留期、访问角色 | 脱敏样例、查询权限、删除流程 |
 | 成本预算 | token 上限、租户/功能预算、硬上限、降级策略 | 成本看板、预算告警、账单对账流程 |
@@ -120,7 +120,7 @@ AI 功能上线时，要把 prompt、模型、检索、工具、评测和 trace 
 | --- | --- | --- |
 | Release Manifest | release_id、artifact digest、source revision、builder、SBOM/ML-BOM、provenance、测试报告、eval set、审批、回滚版本 | 校验 digest、签名、provenance subject、builder/source/buildType、测试与审批是否匹配 |
 | Promotion Record | 环境、候选版本、准入门禁、变更窗口、观察指标、回滚 owner、暂停条件 | 确认推广范围、观察窗口和回滚路径均已演练 |
-| Threat-to-Acceptance Card | 威胁、攻击路径、受影响资产、控制措施、测试证据、残余风险 | 风险未关闭时必须有到期日、补偿控制和接受人 |
+| Threat-to-Acceptance Card | `threat_id`、资产、信任边界、滥用故事（含攻击路径）、控制措施、负例测试、预期拒绝/降级/日志行为、证据路径、owner、残余风险决策 | 风险未关闭时必须有到期日、补偿控制和接受人 |
 | Residual Risk Register | risk_id、影响、概率、补偿控制、风险接受人、到期日、复审触发 | 无 owner、无到期日、无复审触发的风险不得进入生产 |
 | Compliance Evidence Manifest | 法规/合同条款、证据路径、owner、更新频率、适用范围、缺口 | 审计前能定位证据，且不会把旧证据误用于新范围 |
 

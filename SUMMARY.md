@@ -139,5 +139,6 @@
   * [工具索引](appendix/tools.md)
   * [交付证据包模板](appendix/templates.md)
   * [综合实战：从 Discovery 到客户接管](appendix/capstone.md)
+  * [综合实战示范答案](appendix/capstone_answer.md)
   * [第十四章声明账本](appendix/claim_ledger.md)
   * [快变事实核验表](appendix/volatile_facts.md)

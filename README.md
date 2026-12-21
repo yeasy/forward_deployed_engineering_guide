@@ -26,7 +26,7 @@ FDE 已从少数公司的组织实践扩展为企业 AI 和数字化转型的重
 - **即将进入客户现场** · 从[第二章 · 现场问题发现](https://yeasy.gitbook.io/forward_deployed_engineering_guide/di-yi-bu-fen-ru-men-pian-li-jie-fde/02_discovery)开始。选一条业务流程，记录现状与约束，写出第一轮试点要验证的假设。
 - **准备将试点转入生产** · 从[用户上线与运营切换](https://yeasy.gitbook.io/forward_deployed_engineering_guide/di-san-bu-fen-sheng-chan-pian-ai-yuan-sheng-xi-tong/11_production/11.4_launch)开始，制定分批切换计划，用[交付证据包模板](appendix/templates.md)检查数据、安全、LLMOps 和运维证据，以及回滚和接管的条件与负责人。
 
-想完整演练一次交付，可以用[综合实战](appendix/capstone.md)中的制造案例，从现场调研做起，交付一份可供客户接管评审的证据包。可从[交付证据包模板](appendix/templates.md)填写基线和现场约束，最后用[硬失败条件](appendix/capstone.md#硬失败条件)检查接管结果。
+想完整演练一次交付，可以用[综合实战](appendix/capstone.md)中的制造案例，从现场调研做起，交付一份可供客户接管评审的证据包。案例配有[合成数据和计算脚本](https://github.com/yeasy/forward_deployed_engineering_guide/tree/main/examples/capstone)，算完基线后，可以对照[示范答案](appendix/capstone_answer.md)检查数字、数据契约和验收结论。可从[交付证据包模板](appendix/templates.md)填写基线和现场约束，最后用[硬失败条件](appendix/capstone.md#硬失败条件)检查接管结果。
 
 <details>
 
@@ -46,7 +46,7 @@ FDE 已从少数公司的组织实践扩展为企业 AI 和数字化转型的重
 - **生产篇 · AI 原生系统（第 9–12 章）** · 先读[AI 原生 FDE](09_ai_native/README.md)，学习如何将 LLM、RAG 和 Agent 接入业务工作流，用评测与可观测性支持上线和现场运维。
 - **实战篇 · 规模化与行业落地（第 13–16 章）** · 从[工具生态与平台化](13_tooling/README.md)入手，结合金融、制造、医疗等行业案例，理解交付能力如何通过平台和组织复用。
 
-附录提供[术语表](appendix/glossary.md)、[参考文献](appendix/references.md)、[工具索引](appendix/tools.md)、[交付证据包模板](appendix/templates.md)、[综合实战](appendix/capstone.md)、[第十四章声明账本](appendix/claim_ledger.md)和[快变事实核验表](appendix/volatile_facts.md)。
+附录提供[术语表](appendix/glossary.md)、[参考文献](appendix/references.md)、[工具索引](appendix/tools.md)、[交付证据包模板](appendix/templates.md)、[综合实战](appendix/capstone.md)及其[示范答案](appendix/capstone_answer.md)、[第十四章声明账本](appendix/claim_ledger.md)和[快变事实核验表](appendix/volatile_facts.md)。
 
 ## 延伸阅读
 
