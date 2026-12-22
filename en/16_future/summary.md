@@ -1,6 +1,6 @@
 ## 16.7 Chapter Summary
 
-**A new capability belongs in production only if its boundaries are clear, its evidence can be checked, it can be reused, it has an exit path, and it improves a specific business outcome.**
+**A new capability belongs on the platform roadmap only if its boundaries are clear, its evidence can be checked, it can be reused, it has an exit path, and it improves a specific business outcome.**
 
 - **AI FDE.** People define goals and boundaries, and agents execute verifiable subtasks. Tie every action to an identity, permissions, a budget, an environment, a rollback procedure, and evidence.
 - **Multimodal systems and robotics.** Field inputs extend to speech, images, video, and sensors. Models handle only perception and recommendations. Deterministic control systems carry out safety-critical actions, with human confirmation.
