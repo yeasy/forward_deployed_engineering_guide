@@ -6,7 +6,7 @@ This index groups tools by the capabilities they support in the FDE workflow. Be
 
 [Backstage](https://backstage.io/docs/) supports service catalogs, technical documentation, service creation from templates, and a central portal for platform services. FDE teams can use it to give customers a unified view of their systems, owners, runtime environments, dependencies, runbooks, and deployment interfaces.
 
-[Humanitec](https://humanitec.com/) provides Platform Orchestrator and the open source Score workload specification. It can dynamically generate application configurations and infrastructure manifests across environments and clouds. It can serve as the orchestration layer behind a portal.
+[Humanitec](https://humanitec.com/) provides Platform Orchestrator and the open source Score workload specification. It can dynamically generate application configurations and infrastructure manifests across environments and clouds. It can serve as the orchestration layer behind a portal, and it also offers its own portal.
 
 [Port](https://www.port.io/) is a SaaS developer portal with configurable catalogs, self-service actions, and scorecards. It suits customers who want to launch a portal quickly without hosting Backstage themselves.
 
@@ -62,7 +62,7 @@ This index groups tools by the capabilities they support in the FDE workflow. Be
 
 ### AI Platforms and Model APIs
 
-[Claude / Anthropic API](https://platform.claude.com/docs/en/home) provides access to the Claude model family, tool calling, and long contexts. It can serve as a common entry point for internal agents, customer-facing applications, and offline evaluations. For projects involving medical, private, or regulated data, do not assume that the platform includes a DPA or BAA by default. Consult [Anthropic’s BAA guidance](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers) to verify which products and API features are covered, the HIPAA-ready configuration, ZDR requirements, and exclusions for third-party integrations.
+[Claude / Anthropic API](https://platform.claude.com/docs/en/home) provides access to the Claude model family, tool calling, and long contexts. It can serve as a common entry point for internal agents, customer-facing applications, and offline evaluations. For projects involving medical, private, or regulated data, check the contract first. Anthropic’s commercial terms incorporate its [DPA](https://privacy.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa), while access through a third-party platform is governed by that platform’s terms. A BAA must be arranged separately. Consult [Anthropic’s BAA guidance](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers) to verify which products and API features are covered, the HIPAA-ready configuration, ZDR requirements, and exclusions for third-party integrations.
 
 [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/) (formerly Azure AI Foundry, renamed in November 2025) integrates a model catalog, agents, evaluations, and responsible AI tools on Azure. It suits customers already in the Microsoft ecosystem who need private networking and compliance audits.
 

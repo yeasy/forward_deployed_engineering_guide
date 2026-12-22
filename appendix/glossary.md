@@ -70,7 +70,7 @@ DORA 是 DevOps Research and Assessment 的缩写，常用于指 Google Cloud DO
 
 ### SBOM
 
-SBOM 是 Software Bill of Materials 的缩写，即软件物料清单。它记录软件组件、版本、供应商、依赖关系、许可证和标识信息。根据 [CISA SBOM](https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom) 的定义，SBOM 有助于组织理解软件供应链风险和漏洞影响面。
+SBOM 是 Software Bill of Materials 的缩写，即软件物料清单。它记录软件组件、版本、供应商、依赖关系、许可证和标识信息。[CISA](https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom) 把它定义为软件组件的嵌套清单；它有助于组织理解软件供应链风险和漏洞影响面。
 
 ### ML-BOM / AIBOM
 

@@ -70,7 +70,7 @@ DORA stands for DevOps Research and Assessment. The term commonly refers to Goog
 
 ### SBOM
 
-SBOM stands for Software Bill of Materials. It records software components, versions, suppliers, dependencies, licenses, and identifiers. As described in [CISA’s SBOM guidance](https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom), an SBOM helps organizations understand software supply chain risks and determine what a vulnerability affects.
+SBOM stands for Software Bill of Materials. It records software components, versions, suppliers, dependencies, licenses, and identifiers. [CISA](https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom) defines it as a nested inventory of software components. An SBOM helps organizations understand software supply chain risks and determine what a vulnerability affects.
 
 ### ML-BOM / AIBOM
 
@@ -154,7 +154,7 @@ ADR stands for Architecture Decision Record. This brief document captures the co
 
 ### Customer Autonomy
 
-Customer autonomy is the customer team’s ability to operate, maintain, extend, and govern the system independently. A mature FDE project typically meets its exit criteria when the customer understands the system’s boundaries, can handle routine changes and troubleshoot common failures, and knows when to escalate for help. The engineers’ departure alone does not meet those criteria.
+Customer autonomy is the customer team’s ability to operate, maintain, extend, and govern the system independently. An FDE project meets its exit criteria only when the customer understands the system’s boundaries, can handle routine changes and troubleshoot common failures, and knows when to escalate for help. The engineers’ departure alone does not meet those criteria.
 
 ### MCP
 

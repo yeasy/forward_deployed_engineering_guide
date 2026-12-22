@@ -85,7 +85,9 @@ The pilot ran from 2026-04-06 to 2026-04-19 in Suzhou local dates on rule versio
 | G6 Missing data rate | 3.8% | 4.5% | ≤ 5% | Pass |
 | G7 Suggestions reviewed, for writeback only | N/A | 22 | ≥ 100 | **Fail** |
 
-The Suzhou production planning supervisor owns G1 through G4 and G7. The FDE technical lead owns G5, and the MES data owner owns G6. The production supervisor approves the pilot decision and accepts the residual risk of continuing in read-only mode.
+G1 counts only 21 cases. `EV-0101` is confirmed in ERP but still shows `HOLD` in MES, so it is left out and added to the conflict list.
+
+The Suzhou production planning supervisor owns G1 through G4 and G7. The FDE technical lead owns G5. The planning data owner owns G6, with the MES data owner handling missing MES fields. The production supervisor, to whom the production planning supervisor reports, approves the pilot decision and accepts the residual risk of continuing in read-only mode.
 
 G5 alone rules out writeback. Only two locked orders had exceptions during the pilot, and the rules suggested moving both. Schedulers rejected both suggestions, but once writeback is enabled, a single approval mistake would move a locked order.
 
@@ -113,7 +115,7 @@ Take the next steps in this order.
 | --- | --- | --- |
 | Read the lock status again when generating a suggestion, and stop suggesting moves for locked orders | FDE technical lead | All 8 failure cases pass regression, and G5 is 0 after two more weeks on the new rule version |
 | Refer equipment problems to people, and ask maintenance crews to enter an estimated repair time in MES | Equipment maintenance owner | The field is filled in for every case for four consecutive weeks (about 10 cases at the pilot rate), at which point the team reconsiders suggestions |
-| Continue to collect reviewed suggestions | Suzhou production planning supervisor | The new rule version reaches 100 reviews and passes every other gate, at which point writeback can be discussed. At the current 17 material shortages and delays every two weeks, this takes about twelve weeks |
+| Continue to collect reviewed suggestions | Suzhou production planning supervisor | The new rule version reaches 100 reviews and passes every other gate, at which point writeback can be discussed. The two-week pilot had 17 suggestions for material shortages and delays. Without the 2 locked orders and 1 case of out-of-date inventory, which will no longer get suggestions, that leaves about 14 every two weeks, so this takes about fourteen weeks |
 
 Throughout, if anyone confirms a suggestion that breaks a hard constraint, or if the reversal rate over the last two weeks exceeds the baseline of 7.7%, the Suzhou production planning supervisor must turn suggestions off within the same shift and return schedulers to the original process.
 

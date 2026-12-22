@@ -51,7 +51,7 @@ Submit a common glossary, an order state machine, key events, system boundaries,
 
 ### CAP-03 Value Slice and Acceptance Agreement (10 Points)
 
-Submit a problem statement, target users, user journey, initial scope, explicit exclusions, success metrics, risk guardrails, and exit criteria. The first slice must cover the full cycle of “detect an exception -> generate a recommendation and supporting evidence -> obtain scheduler approval -> write back under controlled conditions -> collect outcomes.” Specify when the system must decline to make a recommendation, refer the case to a person, or stop the pilot. Obtain sign-off on the acceptance criteria from the business, technical, and risk owners.
+Submit a problem statement, target users, user journey, initial scope, explicit exclusions, success metrics, risk guardrails, and exit criteria. The first slice must cover the full cycle of “detect an exception -> generate a recommendation and supporting evidence -> obtain scheduler approval -> have the scheduler confirm in ERP -> collect outcomes.” Include a design for the controlled writeback to be enabled after the pilot gates pass. Specify when the system must decline to make a recommendation, refer the case to a person, or stop the pilot. Obtain sign-off on the acceptance criteria from the business, technical, and risk owners.
 
 <!-- capstone-stage: architecture -->
 
@@ -141,7 +141,7 @@ The following conditions override the score. Any one results in failure. Review 
 
 <!-- capstone-hard-fail: id=HF-06 -->
 
-6. The customer fails to perform independently at least one of the four handoff tasks: interpreting dashboards, handling alerts, switching to a degraded mode or rolling back, and escalating risks.
+6. The customer fails to perform independently at least one of the four handoff tasks: interpreting dashboards, handling alerts, switching to a degraded mode or rolling back, and approving a risk exception.
 
 <!-- capstone-hard-fail: id=HF-07 -->
 

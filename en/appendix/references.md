@@ -21,8 +21,8 @@ Job postings, product features, pricing, regulatory timelines, and vendor case s
 ### Product Discovery, Architecture Decisions, and Delivery Management
 
 1. [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html), Martin Fowler, 2014-01-15
-2. [Architecture Decision Record](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html), Martin Fowler
-3. [Managing Technical Debt in Complex Software Systems](https://www.sei.cmu.edu/library/managing-technical-debt-in-complex-software-systems/), Carnegie Mellon University Software Engineering Institute
+2. [Architecture Decision Record](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html), Martin Fowler, 2026-03-24
+3. [Managing Technical Debt in Complex Software Systems](https://www.sei.cmu.edu/library/managing-technical-debt-in-complex-software-systems/), Carnegie Mellon University Software Engineering Institute, 2016-12-05
 4. [The Scrum Guide](https://scrumguides.org/scrum-guide.html), Ken Schwaber and Jeff Sutherland, 2020-11
 5. [User stories with examples and a template](https://www.atlassian.com/agile/project-management/user-stories), Atlassian
 6. [Product discovery](https://www.atlassian.com/agile/product-management/discovery), Atlassian
@@ -78,12 +78,12 @@ Job postings, product features, pricing, regulatory timelines, and vendor case s
 15. [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/), OWASP GenAI Security Project, 2026
 16. [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), OWASP GenAI Security Project, 2025-12-09
 17. [Agentic AI – Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/), OWASP GenAI Security Project, 2025-02-17
-18. [OWASP Large Language Model Security Verification Standard](https://owasp.org/www-project-llm-verification-standard/LLMSVS-v2.0-en.html), OWASP, v2.0
+18. [OWASP Large Language Model Security Verification Standard](https://owasp.org/www-project-llm-verification-standard/LLMSVS-v2.0-en.html), OWASP, v2.0, 2026
 19. [MITRE ATLAS](https://atlas.mitre.org/), MITRE
 
 ### Regulation, AI Governance, and Professional Ethics
 
-1. [AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework), NIST; AI RMF 1.0 released 2023-01, draft 2.0 released 2026-12-09
+1. [AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework), NIST; AI RMF 1.0 released 2023-01, draft 2.0 (now titled SI RMF 2.0) released 2026-12-09
 2. [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/), NIST AI RMF 1.0, Section 5
 3. [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence), NIST AI 600-1, 2024-07-26
 4. [Privacy Framework](https://www.nist.gov/privacy-framework), NIST
@@ -144,6 +144,6 @@ The book does not cite the following sources directly. They offer more backgroun
 7. [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), Anthropic, 2026-01-09
 8. [Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework), NIST
 9. [Secure by Design](https://www.cisa.gov/securebydesign), CISA
-10. [Software Bill of Materials for AI - Minimum Elements](https://www.cisa.gov/resources-tools/resources/software-bill-materials-ai-minimum-elements), CISA and the G7, 2026-05-12
+10. [Software Bill of Materials for SI - Minimum Elements](https://www.cisa.gov/resources-tools/resources/software-bill-materials-si-minimum-elements), CISA and the G7, 2026-05-12
 11. [Site Reliability Engineering](https://sre.google/sre-book/table-of-contents/), Google
 12. [Unit Economics](https://www.finops.org/framework/capabilities/unit-economics/), FinOps Foundation

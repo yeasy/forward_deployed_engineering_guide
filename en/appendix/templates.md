@@ -2,7 +2,7 @@
 
 An evidence package should let the customer owner, platform team, security and compliance teams, on-call staff, and successors answer three questions. Why is this system ready for production? Who can respond if something goes wrong? What needs to be checked again at the next change?
 
-This appendix gathers the fields used throughout the book into templates you can copy. Adapt them to the customer’s contract, industry regulations, data classification, and internal processes. All IDs, dates, and figures in the examples are illustrative.
+This appendix gathers the main fields used throughout the book into templates you can copy. For the technical debt register, feedback form, rollback matrix, and runbook fields, see 3.5.3, 4.4.1, 11.4.2, and 12.4.3. Adapt them to the customer’s contract, industry regulations, data classification, and internal processes. All IDs, dates, and figures in the examples are illustrative.
 
 Attach the six items below to any material that contains customer data, screenshots, screen recordings, logs, traces, tickets, or chat records. Wherever a later template lists “data handling” as a field, fill in these six items. If any item is blank, do not collect or keep the material.
 
@@ -102,19 +102,19 @@ The five gates match those in [11.2.3](../11_production/11.2_hardening.md). Reco
 | Gate | Owner | Passing Threshold | Verification Evidence | Rollback Scope | Risk Acceptor | Review Triggers |
 | --- | --- | --- | --- | --- | --- | --- |
 | Prototype Exit | FDE field lead | The key fields of `Order`, `ExceptionEvent`, and `ReplanProposal` can be reconstructed in at least 95% of 100 authorized samples. At least one type of exception yields a read-only recommendation. The lists of what to keep, what to discard, and open risks are complete | Sample replay records, draft field contracts, confirmation from user interviews | Stop the prototype before it enters the customer’s actual workflow | Customer business owner | Change in sample definition or field owner |
-| Hardening Ready | Platform/SRE owner | Interface contracts, trace fields, access policies, data retention policies, and evaluation sets all have version numbers. All contract tests and negative permission tests pass | Contract tests, permissions review, sample traces, evaluation report | Restrict use to internal environments or offline replay | Customer technical lead | New write operation, data source replacement, failed evaluation regression test |
+| Hardening Ready | Platform/SRE owner | Interface contracts, trace fields, access policies, data retention policies, and evaluation sets all have version numbers. All contract tests and negative permission tests pass | Contract tests, permissions review, sample traces, evaluation report | Restrict use to internal environments or offline replay | Customer operations owner | New write operation, data source replacement, failed evaluation regression test |
 | Pilot Ready | Customer business owner | The scope is limited to one region, a fixed shift team, and a few common exception types. Draft SLOs, capacity limits, and an observation window of at least one production scheduling cycle are confirmed. The rollback drill passes. All writebacks require human approval | Canary plan, RACI, SLO card, rollback drill, manual fallback procedure | Revert to read-only recommendations or pause expansion | Business or compliance approver | Expansion to more regions, additional exception types, impact on customer commitments |
 | Production Ready | Customer business owner | SLOs are met during the observation window, and the human revision rate is no higher than 20%. Alerts, runbooks, cost caps, and audit fields are complete. All negative security tests pass. The customer owner can stop the system and transfer work to people without help | SLO card, alert configuration, runbook drill, red-team and negative regression tests, cost dashboard | Disable writeback, revert to the previous workflow, retain shadow mode | Business or compliance approver | Changes to models, prompts, tools, schemas, or access policies |
-| Handover Ready | Customer owner | Every handoff item in A.8 passes, and each outstanding debt has an owner and a due date | Handoff drill records, training records, access request process, list of open risks | Extend FDE support or narrow the production scope | Customer sponsor | On-call response failure, major incident, change in key personnel |
+| Handover Ready | Customer business owner | Every handoff item in A.8 passes, and each outstanding debt has an owner and a due date | Handoff drill records, training records, access request process, list of open risks | Extend FDE support or narrow the production scope | Customer sponsor | On-call response failure, major incident, change in key personnel |
 
 ## A.5 AI Asset Inventory
 
-When launching an AI feature, manage prompts, models, retrieval, tools, evaluations, and traces as a single set of production assets. Without an inventory, incident reviewers will struggle to answer the question “Which version caused the change?”
+When launching an AI feature, manage prompts, models, retrieval, tools, evaluations, and traces as a single set of production assets. Without an inventory, incident reviewers will struggle to answer the question “Which version caused the change?” Also record a risk status for each asset, using the values in [8.6.1](../08_security/8.6_ai_security.md).
 
 | Asset | Minimum Fields | Prerelease Evidence |
 | --- | --- | --- |
 | Prompt | prompt_id, version, owner, intended scenarios, prohibited uses, change history | Prompt diff, evaluation report, rollback version |
-| Model routing | provider, model_id, region, project/API key boundaries, provider data retention terms, fallback, rate limits | Routing configuration, provider quotas, degradation drill |
+| Model routing | provider, model_id, model status (GA or preview) and deprecation date, region, project/API key boundaries, provider data retention terms, fallback, rate limits | Routing configuration, provider quotas, degradation drill |
 | RAG index | index_id, build version, source owner, ACL fields, refresh SLA, data handling | Index contract, access filtering tests, plan to roll back to the previous index |
 | Tool calls | tool_id, schema version, owner, environment, action category (`read`, `draft`, `stage`, `commit`, or `irreversible`), side effects, outbound data transfers, authorized principals and permission scope, approval requirements, idempotency key, compensating actions, conditions for disabling the tool | Tool schema, negative tests for unauthorized access, approval records for write operations |
 | Evaluation set | eval_set_id, version, owner, sample sources, scenarios covered, scoring criteria, passing thresholds, failure handling, data handling | Baseline report, regression thresholds, manually scored samples |
@@ -157,13 +157,13 @@ The operations evidence package puts SLOs, alerts, incidents, costs, and evidenc
 | SLO and measurement window | At least 95% over a rolling 30-day window |
 | Data sources | Approval recommendation traces, manual review results, approval system status |
 | Exclusions | Samples from periods when the customer’s approval system was unavailable, and samples with missing human annotations that cannot be reviewed again |
-| Service owner | FDE technical lead, then the customer platform owner after handoff |
+| Service owner | FDE technical lead, then the customer operations owner after handoff |
 | Business owner | Customer’s procurement operations lead |
-| Error budget policy | Once half the budget is spent, freeze changes to models, prompts, and tools and prioritize quality regressions. Lift the freeze when more than half the budget is available again. The business owner approves exceptions |
-| Alerts | `ApprovalRecommendationQualityDrop`, with the trigger conditions in [12.4.5](../12_operations/12.4_runbook.md), plus burn-rate alerts set as described in 12.2.2 |
+| Error budget policy | Freeze changes to models, prompts, and tools and prioritize quality regressions when the 30-day budget is exhausted or more than 20% of it is spent in 3 days (burn rate 2). Lift the freeze once the budget is positive and the review pass rate has stayed at or above 95% for 7 days. The business owner approves exceptions |
+| Alerts | `ApprovalRecommendationQualityDrop`, with the trigger conditions in [12.4.5](../12_operations/12.4_runbook.md), plus burn-rate alerts set as described in 12.2.2, with the rates lowered for a 95% target |
 | Runbook | `runbooks/approval-recommendation-quality.md` |
-| Reporting and review schedule | Report monthly to the business owner and the customer platform owner. Review early after a model switch, prompt change, change to approval policy or amount thresholds, or an incident of SEV-2 or higher severity |
-| Data handling | Traces and reviewed samples are `confidential` and used only for quality monitoring and incident review. Keep only de-identified inputs, evidence IDs, and handling results. Restrict access to the on-call FDE, the customer’s procurement operations owner, and platform SREs. Retain for 90 days or the period in the contract. The customer data owner is responsible for deletion |
+| Reporting and review schedule | Report monthly to the business owner and the customer operations owner. Review early after a model switch, prompt change, change to approval policy or amount thresholds, or an incident of SEV-2 or higher severity |
+| Data handling | Traces and reviewed samples are `confidential` and used only for quality monitoring and incident review, never for training, as authorized by the customer data owner. Keep only de-identified inputs, evidence IDs, and handling results. Restrict access to the on-call FDE, the customer’s procurement operations lead, and platform SREs. FDE access ends on the day of handoff. Retain for 90 days or the period in the contract. The customer data owner is responsible for deletion |
 
 ### Incident Log Entry
 
@@ -171,12 +171,12 @@ The operations evidence package puts SLOs, alerts, incidents, costs, and evidenc
 | --- | --- |
 | incident_id | `INC-2025-05-14-approval-quality` |
 | SEV | SEV-2 |
-| Timeline | Started at 10:00 with the model switch, detected at 10:18, rolled back at 10:24, declared at 10:28. The review pass rate returned to at least 95% at 11:05. Recovery was announced after it held for 30 minutes and the backlog cleared. The postmortem was completed the next day. The incident closes when the action items are done |
+| Timeline | Started at 10:00 with the model switch, detected at 10:18, rolled back at 10:24, declared at 10:28. The review pass rate returned to at least 95% at 11:05. The recovery criteria in 12.4.5 were met at 11:35, and recovery was announced once the backlog cleared. The postmortem was completed the next day. The incident closes when the action items are done |
 | Scope of impact | The quality of high-value procurement approval recommendations declined. About 18% of new approval requests went to the manual review queue. Nothing was approved automatically in error |
 | Customer communication | First update sent at 10:30, then recovery metrics every 30 minutes |
 | Key actions | Reverted to `model-a + approval-v17`, kept `model-b` in shadow mode for low-value requests only, and froze rollout expansion |
 | Related change | `CHG-<id>` (model switch) |
-| Responders | FDE technical lead (Incident Commander), platform SRE, customer procurement operations owner |
+| Responders | FDE technical lead (Incident Commander), platform SRE, customer procurement operations lead |
 | Data/access impact | No unauthorized approvals |
 | Data handling | Failed samples, screenshots, and communication records follow the data handling entry in the SLO definition card |
 | Residual risk | `model-b` still needs more evaluation samples for long-tail supplier categories |
@@ -192,7 +192,7 @@ The operations evidence package puts SLOs, alerts, incidents, costs, and evidenc
 | Fast burn | Spending exceeds 2% of the monthly budget in 1 hour (about 14 times the steady rate). Respond immediately |
 | Slow burn | Spending exceeds 5% of the monthly budget in 6 hours (about 6 times the steady rate). Open a ticket for investigation. Recalculate the threshold if usage is concentrated in working hours |
 | Hard cap | Set one for each tenant and feature. When it is reached, cut off requests or degrade the service |
-| Attribution dimensions | tenant, feature, model_id, prompt_version, cache_hit, tool_name, sku/resource_type, session_or_container_id, storage_class |
+| Attribution dimensions | tenant, environment, feature, model_id, prompt_version, cache_hit, tool_name, human_takeover, sku/resource_type, session_or_container_id, storage_class |
 | Immediate containment | Reduce top-k, disable low-value explanations, switch to a lower-cost model that has passed evaluation, route work to human reviewers, or pause noncritical batch jobs |
 | Prohibited actions | Never disable auditing, permission filtering, red-team regression tests, or required human review to reduce costs |
 

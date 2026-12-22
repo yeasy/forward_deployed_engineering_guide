@@ -6,7 +6,7 @@
 
 [Backstage](https://backstage.io/docs/) 适合建立服务目录、技术文档、模板化创建服务和平台入口。FDE 团队可用它统一呈现客户现场的系统、负责人、运行环境、依赖关系、运行手册和部署入口。
 
-[Humanitec](https://humanitec.com/) 提供 Platform Orchestrator 与开源的 Score 工作负载规范，适合在多环境、多云下动态生成应用配置与基础设施清单，可作为门户背后的编排层。
+[Humanitec](https://humanitec.com/) 提供 Platform Orchestrator 与开源的 Score 工作负载规范，适合在多环境、多云下动态生成应用配置与基础设施清单，可作为门户背后的编排层，也自带门户。
 
 [Port](https://www.port.io/) 是 SaaS 形式的开发者门户，提供可配置目录、自助操作与 scorecards，适合希望快速上线、不自托管 Backstage 的客户。
 
@@ -62,7 +62,7 @@
 
 ### AI 平台与模型 API
 
-[Claude / Anthropic API](https://platform.claude.com/docs/en/home) 提供 Claude 系列模型、工具调用和长上下文能力，可作为内部 Agent、面向客户的应用与离线评测的统一入口。涉及医疗、隐私或受监管数据时，不应把 DPA/BAA 视为平台默认能力；应按 [Anthropic BAA 说明](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)核对产品面、API 功能、HIPAA-ready 配置、ZDR 要求和第三方集成排除项。
+[Claude / Anthropic API](https://platform.claude.com/docs/en/home) 提供 Claude 系列模型、工具调用和长上下文能力，可作为内部 Agent、面向客户的应用与离线评测的统一入口。涉及医疗、隐私或受监管数据时，要先确认合同：直接使用 Anthropic 商业服务时，[DPA](https://privacy.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa) 随商业条款生效，经第三方平台使用时以该平台条款为准；BAA 须另行签署，应按 [Anthropic BAA 说明](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)核对产品面、API 功能、HIPAA-ready 配置、ZDR 要求和第三方集成排除项。
 
 [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/)（原 Azure AI Foundry，2025-11 更名）在 Azure 上集成模型目录、Agent、评测与负责任 AI 工具，适合已在 Microsoft 生态、需要私网与合规审计的客户。
 
