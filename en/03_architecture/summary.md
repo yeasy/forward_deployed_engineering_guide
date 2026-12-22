@@ -8,4 +8,4 @@
 - **Interface contracts.** Maintain them through versioning, compatibility rules, mocks, tests, and monitoring. The same applies to events, data, and AI tool calls.
 - **Technical debt.** The term covers only trade-offs with an accepted risk, a deadline, and repayment triggers. Fix or escalate everything else as a quality risk.
 
-Before Chapter 4, the team should have at least a boundary diagram, one key ADR, a production-equivalent integration path, a set of contracts with test cases, and a debt register with owners and due dates.
+Before Chapter 4, the team should have at least a boundary diagram, one key ADR, the design of a production-equivalent integration path with evidence that it works or of what blocks it, a set of contracts with test cases, and a debt register with owners and due dates.

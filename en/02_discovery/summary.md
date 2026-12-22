@@ -8,4 +8,4 @@
 - **Requirement slices.** Choose a small but complete business outcome. State its acceptance thresholds, exclusions, and exit condition. Do not use an agent where rules or automation suffice.
 - **Risk validation.** Give every experiment a threshold, a response to failure, and an owner, and make sure its result can change a decision. Move to a prototype only after meeting all exit criteria.
 
-The next chapter uses these findings to define system boundaries, integration methods, and data contracts, separating what to build now from what only needs testing and what to exclude.
+The next chapter uses these findings to draw system boundaries, record architectural trade-offs and technical debt, and settle integration methods and interface contracts.
