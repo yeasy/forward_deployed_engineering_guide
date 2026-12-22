@@ -4,15 +4,34 @@
 
 评测集要来自真实任务、失败样本和业务验收标准，不能只看通用榜单，还要持续维护。OpenAI 的[评测最佳实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices)建议每次变更都运行评测，并把生产中新发现的不确定行为补进评测集。本章先建立评测集和验收标准，再分层评测提示、检索与工具调用，然后用 trace 治理成本和延迟，用红队测试检查安全边界，最后用版本、回放和分层门禁防止回归。
 
+各节的关系如下图：10.1 定标准，10.2 和 10.4 分别检查质量与安全，10.5 决定能否上线。线上失败由 10.3 的 trace 发现，经 10.5 回放后补进评测集。
+
 ```mermaid
-flowchart LR
-    A["真实任务与失败样本"] --> B["评测集"]
-    B --> C["验收标准"]
-    C --> D["离线评测"]
-    D --> E["上线门禁"]
-    E --> F["追踪与监控"]
-    F --> G["问题回放"]
-    G --> B
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 200}}}%%
+flowchart TB
+    accTitle: 第十章各节的关系
+    accDescr: 10.1 从真实任务和失败样本建立评测集与验收标准，10.2 分层评测和 10.4 红队测试据此检查候选版本，10.5 的分层门禁决定能否上线，10.3 的 trace 监控线上表现，发现失败后由 10.5 回放，再补进评测集。
+    S(["真实任务与失败样本"])
+    A("`**10.1 评测集与验收标准**
+    定义怎样才算合格`")
+    B("`**10.2 分层评测**
+    提示、检索与工具调用`")
+    C("`**10.4 红队测试**
+    系统的安全边界`")
+    D("`**10.5 分层门禁**
+    决定能否上线`")
+    E("`**10.3 追踪**
+    质量、成本与延迟`")
+    F("`**10.5 回放**
+    复现线上失败`")
+    S --> A
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D -->|上线| E
+    E -->|发现失败| F
+    F -->|补充样本| A
 ```
 
 读完本章，读者应能为一个 LLM 应用定义评测集、验收阈值、提示与检索评测、工具调用检查、追踪字段、成本与延迟指标、安全红队用例，以及版本回放和回归门禁。

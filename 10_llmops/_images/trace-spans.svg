@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="452" viewBox="0 0 720 452" id="trace-spans" role="img" aria-labelledby="trace-spans-title trace-spans-desc">
+  <title id="trace-spans-title">一次请求的 trace：各段耗时与用途</title>
+  <desc id="trace-spans-desc">一次请求总耗时 1705 毫秒：路由 25，检索 120，模型调用 1450，工具调用 2，首个 token 在第 640 毫秒返回。各段写入同一条 trace，用于核对预算、触发告警和确定优化对象。</desc>
+  <style>
+    #trace-spans { max-width: 100%; height: auto }
+    #trace-spans text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #trace-spans .c { text-anchor: middle }
+    #trace-spans .s { font-size: 13px }
+    #trace-spans .g { font-size: 12px; fill: #525252 }
+    #trace-spans .t { font-weight: bold }
+    #trace-spans .v { text-anchor: end }
+    #trace-spans .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #trace-spans .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #trace-spans .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #trace-spans .r { stroke: #FA4D56 }
+  </style>
+  <defs>
+    <marker id="trace-spans-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="trace-spans-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+  </defs>
+  <rect width="720" height="452" fill="#FFFFFF"/>
+  <text class="g" x="18" y="26">步骤</text>
+  <text class="g" x="118" y="26">耗时（毫秒）</text>
+  <text class="g" x="478" y="26">写入 trace 的字段</text>
+  <path d="M18 36H702" stroke="#DDE1E6"/>
+  <text class="t" x="18" y="67">请求到响应</text>
+  <rect x="118.0" y="51" width="300.0" height="22" rx="3" fill="#F7F8FA" stroke="#A8A8A8"/>
+  <text class="v" x="410.0" y="67">1705</text>
+  <text class="s" x="478" y="67">请求 ID、租户、功能</text>
+  <text class="l" x="18" y="109">路由</text>
+  <rect x="118.0" y="93" width="4.4" height="22" rx="1" fill="#FFFFFF" stroke="#A8A8A8"/>
+  <text class="l" x="128.4" y="109">25</text>
+  <text class="s" x="478" y="109">路由策略版本</text>
+  <text class="l" x="18" y="151">检索</text>
+  <rect x="122.4" y="135" width="21.1" height="22" rx="3" fill="#FFFFFF" stroke="#A8A8A8"/>
+  <text class="l" x="149.5" y="151">120</text>
+  <text class="s" x="478" y="151">索引版本、文档 ID、权限过滤</text>
+  <text class="t" x="18" y="193">模型调用</text>
+  <rect x="143.5" y="177" width="255.1" height="22" rx="3" fill="#D0E2FF" stroke="#0F62FE"/>
+  <text class="v" x="390.6" y="193">1450</text>
+  <text class="s" x="478" y="193">模型与提示版本、token、成本</text>
+  <text class="l" x="18" y="235">工具调用</text>
+  <rect x="399.5" y="219" width="3.0" height="22" rx="1" fill="#FFFFFF" stroke="#A8A8A8"/>
+  <text class="l" x="408.5" y="235">2</text>
+  <text class="s" x="478" y="235">工具名、参数引用、审批状态</text>
+  <path d="M230.6 171V199" stroke="#0F62FE" stroke-width="1.5"/>
+  <text class="c g" x="230.6" y="167">首个 token：640</text>
+  <path d="M18 258H702" stroke="#DDE1E6"/>
+  <path class="e" d="M360 258L360 292" marker-end="url(#trace-spans-a)"/>
+  <text class="g" x="372" y="280">同一个 trace_id</text>
+  <rect class="n" x="260" y="292" width="200" height="40" rx="5"/>
+  <text class="c t" x="360" y="317">一条完整的 trace</text>
+  <path class="e" d="M360 332L360 382" marker-end="url(#trace-spans-a)"/>
+  <path class="e" d="M260 312L134 312Q128 312 128 318L128 382" marker-end="url(#trace-spans-a)"/>
+  <path class="e" d="M460 312L586 312Q592 312 592 318L592 382" marker-end="url(#trace-spans-a)"/>
+  <rect class="n" x="30" y="382" width="196" height="52" rx="5"/>
+  <text class="c" x="128" y="403">核对预算</text>
+  <text class="c" x="128" y="423">按租户和功能归因成本</text>
+  <rect class="n" x="262" y="382" width="196" height="52" rx="5"/>
+  <text class="c" x="360" y="403">触发告警</text>
+  <text class="c" x="360" y="423">按 P95、P99 看延迟</text>
+  <rect class="n" x="494" y="382" width="196" height="52" rx="5"/>
+  <text class="c" x="592" y="403">确定优化对象</text>
+  <text class="c" x="592" y="423">先看耗时最长的一段</text>
+</svg>

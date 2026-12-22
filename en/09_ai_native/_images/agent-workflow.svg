@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="772" viewBox="0 0 720 772" id="agent-workflow" role="img" aria-labelledby="agent-workflow-title agent-workflow-desc">
+  <title id="agent-workflow-title">How an agent workflow acts, confirms, and exits</title>
+  <desc id="agent-workflow-desc">The task goal is routed by type. A clear path follows a deterministic workflow, and a task that needs decomposition is planned into subtasks before the model selects a tool. Both paths check whether the step is a write that needs confirmation. If not, the tool runs. If so, a person confirms first. After the result is observed, a completed task goes to output and audit, one that needs a person goes to human confirmation, and a failure is retried or falls back. Within limits, fixed steps return to the deterministic workflow and model-selected steps return to tool selection. Over the limit, the task goes to the human review queue. Approval leads to execution, changes are revalidated and approved again, and rejection ends the task after rolling back any earlier writes.</desc>
+  <style>
+    #agent-workflow { max-width: 100%; height: auto }
+    #agent-workflow text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #agent-workflow .c { text-anchor: middle }
+    #agent-workflow .s { font-size: 13px }
+    #agent-workflow .g { font-size: 12px; fill: #525252 }
+    #agent-workflow .t { font-weight: bold }
+    #agent-workflow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #agent-workflow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #agent-workflow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #agent-workflow .r { stroke: #FA4D56 }
+  </style>
+  <defs>
+    <marker id="agent-workflow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="agent-workflow-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+  </defs>
+  <rect width="720" height="772" fill="#FFFFFF"/>
+  <rect class="n" x="225" y="14" width="130" height="40" rx="20.0"/>
+  <text class="c" x="290" y="39">Task goal</text>
+  <path class="e" d="M290 54L290 80" marker-end="url(#agent-workflow-a)"/>
+  <path class="n" d="M232.647 80H347.353L365 110L347.353 140H232.647L215 110Z"/>
+  <text class="c" x="290" y="115">Task type?</text>
+  <path class="e" d="M215 110L111 110Q105 110 105 116L105 162" marker-end="url(#agent-workflow-a)"/>
+  <rect x="121.5" y="99.5" width="73" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="158" y="114.5">Clear path</text>
+  <path class="e" d="M365 110L442 110" marker-end="url(#agent-workflow-a)"/>
+  <text class="c s" x="403" y="102">Decompose</text>
+  <rect class="n" x="445" y="87" width="150" height="46" rx="5"/>
+  <text class="c" x="520" y="115">Plan the subtasks</text>
+  <path class="e" d="M520 133L520 162" marker-end="url(#agent-workflow-a)"/>
+  <rect class="n" x="20" y="164" width="170" height="52" rx="5"/>
+  <text class="c" x="105" y="185">Deterministic workflow</text>
+  <text class="c" x="105" y="205">sets the next step</text>
+  <rect class="n" x="435" y="164" width="170" height="52" rx="5"/>
+  <text class="c" x="520" y="185">Model selects a tool</text>
+  <text class="c" x="520" y="205">within access and budget</text>
+  <path class="e" d="M190 190L268 190Q274 190 274 196L274 253" marker-end="url(#agent-workflow-a)"/>
+  <path class="e" d="M435 190L312 190Q306 190 306 196L306 253" marker-end="url(#agent-workflow-a)"/>
+  <path class="n" d="M195.824 253H384.176L403 285L384.176 317H195.824L177 285Z"/>
+  <text class="c" x="290" y="280">Does this write</text>
+  <text class="c" x="290" y="300">need confirmation?</text>
+  <path class="e" d="M290 317L290 360" marker-end="url(#agent-workflow-a)"/>
+  <rect x="279.5" y="325.5" width="21" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="290" y="340.5">No</text>
+  <path class="e" d="M403 285L514 285Q520 285 520 291L520 343" marker-end="url(#agent-workflow-a)"/>
+  <rect x="506.25" y="301.5" width="27.5" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="520" y="316.5">Yes</text>
+  <rect class="n" x="215" y="360" width="150" height="44" rx="5"/>
+  <text class="c" x="290" y="387">Run the tool</text>
+  <rect class="k" x="430" y="343" width="180" height="78" rx="5"/>
+  <text class="c" x="520" y="367">Human confirmation</text>
+  <text class="c" x="520" y="387">Revalidate any changes,</text>
+  <text class="c" x="520" y="407">then approve again</text>
+  <path class="e" d="M430 382L367 382" marker-end="url(#agent-workflow-a)"/>
+  <text class="c s" x="400" y="374">Approved</text>
+  <path class="e" d="M290 404L290 450" marker-end="url(#agent-workflow-a)"/>
+  <path class="n" d="M213.824 450H366.176L385 482L366.176 514H213.824L195 482Z"/>
+  <text class="c" x="290" y="487">Observe the result</text>
+  <path class="e" d="M385 482L514 482Q520 482 520 476L520 423" marker-end="url(#agent-workflow-a)"/>
+  <rect x="404.25" y="463" width="105.5" height="38" fill="#FFFFFF"/>
+  <text class="c s" x="457" y="478">Needs a person,</text>
+  <text class="c s" x="457" y="495">e.g. conflicts</text>
+  <path class="e r" d="M290 514L290 580" marker-end="url(#agent-workflow-b)"/>
+  <rect x="237.25" y="524" width="105.5" height="38" fill="#FFFFFF"/>
+  <text class="c s" x="290" y="539">Failed or not</text>
+  <text class="c s" x="290" y="556">enough evidence</text>
+  <path class="e" d="M354 512L354 539Q354 545 360 545L514 545Q520 545 520 551L520 580" marker-end="url(#agent-workflow-a)"/>
+  <rect x="410" y="534.5" width="60" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="440" y="549.5">Complete</text>
+  <rect class="n" x="215" y="582" width="150" height="44" rx="5"/>
+  <text class="c" x="290" y="609">Retry or fall back</text>
+  <rect class="n" x="445" y="582" width="150" height="44" rx="22.0"/>
+  <text class="c" x="520" y="609">Output and audit</text>
+  <path class="e" d="M610 382L636 382Q642 382 642 388L642 598Q642 604 636 604L597 604" marker-end="url(#agent-workflow-a)"/>
+  <rect x="608.75" y="454" width="66.5" height="72" fill="#FFFFFF"/>
+  <text class="c s" x="642" y="469">Rejected;</text>
+  <text class="c s" x="642" y="486">roll back</text>
+  <text class="c s" x="642" y="503">earlier</text>
+  <text class="c s" x="642" y="520">writes</text>
+  <path class="e r" d="M306 626L306 688Q306 694 312 694L443 694" marker-end="url(#agent-workflow-b)"/>
+  <rect x="324.5" y="683.5" width="99" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="374" y="698.5">Over the limit</text>
+  <rect class="n" x="445" y="672" width="150" height="44" rx="5"/>
+  <text class="c" x="520" y="699">Human review queue</text>
+  <path class="e" d="M520 672L520 628" marker-end="url(#agent-workflow-a)"/>
+  <path class="e" d="M215 604L111 604Q105 604 105 598L105 218" marker-end="url(#agent-workflow-a)"/>
+  <rect x="55.5" y="391" width="99" height="38" fill="#FFFFFF"/>
+  <text class="c s" x="105" y="406">Within limits,</text>
+  <text class="c s" x="105" y="423">fixed steps</text>
+  <path class="e" d="M274 626L274 746Q274 752 280 752L692 752Q698 752 698 746L698 196Q698 190 692 190L607 190" marker-end="url(#agent-workflow-a)"/>
+  <rect x="355.75" y="741.5" width="248.5" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="480" y="756.5">Within limits, model selects the tool</text>
+</svg>

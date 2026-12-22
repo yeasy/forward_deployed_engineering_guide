@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="772" viewBox="0 0 720 772" id="agent-workflow" role="img" aria-labelledby="agent-workflow-title agent-workflow-desc">
+  <title id="agent-workflow-title">Agent 工作流的执行、确认与退出路径</title>
+  <desc id="agent-workflow-desc">任务目标先按类型分流：路径明确的走确定性工作流，需要分解的先规划子任务，再由模型选择工具。两条路都要判断是不是须人工确认的写入，不是则直接执行，是则先经人工确认。观察结果后，完成的输出并审计，需人工的转人工确认，失败的重试或降级。重试未超限时，步骤固定的回到确定性工作流，由模型选工具的回到工具选择；超限则转人工队列。人工批准后执行，修改的重新校验并再次审批，拒绝则结束，已有写入的先回滚。</desc>
+  <style>
+    #agent-workflow { max-width: 100%; height: auto }
+    #agent-workflow text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #agent-workflow .c { text-anchor: middle }
+    #agent-workflow .s { font-size: 13px }
+    #agent-workflow .g { font-size: 12px; fill: #525252 }
+    #agent-workflow .t { font-weight: bold }
+    #agent-workflow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #agent-workflow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #agent-workflow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #agent-workflow .r { stroke: #FA4D56 }
+  </style>
+  <defs>
+    <marker id="agent-workflow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="agent-workflow-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+  </defs>
+  <rect width="720" height="772" fill="#FFFFFF"/>
+  <rect class="n" x="225" y="14" width="130" height="40" rx="20.0"/>
+  <text class="c" x="290" y="39">任务目标</text>
+  <path class="e" d="M290 54L290 80" marker-end="url(#agent-workflow-a)"/>
+  <path class="n" d="M232.647 80H347.353L365 110L347.353 140H232.647L215 110Z"/>
+  <text class="c" x="290" y="115">任务类型？</text>
+  <path class="e" d="M215 110L111 110Q105 110 105 116L105 162" marker-end="url(#agent-workflow-a)"/>
+  <rect x="128" y="99.5" width="60" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="158" y="114.5">路径明确</text>
+  <path class="e" d="M365 110L442 110" marker-end="url(#agent-workflow-a)"/>
+  <text class="c s" x="403" y="102">需分解</text>
+  <rect class="n" x="445" y="87" width="150" height="46" rx="5"/>
+  <text class="c" x="520" y="115">规划子任务</text>
+  <path class="e" d="M520 133L520 162" marker-end="url(#agent-workflow-a)"/>
+  <rect class="n" x="20" y="164" width="170" height="52" rx="5"/>
+  <text class="c" x="105" y="185">确定性工作流</text>
+  <text class="c" x="105" y="205">给出下一步</text>
+  <rect class="n" x="435" y="164" width="170" height="52" rx="5"/>
+  <text class="c" x="520" y="185">模型选择工具</text>
+  <text class="c" x="520" y="205">限白名单、权限和预算</text>
+  <path class="e" d="M190 190L268 190Q274 190 274 196L274 253" marker-end="url(#agent-workflow-a)"/>
+  <path class="e" d="M435 190L312 190Q306 190 306 196L306 253" marker-end="url(#agent-workflow-a)"/>
+  <path class="n" d="M195.824 253H384.176L403 285L384.176 317H195.824L177 285Z"/>
+  <text class="c" x="290" y="290">须人工确认的写入？</text>
+  <path class="e" d="M290 317L290 360" marker-end="url(#agent-workflow-a)"/>
+  <rect x="279.5" y="325.5" width="21" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="290" y="340.5">否</text>
+  <path class="e" d="M403 285L514 285Q520 285 520 291L520 343" marker-end="url(#agent-workflow-a)"/>
+  <rect x="509.5" y="301.5" width="21" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="520" y="316.5">是</text>
+  <rect class="n" x="215" y="360" width="150" height="44" rx="5"/>
+  <text class="c" x="290" y="387">执行工具</text>
+  <rect class="k" x="430" y="343" width="180" height="78" rx="5"/>
+  <text class="c" x="520" y="367">人工确认</text>
+  <text class="c" x="520" y="387">修改的重新校验，</text>
+  <text class="c" x="520" y="407">再次审批</text>
+  <path class="e" d="M430 382L367 382" marker-end="url(#agent-workflow-a)"/>
+  <text class="c s" x="400" y="374">批准</text>
+  <path class="e" d="M290 404L290 450" marker-end="url(#agent-workflow-a)"/>
+  <path class="n" d="M213.824 450H366.176L385 482L366.176 514H213.824L195 482Z"/>
+  <text class="c" x="290" y="487">观察结果</text>
+  <path class="e" d="M385 482L514 482Q520 482 520 476L520 423" marker-end="url(#agent-workflow-a)"/>
+  <rect x="418.5" y="463" width="73" height="38" fill="#FFFFFF"/>
+  <text class="c s" x="455" y="478">需人工，</text>
+  <text class="c s" x="455" y="495">如证据冲突</text>
+  <path class="e r" d="M290 514L290 580" marker-end="url(#agent-workflow-b)"/>
+  <rect x="260" y="524" width="60" height="38" fill="#FFFFFF"/>
+  <text class="c s" x="290" y="539">失败或</text>
+  <text class="c s" x="290" y="556">证据不足</text>
+  <path class="e" d="M354 512L354 539Q354 545 360 545L514 545Q520 545 520 551L520 580" marker-end="url(#agent-workflow-a)"/>
+  <rect x="423" y="534.5" width="34" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="440" y="549.5">完成</text>
+  <rect class="n" x="215" y="582" width="150" height="44" rx="5"/>
+  <text class="c" x="290" y="609">重试或降级</text>
+  <rect class="n" x="445" y="582" width="150" height="44" rx="22.0"/>
+  <text class="c" x="520" y="609">输出与审计</text>
+  <path class="e" d="M610 382L636 382Q642 382 642 388L642 598Q642 604 636 604L597 604" marker-end="url(#agent-workflow-a)"/>
+  <rect x="612" y="462.5" width="60" height="55" fill="#FFFFFF"/>
+  <text class="c s" x="642" y="477.5">拒绝；</text>
+  <text class="c s" x="642" y="494.5">已有写入</text>
+  <text class="c s" x="642" y="511.5">先回滚</text>
+  <path class="e r" d="M306 626L306 688Q306 694 312 694L443 694" marker-end="url(#agent-workflow-b)"/>
+  <rect x="368" y="683.5" width="34" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="385" y="698.5">超限</text>
+  <rect class="n" x="445" y="672" width="150" height="44" rx="5"/>
+  <text class="c" x="520" y="699">转人工队列</text>
+  <path class="e" d="M520 672L520 628" marker-end="url(#agent-workflow-a)"/>
+  <path class="e" d="M215 604L111 604Q105 604 105 598L105 218" marker-end="url(#agent-workflow-a)"/>
+  <rect x="75" y="391" width="60" height="38" fill="#FFFFFF"/>
+  <text class="c s" x="105" y="406">未超限，</text>
+  <text class="c s" x="105" y="423">步骤固定</text>
+  <path class="e" d="M274 626L274 746Q274 752 280 752L692 752Q698 752 698 746L698 196Q698 190 692 190L607 190" marker-end="url(#agent-workflow-a)"/>
+  <rect x="411" y="741.5" width="138" height="21" fill="#FFFFFF"/>
+  <text class="c s" x="480" y="756.5">未超限，由模型选工具</text>
+</svg>
