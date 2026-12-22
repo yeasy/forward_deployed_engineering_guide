@@ -13,7 +13,7 @@ python3 examples/capstone/baseline.py
 python3 examples/capstone/baseline.py --json
 ```
 
-第一条打印汇总表，第二条输出全部分子、分母和比例。脚本里已经写了去重、时区和状态冲突的处理办法，想独立完成练习，请先只看下面的字段说明。
+第一条打印汇总表，第二条输出全部分子、分母和比例。脚本里已有去重、时区和状态冲突的处理办法，独立完成练习前，请先只看下面的字段说明。
 
 ## 场景和窗口
 
@@ -53,9 +53,10 @@ python3 examples/capstone/baseline.py --json
 | 字段 | 含义 |
 | --- | --- |
 | `replan_id`、`event_id` | 重排编号、对应的异常消息编号 |
-| `suggestion_source`、`rule_version` | 建议来源（`MRP`、`PILOT`、`NONE`）和规则版本 |
+| `suggestion_source`、`rule_version` | 建议来源（`MRP`、`PILOT`，`NONE` 表示没有建议）和规则版本 |
 | `suggested_action` | `MOVE` 移动订单，`HOLD_SLOT` 保留原排程 |
-| `decision`、`reason` | 调度员原样接受、修改或拒绝；空值表示没有评审 |
+| `decision` | 调度员的评审结果：`ACCEPTED` 原样采纳，`EDITED` 修改后使用，`REJECTED` 拒绝；空值表示没有评审 |
+| `reason` | 修改或拒绝的原因：`STALE_STOCK` 库存数据过期，`LOCKED_ORDER` 订单已锁定，`NO_REPAIR_ETA` 没有预计修复时间，`CUSTOMER_PRIORITY` 与客户优先级冲突 |
 | `confirmed_at_utc` | 调度员在 ERP 确认新排程的时间，UTC |
 | `erp_status` | `CONFIRMED` 已确认，`OPEN` 未确认 |
 | `reverted_24h` | `Y` 表示确认后 24 小时内被撤销 |

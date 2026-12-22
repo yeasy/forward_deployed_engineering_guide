@@ -53,9 +53,10 @@ The week between the windows was used for deployment. Its records remain in the 
 | Field | Meaning |
 | --- | --- |
 | `replan_id`, `event_id` | Rescheduling ID and the exception message it answers |
-| `suggestion_source`, `rule_version` | Source of the suggestion (`MRP`, `PILOT`, or `NONE`) and rule version |
+| `suggestion_source`, `rule_version` | Source of the suggestion (`MRP`, `PILOT`, or `NONE` when there was no suggestion) and rule version |
 | `suggested_action` | `MOVE` the order or `HOLD_SLOT` to keep the current schedule |
-| `decision`, `reason` | Whether the scheduler accepted the suggestion as is, edited it, or rejected it. Blank means no review |
+| `decision` | The scheduler's review: `ACCEPTED` as is, `EDITED` before use, or `REJECTED`. Blank means no review |
+| `reason` | Why the suggestion was edited or rejected: `STALE_STOCK` (out-of-date inventory data), `LOCKED_ORDER`, `NO_REPAIR_ETA` (no estimated repair time), or `CUSTOMER_PRIORITY` (conflict with customer priority) |
 | `confirmed_at_utc` | Time the scheduler confirmed the new schedule in ERP, in UTC |
 | `erp_status` | `CONFIRMED` or `OPEN` |
 | `reverted_24h` | `Y` means the change was reversed within 24 hours of confirmation |

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import importlib.util
+import re
 import shutil
 import sys
 import tempfile
@@ -118,6 +119,11 @@ class BrokenExportTests(unittest.TestCase):
                 lambda rows: rows[0].update(event_id=rows[1]["event_id"]),
             ),
             "no rescheduling record": ("erp_replans.csv", lambda rows: rows.pop(0)),
+            "duplicate order": ("erp_orders.csv", lambda rows: rows.append(dict(rows[0]))),
+            "plant differs": (
+                "mes_exceptions.csv",
+                lambda rows: rows[0].update(plant="HP" if rows[0]["plant"] != "HP" else "SZ"),
+            ),
         }
         for message, (name, change) in cases.items():
             with self.subTest(message), self.assertRaisesRegex(ValueError, message):
@@ -152,6 +158,52 @@ class PublishedNumberTests(unittest.TestCase):
             for cells in expected:
                 with self.subTest(language=language, cells=cells):
                     self.assertIn(cells, rows)
+
+    def test_type_table_matches_the_script(self):
+        by_type, by_order = self.report["baseline_by_type"], self.report["baseline_by_order_type"]
+        groups = [by_type[name] for name in ("MATERIAL", "DELAY", "EQUIPMENT")]
+        groups += [by_order[name] for name in ("STANDARD", "RUSH")]
+        for language, (answer, _) in PAGES.items():
+            table = [row[1:] for row in table_rows(answer.read_text(encoding="utf-8"))]
+            expected = [[str(g[key]) for g in groups] for key in ("exceptions", "median_minutes", "timed")]
+            expected += [
+                [self.share(language, g, *keys) for g in groups]
+                for keys in (
+                    ("accepted", "reviewed", "acceptance_pct"),
+                    ("reverted", "confirmed", "reverted_pct"),
+                    ("incomplete", "exceptions", "incomplete_pct"),
+                )
+            ]
+            for cells in expected:
+                with self.subTest(language=language, cells=cells):
+                    self.assertIn(cells, table)
+
+    def test_every_failed_suggestion_is_listed_under_its_reason(self):
+        groups = {frozenset(ids) for ids in self.report["pilot_sz_failures"].values()}
+        for answer, _ in PAGES.values():
+            listed = {
+                frozenset(re.findall(r"EV-\d+", row[1]))
+                for row in table_rows(answer.read_text(encoding="utf-8"))
+                if len(row) == 3 and "EV-" in row[1]
+            }
+            self.assertEqual(listed, groups)
+
+    def test_undated_cases_all_arrived_after_confirmation(self):
+        mistakes = self.report["common_mistakes"]
+        self.assertEqual(
+            mistakes["undated_cases"], mistakes["undated_cases_received_after_confirmation"]
+        )
+
+    def test_readme_explains_every_decision_and_reason(self):
+        used = {
+            row[field]
+            for row in baseline.read(EXAMPLE / "data" / "erp_replans.csv")
+            for field in ("decision", "reason", "suggested_action", "suggestion_source", "erp_status")
+            if row[field]
+        }
+        for name in ("README.md", "README.en.md"):
+            text = (EXAMPLE / name).read_text(encoding="utf-8")
+            self.assertEqual({value for value in used if f"`{value}`" not in text}, set(), name)
 
     def test_gate_table_matches_the_script(self):
         for language, (answer, _) in PAGES.items():

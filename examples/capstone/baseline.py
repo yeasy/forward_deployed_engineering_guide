@@ -44,9 +44,11 @@ class Record:
     exception_type: str
     local_day: date
     detected_at: datetime | None  # UTC
+    received_at: datetime  # UTC
     confirmed_at: datetime | None  # UTC
     mes_status: str
     erp_status: str
+    order_type: str
     customer_tier: str
     planner_lock: bool
     source: str
@@ -118,8 +120,15 @@ def load(data: Path = DATA) -> tuple[list[dict[str, str]], list[dict[str, str]],
     orders = read(data / "erp_orders.csv")
     raw_events = read(data / "mes_exceptions.csv")
     replans = read(data / "erp_replans.csv")
-    order_by_id = {row["order_id"]: row for row in orders}
     events, canonical = deduplicate(raw_events)
+
+    order_by_id: dict[str, dict[str, str]] = {}
+    for row in orders:
+        if row["order_id"] in order_by_id:
+            raise ValueError(f"{row['order_id']}: duplicate order")
+        if row["plant"] not in PLANT_UTC_OFFSET:
+            raise ValueError(f"{row['order_id']}: no UTC offset for plant {row['plant']!r}")
+        order_by_id[row["order_id"]] = row
 
     replan_by_event: dict[str, dict[str, str]] = {}
     for row in replans:
@@ -137,6 +146,8 @@ def load(data: Path = DATA) -> tuple[list[dict[str, str]], list[dict[str, str]],
             raise ValueError(f"{event_id}: no UTC offset for plant {plant!r}")
         if event["order_id"] not in order_by_id:
             raise ValueError(f"{event_id}: unknown order {event['order_id']}")
+        if plant != order_by_id[event["order_id"]]["plant"]:
+            raise ValueError(f"{event_id}: plant differs from order {event['order_id']}")
         if event_id not in replan_by_event:
             raise ValueError(f"{event_id}: no rescheduling record")
         order, replan = order_by_id[event["order_id"]], replan_by_event[event_id]
@@ -145,6 +156,7 @@ def load(data: Path = DATA) -> tuple[list[dict[str, str]], list[dict[str, str]],
             if event["detected_at_local"]
             else None
         )
+        received = parse_utc(event["received_at_utc"])
         confirmed = replan["confirmed_at_utc"]
         records.append(
             Record(
@@ -154,11 +166,13 @@ def load(data: Path = DATA) -> tuple[list[dict[str, str]], list[dict[str, str]],
                 exception_type=event["exception_type"],
                 # The receipt time places a case in a window when the detection time
                 # is missing. It never stands in for the start of handling.
-                local_day=local_day(detected or parse_utc(event["received_at_utc"]), plant),
+                local_day=local_day(detected or received, plant),
                 detected_at=detected and detected.astimezone(timezone.utc),
+                received_at=received,
                 confirmed_at=parse_utc(confirmed) if confirmed else None,
                 mes_status=event["mes_status"],
                 erp_status=replan["erp_status"],
+                order_type=order["order_type"],
                 customer_tier=order["customer_tier"],
                 planner_lock=order["planner_lock"] == "Y",
                 source=replan["suggestion_source"],
@@ -185,6 +199,7 @@ def summarize(records: list[Record], order_count: int | None = None) -> dict:
     minutes = [r.handling_minutes for r in records if r.handling_minutes is not None]
     reviewed = [r for r in records if r.decision]
     accepted = sum(r.decision == "ACCEPTED" for r in reviewed)
+    edited = sum(r.decision == "EDITED" for r in reviewed)
     confirmed = [r for r in records if r.erp_status == "CONFIRMED"]
     reverted = sum(r.reverted for r in confirmed)
     incomplete = sum(r.incomplete for r in records)
@@ -193,6 +208,8 @@ def summarize(records: list[Record], order_count: int | None = None) -> dict:
         "timed": len(minutes),
         "median_minutes": round(median(minutes), 1) if minutes else None,
         "accepted": accepted,
+        "edited": edited,
+        "rejected": len(reviewed) - accepted - edited,
         "reviewed": len(reviewed),
         "acceptance_pct": ratio(accepted, len(reviewed)),
         "reverted": reverted,
@@ -201,6 +218,7 @@ def summarize(records: list[Record], order_count: int | None = None) -> dict:
         "incomplete": incomplete,
         "incomplete_pct": ratio(incomplete, len(records)),
         "status_conflicts": sum(r.status_conflict for r in records),
+        "locked": sum(r.planner_lock for r in records),
         "locked_moves": sum(r.planner_lock and r.action == "MOVE" for r in records),
     }
     if order_count is not None:
@@ -211,6 +229,21 @@ def summarize(records: list[Record], order_count: int | None = None) -> dict:
             affected_pct=ratio(affected, order_count),
         )
     return result
+
+
+def split(records: list[Record], field: str, names: tuple[str, ...]) -> dict:
+    return {name: summarize([r for r in records if getattr(r, field) == name]) for name in names}
+
+
+def failure_samples(records: list[Record]) -> dict[str, list[str]]:
+    """Suggestions that were edited, rejected, or reversed, grouped by reason."""
+    samples: dict[str, list[str]] = {}
+    for r in records:
+        if r.decision in ("EDITED", "REJECTED"):
+            samples.setdefault(r.reason, []).append(r.event_id)
+        elif r.decision == "ACCEPTED" and r.reverted:
+            samples.setdefault("ACCEPTED_THEN_REVERTED", []).append(r.event_id)
+    return samples
 
 
 def common_mistakes(raw_events: list[dict[str, str]], records: list[Record]) -> dict:
@@ -235,11 +268,16 @@ def common_mistakes(raw_events: list[dict[str, str]], records: list[Record]) -> 
         for r in baseline
         if r.handling_minutes is not None
     ]
+    undated = [r for r in baseline if r.detected_at is None]
     return {
         "rows_without_deduplication": len(raw),
         "count_deduplicated_by_order_only": len({r.order_id for r in baseline}),
         "negative_durations_if_local_read_as_utc": sum(value < 0 for value in shifted),
         "median_if_local_read_as_utc": round(median(shifted), 1),
+        "undated_cases": len(undated),
+        "undated_cases_received_after_confirmation": sum(
+            r.confirmed_at is not None and r.received_at > r.confirmed_at for r in undated
+        ),
         "closed_according_to_erp": sum(r.erp_status == "CONFIRMED" for r in baseline),
         "closed_according_to_mes": sum(r.mes_status == "RESUMED" for r in baseline),
     }
@@ -290,13 +328,14 @@ def build_report(data: Path = DATA) -> dict:
             )
     for window in WINDOWS:
         rows = [r for r in records if r.plant == "SZ" and in_window(r.local_day, window)]
-        report[f"{window}_sz_by_type"] = {
-            name: summarize([r for r in rows if r.exception_type == name]) for name in TYPES
-        }
+        report[f"{window}_sz_by_type"] = split(rows, "exception_type", TYPES)
+    report["pilot_sz_failures"] = failure_samples(
+        [r for r in records if r.plant == "SZ" and in_window(r.local_day, "pilot")]
+    )
     everything = [r for r in records if in_window(r.local_day, "baseline")]
-    report["baseline_by_type"] = {
-        name: summarize([r for r in everything if r.exception_type == name]) for name in TYPES
-    }
+    report["baseline_by_type"] = split(everything, "exception_type", TYPES)
+    report["baseline_by_order_type"] = split(everything, "order_type", ("STANDARD", "RUSH"))
+    report["baseline_by_source"] = split(everything, "source", ("MRP", "NONE"))
     report["common_mistakes"] = common_mistakes(raw_events, records)
     report["gates"] = gates(report)
     return report
@@ -305,6 +344,7 @@ def build_report(data: Path = DATA) -> dict:
 def show(report: dict) -> None:
     columns = (
         ("exceptions", "exceptions"),
+        ("timed", "timed"),
         ("median_minutes", "median_min"),
         ("acceptance_pct", "accept_%"),
         ("reverted_pct", "revert_%"),
@@ -319,6 +359,9 @@ def show(report: dict) -> None:
                 verdict = "PASS" if gate["passed"] else "FAIL"
                 print(f"{gate['gate']}  {verdict}  {gate['metric']:<26}"
                       f"{gate['actual']:>6}  {gate['threshold']}")
+        elif section == "pilot_sz_failures":
+            for reason, event_ids in groups.items():
+                print(f"{reason:<26}{', '.join(event_ids)}")
         elif section == "common_mistakes":
             for name, value in groups.items():
                 print(f"{name:<42}{value:>8}")
