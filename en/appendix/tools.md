@@ -6,15 +6,15 @@ This index groups tools by the capabilities they support in the FDE workflow. Be
 
 [Backstage](https://backstage.io/docs/) supports service catalogs, technical documentation, service creation from templates, and a central portal for platform services. FDE teams can use it to give customers a unified view of their systems, owners, runtime environments, dependencies, runbooks, and deployment interfaces.
 
-[Humanitec](https://humanitec.com/) provides Platform Orchestrator and the Score workload specification. It can dynamically generate application configurations and infrastructure manifests across environments and clouds. Teams often use it as an orchestration layer alongside Backstage.
+[Humanitec](https://humanitec.com/) provides Platform Orchestrator and the open source Score workload specification. It can dynamically generate application configurations and infrastructure manifests across environments and clouds. It can serve as the orchestration layer behind a portal.
 
-[Port](https://www.port.io/) is a SaaS developer portal that emphasizes configurable catalogs, self-service actions, and scorecards. It suits customers who want to launch a portal quickly without hosting Backstage themselves.
+[Port](https://www.port.io/) is a SaaS developer portal with configurable catalogs, self-service actions, and scorecards. It suits customers who want to launch a portal quickly without hosting Backstage themselves.
 
 [Cortex](https://www.cortex.io/) complements its service catalog with engineering health scorecards and self-service workflows. It suits organizations that use quantitative metrics to manage engineering maturity.
 
 ### Containers and Cloud-Native Platforms
 
-[Kubernetes](https://kubernetes.io/docs/) is one of the de facto standards for cloud-native delivery. It supports containerized applications, declarative deployments, elastic scaling, and self-healing. Service meshes such as [Istio](https://istio.io/latest/docs/) can manage east-west traffic, provide mutual TLS, split traffic, and enforce policies. Introduce a service mesh only when the benefits clearly justify the added complexity.
+[Kubernetes](https://kubernetes.io/docs/) is the de facto standard for container orchestration. It supports containerized applications, declarative deployments, elastic scaling, and self-healing. Service meshes such as [Istio](https://istio.io/latest/docs/) can manage east-west traffic, provide mutual TLS, split traffic, and enforce policies. Introduce a service mesh only when the benefits clearly justify the added complexity.
 
 ### GitOps and Delivery Controls
 
@@ -30,7 +30,7 @@ This index groups tools by the capabilities they support in the FDE workflow. Be
 
 ### Reliable Workflows
 
-[Temporal](https://docs.temporal.io/) supports long-running transactions, cross-system workflows, approvals, retries, compensating actions, and failure recovery. Integrations at customer sites often involve ERP, CRM, ticketing, warehousing, payments, human approvals, and third-party APIs. These workflows are typically more complex than a single HTTP request. A reliable workflow engine can substantially reduce the cost of handling exceptions.
+[Temporal](https://docs.temporal.io/) supports long-running transactions, cross-system workflows, approvals, retries, compensating actions, and failure recovery. Integrations at customer sites often involve ERP, CRM, ticketing, warehousing, payments, human approvals, and third-party APIs. These workflows are typically more complex than a single HTTP request. A reliable workflow engine reduces the amount of exception handling that teams have to write themselves.
 
 ### Data Orchestration
 
@@ -50,11 +50,11 @@ This index groups tools by the capabilities they support in the FDE workflow. Be
 
 ### Evaluation and Regression Testing
 
-[OpenAI Evals](https://developers.openai.com/api/docs/guides/evals), [Ragas](https://docs.ragas.io/), [promptfoo](https://www.promptfoo.dev/docs/intro/), [Langfuse](https://langfuse.com/docs), [Arize Phoenix](https://arize.com/docs/phoenix), and [Braintrust](https://www.braintrust.dev/docs) support offline evaluation, trace analysis, and regression gates for LLMs, RAG systems, and agents. FDE teams should define task samples, scoring functions, and procedures for handling failures before choosing tools.
+[Ragas](https://docs.ragas.io/), [promptfoo](https://www.promptfoo.dev/docs/intro/), [Langfuse](https://langfuse.com/docs), [Arize Phoenix](https://arize.com/docs/phoenix), and [Braintrust](https://docs.braintrust.dev/) support offline evaluation, trace analysis, and regression gates for LLMs, RAG systems, and agents. The OpenAI Evals API and dashboard shut down on November 30, 2026. Existing evaluations can move to promptfoo with the [official migration guide](https://developers.openai.com/api/docs/guides/evals). FDE teams should define task samples, scoring functions, and procedures for handling failures before choosing tools.
 
 ### Guardrails and Runtime Protection
 
-[NVIDIA NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview), [Llama Guard](https://developer.meta.com/ai/docs/model-cards-and-prompt-formats/llama-guard-3/), [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html), and [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) can enforce content safety policies, trigger refusals, apply policy constraints, and block high-risk outputs. They cannot replace identity management, authorization, or auditing. They provide one layer of control over model inputs, model outputs, and tool execution.
+[NVIDIA NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview), [Llama Guard](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama-guard-3), [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html), and [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) can enforce content safety policies, trigger refusals, apply policy constraints, and block high-risk outputs. They cannot replace identity management, authorization, or auditing. They provide one layer of control over model inputs, model outputs, and tool execution.
 
 ### AI Gateways and Model Routing
 
@@ -66,9 +66,9 @@ This index groups tools by the capabilities they support in the FDE workflow. Be
 
 [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/) (formerly Azure AI Foundry, renamed in November 2025) integrates a model catalog, agents, evaluations, and responsible AI tools on Azure. It suits customers already in the Microsoft ecosystem who need private networking and compliance audits.
 
-[Amazon Bedrock](https://docs.aws.amazon.com/bedrock/) offers model hosting for multiple providers, Guardrails, Knowledge Bases, and Agents within AWS Regions. Integration costs are relatively low for projects that already manage data and permissions on AWS.
+[Amazon Bedrock](https://docs.aws.amazon.com/bedrock/) hosts models from multiple providers within AWS Regions, along with Guardrails and Knowledge Bases. Integration costs are relatively low for projects that already manage data and permissions on AWS. The original Bedrock Agents is now called Agents Classic and no longer accepts new customers. New agent projects should use [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html).
 
-[Google Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform) (formerly Vertex AI) brings together the Gemini model family, Model Garden, Pipelines, and Model Registry on GCP. It suits projects that need TPUs, BigQuery data, or deep integration with Google Workspace workflows.
+[Google Gemini platform](https://docs.cloud.google.com/gemini/platform) (formerly Vertex AI, then Gemini Enterprise Agent Platform) brings together the Gemini model family, Model Garden, Pipelines, and Model Registry on GCP. It suits projects that need TPUs, BigQuery data, or deep integration with Google Workspace workflows.
 
 ### Model and Experiment Governance
 

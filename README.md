@@ -10,13 +10,13 @@
 
 ## 关于本书
 
-Forward Deployed Engineering，简称 FDE，本书译作“前线部署工程”。它是指把工程师嵌入真实业务现场，用软件、数据、AI、平台和运营方法解决复杂组织问题的工程实践，有别于传统售前、外包实施或一次性顾问交付。FDE 的目标是把模糊问题转化为可运行、可观测、可治理、可持续演进的生产系统，交付物不止于方案文档。
+前线部署工程（Forward Deployed Engineering，FDE）让工程师进入客户的业务现场，用软件、数据和 AI 解决实际问题。它有别于售前支持、外包实施和一次性顾问项目：工程师从一个尚不清晰的问题入手，最终交付客户能够自行运行、监控、治理和改进的生产系统。
 
-FDE 已从少数公司的组织实践扩展为企业 AI 和数字化转型的重要交付模式：
+FDE 起初是少数公司的做法，如今也用于企业 AI 的规模化交付：
 
-- Palantir 的 FDE 实践将这一角色带入行业视野，并在 Foundry 文档中提供 [AI FDE](https://www.palantir.com/docs/foundry/ai-fde/overview)。
-- OpenAI 推出 [OpenAI Deployment Company](https://openai.com/index/openai-launches-the-deployment-company/)，强调工程师嵌入组织、识别高影响场景、重构关键工作流。
-- Accenture 与 Microsoft 成立面向企业 AI 规模化的 [FDE 实践](https://newsroom.accenture.com/news/2026/accenture-launches-microsoft-forward-deployed-engineering-practice-to-help-organizations-scale-ai-across-the-enterprise)。
+- Palantir 的 FDE 实践让这一角色为业界所知，它的 Foundry 平台还提供了 [AI FDE](https://www.palantir.com/docs/foundry/ai-fde/overview)，由 Agent 按对话指令操作平台。
+- OpenAI 成立 [OpenAI Deployment Company](https://openai.com/index/openai-launches-the-deployment-company/)，派工程师进入客户组织，找出 AI 影响最大的环节，重构关键工作流。
+- Accenture 与 Microsoft 合作设立 [FDE 业务](https://newsroom.accenture.com/news/2026/accenture-launches-microsoft-forward-deployed-engineering-practice-to-help-organizations-scale-ai-across-the-enterprise)，帮助企业规模化应用 AI。
 
 本书面向希望系统掌握 FDE 的工程师、技术负责人、产品经理、解决方案架构师、平台工程师、AI 应用开发者和企业数字化负责人。
 
@@ -26,7 +26,7 @@ FDE 已从少数公司的组织实践扩展为企业 AI 和数字化转型的重
 - **即将进入客户现场** · 从[第二章 · 现场问题发现](https://yeasy.gitbook.io/forward_deployed_engineering_guide/di-yi-bu-fen-ru-men-pian-li-jie-fde/02_discovery)开始。选一条业务流程，记录现状与约束，写出第一轮试点要验证的假设。
 - **准备将试点转入生产** · 从[用户上线与运营切换](https://yeasy.gitbook.io/forward_deployed_engineering_guide/di-san-bu-fen-sheng-chan-pian-ai-yuan-sheng-xi-tong/11_production/11.4_launch)开始，制定分批切换计划，用[交付证据包模板](appendix/templates.md)检查数据、安全、LLMOps 和运维证据，以及回滚和接管的条件与负责人。
 
-想完整演练一次交付，可以用[综合实战](appendix/capstone.md)中的制造案例，从现场调研做起，交付一份可供客户接管评审的证据包。案例配有[合成数据和计算脚本](https://github.com/yeasy/forward_deployed_engineering_guide/tree/main/examples/capstone)，算完基线后，可以对照[示范答案](appendix/capstone_answer.md)检查数字、数据契约和验收结论。可从[交付证据包模板](appendix/templates.md)填写基线和现场约束，最后用[硬失败条件](appendix/capstone.md#硬失败条件)检查接管结果。
+想完整演练一次交付，可以用[综合实战](appendix/capstone.md)中的制造案例，从现场调研做起，交付一份可供客户接管评审的证据包。案例配有[合成数据和计算脚本](https://github.com/yeasy/forward_deployed_engineering_guide/tree/main/examples/capstone)，算完基线后，可以对照[示范答案](appendix/capstone_answer.md)检查数字、数据契约和验收结论。基线和现场约束可填入[交付证据包模板](appendix/templates.md)，最后用[硬失败条件](appendix/capstone.md#硬失败条件)检查接管结果。
 
 <details>
 
@@ -75,7 +75,7 @@ mdpress-cli serve .
 
 ```bash
 python3 check_project_rules.py
-mdpress build --format site,pdf,epub .
+mdpress-cli build --format site,pdf,epub .
 ```
 
 构建可离线阅读的单文件 HTML 需要 Pandoc 3.5、Chrome 和 Node.js。将 `CHROME_BIN` 设为本机 Chrome 可执行文件路径。
@@ -95,11 +95,11 @@ python3 tools/build_html_reader.py --book-dir . --title "前线部署工程实�
 
 <summary>预览版、持续集成与发布</summary>
 
-默认分支的预览版随主线更新，提供 [PDF](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide.pdf)、[单文件 HTML](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide.html)和 [SHA256SUMS](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/SHA256SUMS)。正式版本另带构建来源证明。
+默认分支的预览版随主线更新，提供中文 [PDF](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide.pdf)、中文[单文件 HTML](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide.html)、英文 [PDF](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/forward_deployed_engineering_guide-en.pdf) 和 [SHA256SUMS](https://github.com/yeasy/forward_deployed_engineering_guide/releases/download/preview-pdf/SHA256SUMS)。正式版本目前只有中文版，另带构建来源证明。
 
-- `CI` 在推送到 `main`、提交 Pull Request 或手动触发时运行测试和项目检查，并构建、验证 PDF、单文件 HTML 和校验和。
-- `Update Preview Publications` 在只读任务中构建并验证 PDF、HTML 和校验和，再由独立任务发布到 `preview-pdf`。
-- `Auto Release` 在推送 `v*` 标签时构建 PDF、HTML 和校验和，再由独立任务生成构建来源证明并发布到 GitHub Releases。手动触发仅生成验证后的构建产物。
-- `Dependabot auto-merge` 仅对 GitHub Actions 的低风险补丁和小版本更新启用自动合并，要求目标分支已配置必需检查。
+- `CI` 在推送到 `main`、提交 Pull Request 或手动触发时运行测试和项目检查，并构建、验证中文 PDF、单文件 HTML 和校验和。
+- `Update Preview Publications` 在只读任务中构建并验证中英文 PDF、中文 HTML 和校验和，再由独立任务发布到 `preview-pdf`。
+- `Auto Release` 在推送 `v*` 标签时构建中文 PDF、HTML 和校验和，再由独立任务生成构建来源证明并发布到 GitHub Releases。手动触发仅生成验证后的构建产物。
+- `Dependency auto-merge` 自动合并 GitHub Actions 的补丁和小版本更新，主版本和 0.x 小版本升级留待人工审查。默认分支须启用保护，并把相关检查设为必需。
 
 </details>

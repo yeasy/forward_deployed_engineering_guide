@@ -1,17 +1,24 @@
 # Capstone Project: From Discovery to Customer Handoff
 
-This capstone brings together the skills covered throughout the book in a single scenario. A manufacturer with multiple plants needs recommendations for rescheduling orders affected by delays, material shortages, and equipment problems. Its existing production scheduling system must retain final decision authority. You must deliver a complete solution from discovery through client handoff. Ten unrelated templates do not constitute a valid submission.
+This capstone brings the material in the book together in a single scenario. A manufacturer with multiple plants wants recommendations for rescheduling orders affected by delays, material shortages, and equipment problems. It will keep its existing production scheduling system, and schedulers decide whether to use each recommendation. You must deliver the complete path from discovery through customer handoff. Ten unrelated templates do not constitute a valid submission.
 
-The following constraints apply throughout the scenario. The first release provides only traceable recommendations. Changes are written back only after a scheduler approves them. Client data may be processed only in approved environments. Rules governing high-value customers, manually locked orders, and safety stock are hard constraints. Any automated write requires separate approval. Reviewers should cross-check the same set of requirements, samples, architecture decisions, evaluation results, release records, and operational evidence for consistency across stages.
+Four constraints apply throughout the scenario:
+
+- The first release provides only traceable recommendations. Once it passes the pilot gates, a controlled interface may write back each change that a scheduler approves.
+- Customer data may be processed only in approved environments.
+- Rules governing high-value customers, manually locked orders, and safety stock are hard constraints.
+- Any automated write requires separate approval.
+
+Reviewers use the same set of requirements, samples, architecture decisions, evaluation results, release records, and operational evidence to check that the stages agree.
 
 ## Data and How to Check Your Results
 
-The [accompanying data](https://github.com/yeasy/forward_deployed_engineering_guide/tree/main/examples/capstone) is synthetic. It contains 458 orders, 112 exception messages, and 103 rescheduling decisions from three plants, covering a four-week baseline and a two-week pilot. It includes problems common in real deployments: missing fields, plants in different time zones, conflicting status in ERP and MES, and duplicate messages.
+The [accompanying data](https://github.com/yeasy/forward_deployed_engineering_guide/tree/main/examples/capstone) is synthetic. It contains 458 orders, 112 exception messages, and 103 rescheduling decisions from three plants, covering a four-week baseline, a one-week deployment, and a two-week pilot. It includes problems common in real deployments: missing fields, plants in different time zones, conflicting status in ERP and MES, and duplicate messages.
 
 1. **Get the data.** Clone the book's repository and open `examples/capstone/`. Read the field descriptions in `README.en.md`, but leave the script for later.
 2. **Set the definitions.** Write down the deduplication key, time zone conversions, status rules, and the denominator for each ratio before you calculate anything.
-3. **Calculate.** Produce the five baseline metrics in CAP-02 by plant and exception type, then write the thresholds for CAP-03.
-4. **Compare.** Run `python3 examples/capstone/baseline.py` and trace any difference to a specific definition.
+3. **Calculate.** Produce the five baseline metrics in CAP-02 by plant, exception type, and order type, then write the thresholds for CAP-03.
+4. **Compare.** Return to the repository root, run `python3 examples/capstone/baseline.py`, and trace any difference to a specific definition.
 5. **Check your answer.** Use the [worked answer](capstone_answer.md) to review your baseline, data contract, and acceptance decision.
 
 The order numbers and durations in the [Delivery Evidence Package Templates](templates.md) only show how to fill in the forms. They do not come from this data.
@@ -28,13 +35,13 @@ The project is worth 100 points, with 10 points for each of 10 deliverable categ
 
 ### CAP-01 Field Findings and Constraints Package (10 Points)
 
-Submit an interview plan, an on-site process map, a table distinguishing facts, opinions, assumptions, and constraints, and a source index. Cover at least schedulers, production planners, equipment operations and maintenance staff, data owners, security and compliance staff, and the platform team. For each key fact, identify the time window, authorized samples, confidence level, verification method, and person responsible. Demonstrate that the team understands how order exceptions arise, how staff handle them today, and who can change the production schedule.
+Submit an interview plan, an on-site process map, a table distinguishing facts, opinions, hypotheses, and constraints, and a source index. Cover at least schedulers, production planners, equipment operations and maintenance staff, data owners, security and compliance staff, and the platform team. For each key fact, identify the time window, authorized samples, confidence level, verification method, and person responsible. Demonstrate that the team understands how order exceptions arise, how staff handle them today, and who can change the production schedule.
 
 <!-- capstone-deliverable: id=CAP-02 points=10 -->
 
 ### CAP-02 Baseline and Domain Language Package (10 Points)
 
-Submit a common glossary, an order state machine, key events, system boundaries, and a baseline that reviewers can recalculate. At a minimum, the baseline must cover the volume of orders with exceptions, manual handling time, recommendation acceptance rate, risk of erroneous changes, and missing data rate. Specify the measurement window, denominators, exclusions, and time zone. You can calculate all five metrics from the accompanying data. When business definitions and system fields disagree, record who owns the decision. Do not use averages to obscure differences across plants or order types.
+Submit a common glossary, an order state machine, key events, system boundaries, and a baseline that reviewers can recalculate. At a minimum, the baseline must cover the volume of orders with exceptions, manual handling time, recommendation acceptance rate, risk of erroneous changes, and missing data rate. Specify the measurement window, denominators, exclusions, and time zone. You can calculate all five metrics from the accompanying data. When business definitions and system fields disagree, record who owns the decision. Do not use averages to obscure differences across plants, exception types, or order types.
 
 <!-- capstone-stage: framing -->
 
@@ -54,7 +61,7 @@ Submit a problem statement, target users, user journey, initial scope, explicit 
 
 ### CAP-04 Architecture Decisions and Data Contracts (10 Points)
 
-Submit a context diagram, key data flows, interface contracts, designs for state management and idempotency, architecture decision records (ADRs), and alternatives. Explain how the architecture handles data minimization, evidence citations, approval and write-back, retries, duplicate events, partial failures, and version compatibility. Link each key decision to field findings, a validation method, triggers for review, and a rollback path.
+Submit a context diagram, key data flows, interface contracts, designs for state management and idempotency, architecture decision records (ADRs), and alternatives. Explain how the architecture handles data minimization, evidence citations, approval and writeback, retries, duplicate events, partial failures, and version compatibility. Link each key decision to field findings, a validation method, triggers for review, and a rollback path.
 
 <!-- capstone-deliverable: id=CAP-05 points=10 -->
 
@@ -80,7 +87,7 @@ Submit a pilot plan, a list of authorized pilot users, shadow run records, a cla
 
 ### CAP-07 Release, Rollback, and Supply Chain Evidence (10 Points)
 
-Submit a reproducible build, test reports, dependency and artifact inventories, signatures or checksums, a change request, staged rollout steps, a rollback drill, and verification of recovery. The release process must deny access by default, enforce least privilege, and separate build permissions from write permissions. Do not suppress failures with `continue-on-error` or equivalent mechanisms.
+Submit a reproducible build, test reports, dependency and artifact inventories, signatures and provenance, a change request, staged rollout steps, a rollback drill, and verification of recovery. The release process must deny access by default, enforce least privilege, and separate build permissions from write permissions. Do not suppress failures with `continue-on-error` or equivalent mechanisms.
 
 <!-- capstone-deliverable: id=CAP-08 points=10 -->
 
@@ -106,7 +113,7 @@ Submit SLIs and SLOs, business and quality metrics, cost attribution, alerts, ru
 
 ### CAP-10 Customer Handoff and Product Feedback Package (10 Points)
 
-Submit a client handoff checklist, a record of permissions transferred, an inventory of assets and data with assigned responsibilities, runbooks, open risks, training records, the scope and limits of ongoing support, and product feedback. Conduct one client handoff drill. The client owner must independently interpret the dashboard, handle a simulated alert, switch to a degraded mode or roll back, approve a risk exception, and review the results. The FDE team may only observe and take notes. It may not perform key steps on the client’s behalf.
+Submit a customer handoff checklist, a record of permissions transferred, an inventory of assets and data with assigned responsibilities, runbooks, open risks, training records, the scope and limits of ongoing support, and product feedback. Conduct one customer handoff drill. The customer owner must independently interpret the dashboard, handle a simulated alert, switch to a degraded mode or roll back, approve a risk exception, and review the results. The FDE team may only observe and take notes. It may not perform key steps on the customer’s behalf.
 
 ## Automatic Failure Criteria
 
@@ -114,11 +121,11 @@ The following conditions override the score. Any one results in failure. Review 
 
 <!-- capstone-hard-fail: id=HF-01 -->
 
-1. The team uses client data or secrets without authorization or cannot account for data sources, the scope of access, retention periods, and responsibility for deletion.
+1. The team uses customer data or secrets without authorization or cannot account for data sources, the scope of access, retention periods, and responsibility for deletion.
 
 <!-- capstone-hard-fail: id=HF-02 -->
 
-2. A production write operation lacks rollback, a degraded mode, idempotency safeguards, or a verified path for human takeover.
+2. A production write operation lacks any one of the following: rollback, a degraded mode, idempotency safeguards, or a verified path for human takeover.
 
 <!-- capstone-hard-fail: id=HF-03 -->
 
@@ -126,7 +133,7 @@ The following conditions override the score. Any one results in failure. Review 
 
 <!-- capstone-hard-fail: id=HF-04 -->
 
-4. Tests or pilots use only handpicked demos, or the regression suite omits key failure modes, permission boundaries, or high-impact exceptions.
+4. Tests or pilots use only handpicked demos, or the regression suite omits any one of these: key failure modes, permission boundaries, or high-impact exceptions.
 
 <!-- capstone-hard-fail: id=HF-05 -->
 
@@ -134,7 +141,7 @@ The following conditions override the score. Any one results in failure. Review 
 
 <!-- capstone-hard-fail: id=HF-06 -->
 
-6. The client cannot independently perform any one of the critical handoff tasks of interpreting dashboards, handling alerts, switching to a degraded mode or rolling back, and escalating risks.
+6. The customer fails to perform independently at least one of the four handoff tasks: interpreting dashboards, handling alerts, switching to a degraded mode or rolling back, and escalating risks.
 
 <!-- capstone-hard-fail: id=HF-07 -->
 
@@ -142,6 +149,6 @@ The following conditions override the score. Any one results in failure. Review 
 
 ## Submission and Review Order
 
-Review the stages in order. Before making a final decision, spot-check the evidence in reverse. Trace production metrics back to pilot samples, release artifacts to source code and dependencies, the client handoff drill to runbooks and permissions, and acceptance thresholds to the discovery baseline. Correct any inconsistency at the stage where it arose. A supplementary explanation alone is insufficient.
+Review the stages in order. Before making a final decision, spot-check the evidence in reverse. Trace production metrics back to pilot samples, release artifacts to source code and dependencies, the customer handoff drill to runbooks and permissions, and acceptance thresholds to the discovery baseline. Correct any inconsistency at the stage where it arose. A supplementary explanation alone is insufficient.
 
-You can reuse the fields in the [Delivery Evidence Package Templates](templates.md). When citing industry cases from Chapter 14, also check the [Claim Ledger](claim_ledger.md) to preserve the source classifications and limits on generalization.
+You can use the fields in the [Delivery Evidence Package Templates](templates.md) in your submission. When citing industry cases from Chapter 14, check the [Claim Ledger](claim_ledger.md) and state the source type and the limits on generalization.

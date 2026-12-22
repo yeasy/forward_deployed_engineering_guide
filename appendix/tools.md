@@ -4,21 +4,21 @@
 
 ### 开发者门户与服务目录
 
-[Backstage](https://backstage.io/docs/) 适合建立服务目录、技术文档、模板化创建服务和平台入口。FDE 团队可用它把客户现场系统、负责人、运行环境、依赖关系、运行手册和部署入口整理为统一视图。
+[Backstage](https://backstage.io/docs/) 适合建立服务目录、技术文档、模板化创建服务和平台入口。FDE 团队可用它统一呈现客户现场的系统、负责人、运行环境、依赖关系、运行手册和部署入口。
 
-[Humanitec](https://humanitec.com/) 提供 Platform Orchestrator 与 Score 工作负载规范，适合多环境、多云下动态生成应用配置与基础设施清单，常作为 Backstage 之外的编排底座。
+[Humanitec](https://humanitec.com/) 提供 Platform Orchestrator 与开源的 Score 工作负载规范，适合在多环境、多云下动态生成应用配置与基础设施清单，可作为门户背后的编排层。
 
-[Port](https://www.port.io/) 是 SaaS 化的开发者门户，强调可配置目录、自助操作与 scorecards，适合希望快速落地门户而无意自托管 Backstage 的客户。
+[Port](https://www.port.io/) 是 SaaS 形式的开发者门户，提供可配置目录、自助操作与 scorecards，适合希望快速上线、不自托管 Backstage 的客户。
 
-[Cortex](https://www.cortex.io/) 在服务目录之外提供工程健康度 Scorecard 与自助流程，适合用可量化指标驱动工程成熟度治理。
+[Cortex](https://www.cortex.io/) 在服务目录之外提供工程健康度 Scorecard 与自助流程，适合用量化指标管理工程成熟度的组织。
 
 ### 容器与云原生平台
 
-[Kubernetes](https://kubernetes.io/docs/) 是云原生交付的事实标准之一，适合承载容器化应用、声明式部署、弹性伸缩和自愈能力。[Istio](https://istio.io/latest/docs/) 等服务网格可用于东西向流量治理、双向 TLS、流量切分和策略控制，但应在复杂度收益明确时引入。
+[Kubernetes](https://kubernetes.io/docs/) 是容器编排的事实标准，适合承载容器化应用、声明式部署、弹性伸缩和自愈能力。[Istio](https://istio.io/latest/docs/) 等服务网格可用于东西向流量治理、双向 TLS、流量切分和策略控制，但应在复杂度收益明确时引入。
 
 ### GitOps 与交付控制
 
-[Argo CD](https://argo-cd.readthedocs.io/) 和 [Flux](https://fluxcd.io/flux/) 适合把 Kubernetes 应用状态从 Git、Helm 或 OCI 制品拉取到集群内持续调和。除自动部署外，它们让客户环境的期望状态、变更历史、回滚路径和审批证据保持统一。
+[Argo CD](https://argo-cd.readthedocs.io/) 和 [Flux](https://fluxcd.io/flux/) 适合把 Kubernetes 应用状态从 Git、Helm 或 OCI 制品拉取到集群内持续调和。除自动部署外，它们还使客户环境的期望状态、变更历史、回滚路径和审批证据保持一致。
 
 ### 基础设施即代码
 
@@ -26,11 +26,11 @@
 
 ### 可复现流水线
 
-[Dagger](https://docs.dagger.io/) 将构建、测试、发布和运行任务表达为可编程流水线，适合需要跨本地、CI 和客户环境复现交付动作的团队。在 FDE 场景中，它可以减少“只在某个工程师机器上能跑”的交付风险。
+[Dagger](https://docs.dagger.io/) 将构建、测试、发布和运行任务表达为可编程流水线，适合需要跨本地、CI 和客户环境复现交付动作的团队。它可以减少“只在某个工程师机器上能跑”的风险。
 
 ### 可靠工作流
 
-[Temporal](https://docs.temporal.io/) 适合长事务、跨系统流程、审批、重试、补偿和失败恢复。客户现场常见的 ERP、CRM、票据、仓储、支付、人工审批和第三方 API 集成，通常比单次 HTTP 请求复杂，可靠工作流引擎能显著降低异常处理成本。
+[Temporal](https://docs.temporal.io/) 适合长事务、跨系统流程、审批、重试、补偿和失败恢复。客户现场常见的 ERP、CRM、票据、仓储、支付、人工审批和第三方 API 集成，通常比单次 HTTP 请求复杂，用可靠工作流引擎可以减少自行编写异常处理的工作。
 
 ### 数据编排
 
@@ -38,7 +38,7 @@
 
 ### 数据治理与质量
 
-[OpenLineage](https://openlineage.io/) 可用于标准化血缘事件。[OpenMetadata](https://docs.open-metadata.org/) 提供元数据、血缘、质量、所有权和治理能力。[Great Expectations](https://docs.greatexpectations.io/) 可用于表达和验证数据质量规则。三者共同使数据产品可解释、可追责、可变更。
+[OpenLineage](https://openlineage.io/) 可用于标准化血缘事件。[OpenMetadata](https://docs.open-metadata.org/) 提供元数据、血缘、质量、所有权和治理能力。[Great Expectations](https://docs.greatexpectations.io/) 可用于表达和验证数据质量规则。三者配合，便于解释数据产品、落实责任和管理变更。
 
 ### AI 应用编排
 
@@ -50,11 +50,11 @@
 
 ### 评测与回归
 
-[OpenAI Evals](https://developers.openai.com/api/docs/guides/evals)、[Ragas](https://docs.ragas.io/)、[promptfoo](https://www.promptfoo.dev/docs/intro/)、[Langfuse](https://langfuse.com/docs)、[Arize Phoenix](https://arize.com/docs/phoenix) 和 [Braintrust](https://www.braintrust.dev/docs) 可用于构建 LLM/RAG/Agent 的离线评测、trace 分析和回归门禁。FDE 项目应优先定义任务样本、评分函数和失败处置，再选择工具。
+[Ragas](https://docs.ragas.io/)、[promptfoo](https://www.promptfoo.dev/docs/intro/)、[Langfuse](https://langfuse.com/docs)、[Arize Phoenix](https://arize.com/docs/phoenix) 和 [Braintrust](https://docs.braintrust.dev/) 可用于构建 LLM/RAG/Agent 的离线评测、trace 分析和回归门禁。OpenAI Evals 的 API 与控制台已于 2026-11-30 关停，原有评测可按[官方迁移指南](https://developers.openai.com/api/docs/guides/evals)转到 promptfoo。FDE 项目应优先定义任务样本、评分函数和失败处置，再选择工具。
 
 ### Guardrails 与运行时保护
 
-[NVIDIA NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview)、[Llama Guard](https://developer.meta.com/ai/docs/model-cards-and-prompt-formats/llama-guard-3/)、[Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) 和 [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) 可用于内容安全、拒答、策略约束和高风险输出拦截。它们不能替代身份、权限和审计，只能作为模型输入输出与工具执行边界上的一层控制。
+[NVIDIA NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview)、[Llama Guard](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama-guard-3)、[Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) 和 [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/) 可用于内容安全、拒答、策略约束和高风险输出拦截。它们不能替代身份、权限和审计，只能作为模型输入输出与工具执行边界上的一层控制。
 
 ### AI Gateway 与模型路由
 
@@ -62,13 +62,13 @@
 
 ### AI 平台与模型 API
 
-[Claude / Anthropic API](https://platform.claude.com/docs/en/home) 提供 Claude 系列模型、工具调用和长上下文能力，可作为对内 agent、客户面应用与离线评测的统一入口。涉及医疗、隐私或受监管数据时，不应把 DPA/BAA 视为平台默认能力；应按 [Anthropic BAA 说明](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)核对产品面、API 功能、HIPAA-ready 配置、ZDR 要求和第三方集成排除项。
+[Claude / Anthropic API](https://platform.claude.com/docs/en/home) 提供 Claude 系列模型、工具调用和长上下文能力，可作为内部 Agent、面向客户的应用与离线评测的统一入口。涉及医疗、隐私或受监管数据时，不应把 DPA/BAA 视为平台默认能力；应按 [Anthropic BAA 说明](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)核对产品面、API 功能、HIPAA-ready 配置、ZDR 要求和第三方集成排除项。
 
-[Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/)（原 Azure AI Foundry，2025-11 更名）在 Azure 上集成模型目录、agent、评测与责任 AI 工具，适合已在 Microsoft 生态、需要私网与合规审计的客户。
+[Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/)（原 Azure AI Foundry，2025-11 更名）在 Azure 上集成模型目录、Agent、评测与负责任 AI 工具，适合已在 Microsoft 生态、需要私网与合规审计的客户。
 
-[Amazon Bedrock](https://docs.aws.amazon.com/bedrock/) 在 AWS 区域内提供多家模型托管、Guardrails、Knowledge Bases 与 Agents，对在 AWS 落地数据与权限的项目集成成本较低。
+[Amazon Bedrock](https://docs.aws.amazon.com/bedrock/) 在 AWS 区域内托管多家模型，并提供 Guardrails 与 Knowledge Bases，数据与权限已在 AWS 的项目集成成本较低。原 Bedrock Agents 已改称 Agents Classic 并停止接受新客户，新项目的 Agent 应使用 [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)。
 
-[Google Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform)（原 Vertex AI）在 GCP 上整合 Gemini 系列、模型花园、Pipelines 与 Model Registry，适合需要 TPU、BigQuery 数据或与 Google Workspace 工作流深度集成的场景。
+[Google Gemini platform](https://docs.cloud.google.com/gemini/platform)（原 Vertex AI，曾改称 Gemini Enterprise Agent Platform）在 GCP 上整合 Gemini 系列、模型花园、Pipelines 与 Model Registry，适合需要 TPU、BigQuery 数据或与 Google Workspace 工作流深度集成的场景。
 
 ### 模型与实验治理
 

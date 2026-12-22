@@ -1,208 +1,149 @@
 ## 参考文献
 
-本参考文献按主题分组，优先列出正文中反复使用的基础来源。高漂移来源（岗位页、产品功能、价格、监管时间线、供应商案例、preview 能力）应在使用当天重新核验；供应商营销页只能证明其公开表述，不能单独证明收益或通用最佳实践。
+本附录按主题列出正文引用的主要标准、法规、论文、官方文档和关键资料，有明确作者或发布日期的一并注明。第 14 章的案例来源见[声明账本](claim_ledger.md)，工具与平台的产品文档见[工具索引](tools.md)，加速器产品页和价格页见 [16.6](../16_future/16.6_cost.md)，此处不再重复。
+
+岗位页、产品功能、价格、监管时间线和供应商案例变动频繁，应在使用当天重新核验。供应商营销页只能证明其公开表述，不能单独证明收益或通用最佳实践。
 
 ### FDE 与企业 AI 部署
 
-1. [OpenAI Deployment Company](https://openai.com/index/openai-launches-the-deployment-company/)
-2. [OpenAI Careers（岗位入口，可能变动）](https://openai.com/careers/)
-3. [Palantir AI FDE 文档](https://www.palantir.com/docs/foundry/ai-fde/overview)
-4. [Palantir Foundry Architecture Center](https://www.palantir.com/docs/foundry/architecture-center/overview/)
-5. [Palantir Ontology 概览](https://www.palantir.com/docs/foundry/ontology/overview)
-6. [Accenture 与 Microsoft FDE practice 公告](https://newsroom.accenture.com/news/2026/accenture-launches-microsoft-forward-deployed-engineering-practice-to-help-organizations-scale-ai-across-the-enterprise)
-7. [a16z Services-Led Growth](https://a16z.com/services-led-growth/)
-8. [Docker 从入门到实践](https://baohua.ai/books/docker_practice/)
-9. [《北京市加快智能体引领发展若干措施》（京发改〔2026〕1185 号）](https://www.beijing.gov.cn/zhengce/zhengcefagui/202607/t20260723_4781085.html)
+1. [OpenAI launches the OpenAI Deployment Company to help businesses build around intelligence](https://openai.com/index/openai-launches-the-deployment-company/)，OpenAI，2026-05-11
+2. [Accenture Launches Microsoft Forward Deployed Engineering Practice to Help Organizations Scale AI Across the Enterprise](https://newsroom.accenture.com/news/2026/accenture-launches-microsoft-forward-deployed-engineering-practice-to-help-organizations-scale-ai-across-the-enterprise)，Accenture，2026-03-18
+3. [Forward Deployed Engineer (FDE) - SF](https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/)，OpenAI 岗位页，可能变动
+4. [Jobs at Anthropic](https://job-boards.greenhouse.io/anthropic)，Anthropic 招聘板，可能变动
+5. [AI FDE: Overview](https://www.palantir.com/docs/foundry/ai-fde/overview)，Palantir
+6. [AI FDE: Security and governance](https://www.palantir.com/docs/foundry/ai-fde/security-and-governance)，Palantir
+7. [Architecture center: Overview](https://www.palantir.com/docs/foundry/architecture-center/overview/)，Palantir
+8. [Ontology: Overview](https://www.palantir.com/docs/foundry/ontology/overview)，Palantir
+9. [Object edits and materializations](https://www.palantir.com/docs/foundry/object-edits/overview)，Palantir
+10. [《北京市加快智能体引领发展若干措施》](https://www.beijing.gov.cn/zhengce/zhengcefagui/202607/t20260723_4781085.html)，京发改〔2026〕1185 号，北京市发展和改革委员会等 4 部门，2026-07-21
+11. [Docker 从入门到实践](https://baohua.ai/books/docker_practice/)
 
-### 产品发现、工作流与交付管理
+### 产品发现、架构决策与交付管理
 
-1. [SVPG Four Big Risks](https://www.svpg.com/four-big-risks/)
-2. [SVPG Product Discovery Plan](https://www.svpg.com/product-discovery-plan/)
-3. [GOV.UK User Needs](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs)
-4. [GOV.UK User Research](https://www.gov.uk/service-manual/user-research)
-5. [Atlassian Journey Mapping](https://www.atlassian.com/team-playbook/plays/customer-journey-mapping)
-6. [Martin Fowler Bounded Context](https://martinfowler.com/bliki/BoundedContext.html)
-7. [EventStorming 官方资料](https://www.eventstorming.com/)
-8. [DORA Metrics](https://dora.dev/guides/dora-metrics/)
-9. [Atlassian User Stories](https://www.atlassian.com/agile/project-management/user-stories)
-10. [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html)
+1. [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html)，Martin Fowler，2014-01-15
+2. [Architecture Decision Record](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html)，Martin Fowler
+3. [Managing Technical Debt in Complex Software Systems](https://www.sei.cmu.edu/library/managing-technical-debt-in-complex-software-systems/)，卡内基梅隆大学软件工程研究所
+4. [The Scrum Guide](https://scrumguides.org/scrum-guide.html)，Ken Schwaber、Jeff Sutherland，2020-11
+5. [User stories with examples and a template](https://www.atlassian.com/agile/project-management/user-stories)，Atlassian
+6. [Product discovery](https://www.atlassian.com/agile/product-management/discovery)，Atlassian
+7. [Team Topologies](https://www.atlassian.com/devops/frameworks/team-topologies)，Atlassian 对该框架的介绍
+8. [DORA’s software delivery performance metrics](https://dora.dev/guides/dora-metrics/)，DORA
+9. [Accelerate State of DevOps Report 2024](https://dora.dev/research/2024/dora-report/)，DORA，2024
+10. [ITIL 4 Practitioner: Change Enablement](https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-change-enablement-3794)，PeopleCert
+11. [Google Cloud Well-Architected Framework](https://docs.cloud.google.com/architecture/framework)，Google Cloud
 
 ### 云原生与自动化交付
 
-1. [Kubernetes 官方文档](https://kubernetes.io/docs/)
-2. [CNCF Cloud Native Glossary](https://glossary.cncf.io/)
-3. [Kubernetes Pod 文档](https://kubernetes.io/docs/concepts/workloads/pods/)
-4. [Kubernetes Deployment 更新文档](https://kubernetes.io/docs/tasks/run-application/update-deployment-rolling/)
-5. [Kubernetes Service、负载均衡与网络](https://kubernetes.io/docs/concepts/services-networking/)
-6. [Kubernetes Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/)
-7. [Istio Traffic Management](https://istio.io/latest/docs/concepts/traffic-management/)
-8. [OpenGitOps 原则](https://opengitops.dev/)
-9. [Argo CD 文档](https://argo-cd.readthedocs.io/)
-10. [Flux 文档](https://fluxcd.io/flux/)
-11. [Terraform Core Workflow](https://developer.hashicorp.com/terraform/intro/core-workflow)
-12. [OpenTofu 文档](https://opentofu.org/docs/)
-13. [Pulumi 文档](https://www.pulumi.com/docs/iac/)
-14. [Crossplane 文档](https://docs.crossplane.io/)
-15. [Argo CD Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
-16. [Flux Kustomization](https://fluxcd.io/flux/components/kustomize/kustomizations/)
-17. [Flux resume kustomization](https://fluxcd.io/flux/cmd/flux_resume_kustomization/)
-18. [Argo Rollouts Canary](https://argoproj.github.io/argo-rollouts/features/canary/)
-19. [Argo Rollouts BlueGreen](https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/)
-20. [Terraform plan command](https://developer.hashicorp.com/terraform/cli/commands/plan)
-21. [Terraform State](https://developer.hashicorp.com/terraform/language/state)
-22. [Terraform State Locking](https://developer.hashicorp.com/terraform/language/state/locking)
-23. [Terraform Manage Sensitive Data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)
+1. [Pods](https://kubernetes.io/docs/concepts/workloads/pods/)，Kubernetes
+2. [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)，Kubernetes
+3. [Update a Deployment Without Downtime](https://kubernetes.io/docs/tasks/run-application/update-deployment-rolling/)，Kubernetes
+4. [Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)，Kubernetes
+5. [Gateway API: Introduction](https://gateway-api.sigs.k8s.io/docs/introduction/)，Kubernetes SIG Network
+6. [Traffic Management](https://istio.io/latest/docs/concepts/traffic-management/)，Istio
+7. [OpenGitOps](https://opengitops.dev/)，OpenGitOps 原则
+8. [Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)，Argo CD
+9. [Kustomization](https://fluxcd.io/flux/components/kustomize/kustomizations/)，Flux
+10. [flux resume kustomization](https://fluxcd.io/flux/cmd/flux_resume_kustomization/)，Flux
+11. [BlueGreen](https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/)，Argo Rollouts
+12. [Canary](https://argo-rollouts.readthedocs.io/en/stable/features/canary/)，Argo Rollouts
+13. [terraform plan command reference](https://developer.hashicorp.com/terraform/cli/commands/plan)，HashiCorp
 
 ### 数据工程与数据产品
 
-1. [Lakehouse: A New Generation of Open Platforms](https://www.vldb.org/cidrdb/2021/lakehouse-a-new-generation-of-open-platforms-that-unify-data-warehousing-and-advanced-analytics.html)
-2. [Delta Lake 文档](https://docs.delta.io/)
-3. [Apache Iceberg 文档](https://iceberg.apache.org/docs/)
-4. [Apache Airflow Asset-aware scheduling](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html)
-5. [Apache Kafka 4.3 Design: delivery semantics](https://kafka.apache.org/43/design/design/)
-6. [dbt Semantic Models](https://docs.getdbt.com/docs/build/semantic-models)
-7. [dbt Entities](https://docs.getdbt.com/docs/build/entities)
-8. [dbt Metrics](https://docs.getdbt.com/docs/build/metrics-overview)
-9. [dbt Saved Queries](https://docs.getdbt.com/docs/build/saved-queries)
-10. [OpenLineage](https://openlineage.io/)
-11. [OpenMetadata 文档](https://docs.open-metadata.org/)
-12. [Great Expectations 文档](https://docs.greatexpectations.io/)
-13. [Open Data Contract Standard](https://bitol-io.github.io/open-data-contract-standard/v3.1.0/)
-14. [Ragas Metrics](https://docs.ragas.io/en/stable/concepts/metrics/)
-15. [Model Context Protocol Specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)
-16. [Palantir Object edits and materializations](https://www.palantir.com/docs/foundry/object-edits/overview)
+1. [Open Data Contract Standard (ODCS)](https://bitol-io.github.io/open-data-contract-standard/v3.2.0/)，Bitol，v3.2.0
+2. [Delta Lake documentation](https://docs.delta.io/)，Delta Lake
+3. [Evolution](https://iceberg.apache.org/docs/latest/evolution/)，Apache Iceberg
+4. [Design](https://kafka.apache.org/43/design/design/)，Apache Kafka 4.3
+5. [Asset-Aware Scheduling](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html)，Apache Airflow
+6. [Semantic models](https://docs.getdbt.com/docs/build/semantic-models)，dbt Labs
+7. [Entities](https://docs.getdbt.com/docs/build/entities)，dbt Labs
+8. [Object Model](https://openlineage.io/docs/spec/object-model/)，OpenLineage
 
-### 安全、合规与供应链
+### 安全与供应链
 
-1. [NIST Zero Trust Architecture SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final)
-2. [NIST SSDF SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final)
-3. [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)
-4. [NIST Privacy Framework](https://www.nist.gov/privacy-framework)
-5. [CISA Secure by Design](https://www.cisa.gov/securebydesign)
-6. [CISA SBOM](https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom)
-7. [SLSA Specification](https://slsa.dev/spec/latest/)
-8. [CycloneDX Specification](https://cyclonedx.org/specification/overview)
-9. [SPDX Overview](https://spdx.dev/about/overview/)
-10. [Sigstore 文档](https://docs.sigstore.dev/)
-11. [in-toto 文档](https://in-toto.io/docs/getting-started/)
-12. [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)
-13. [OWASP API Security](https://owasp.org/www-project-api-security/)
-14. [OWASP Top 10 for Large Language Model Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
-15. [NIST SP 800-30 Rev.1 Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final)
-16. [OWASP Threat Modeling](https://owasp.org/www-community/Threat_Modeling)
-17. [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
-18. [OWASP Agentic AI Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)
-19. [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
-20. [SLSA v1.2 Build Track Basics](https://slsa.dev/spec/v1.2/build-track-basics)
-21. [SLSA v1.2 Source Requirements](https://slsa.dev/spec/v1.2/source-requirements)
-22. [SLSA v1.2 Build Provenance](https://slsa.dev/spec/v1.2/build-provenance)
-23. [Sigstore Cosign Verification](https://docs.sigstore.dev/cosign/verifying/verify/)
-24. [CISA 2026 Minimum Elements for SBOM](https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom)
-25. [CISA Software Bill of Materials for AI - Minimum Elements](https://www.cisa.gov/resources-tools/resources/software-bill-materials-ai-minimum-elements)
+1. [Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)，NIST SP 800-207，2020-08
+2. [A Zero Trust Architecture Model for Access Control in Cloud-Native Applications in Multi-Cloud Environments](https://csrc.nist.gov/pubs/sp/800/207/a/final)，NIST SP 800-207A，2023-09
+3. [Zero Trust Maturity Model](https://www.cisa.gov/resources-tools/resources/zero-trust-maturity-model)，CISA，2023-04-11 修订
+4. [Security and Privacy Controls for Information Systems and Organizations](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)，NIST SP 800-53 Rev. 5，2020-09
+5. [Guide for Conducting Risk Assessments](https://csrc.nist.gov/pubs/sp/800/30/r1/final)，NIST SP 800-30 Rev. 1，2012-09
+6. [Guide for Security-Focused Configuration Management of Information Systems](https://csrc.nist.gov/pubs/sp/800/128/upd1/final)，NIST SP 800-128，2011-08
+7. [Secure Software Development Framework (SSDF) Version 1.1](https://csrc.nist.gov/pubs/sp/800/218/final)，NIST SP 800-218，2022-02
+8. [Secure Software Development Practices for Generative AI and Dual-Use Foundation Models](https://csrc.nist.gov/pubs/sp/800/218/a/final)，NIST SP 800-218A，2024-07
+9. [SLSA specification](https://slsa.dev/spec/v1.2/)，SLSA，v1.2
+10. [Build: Provenance](https://slsa.dev/spec/v1.2/build-provenance)，SLSA，v1.2
+11. [Software Bill of Materials (SBOM)](https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom)，CISA
+12. [2026 Minimum Elements for a Software Bill of Materials (SBOM)](https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom)，CISA，2026-07-29
+13. [Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/)，OWASP
+14. [Threat Modeling](https://owasp.org/www-community/Threat_Modeling)，OWASP
+15. [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)，OWASP GenAI Security Project，2026
+16. [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)，OWASP GenAI Security Project，2025-12-09
+17. [Agentic AI – Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)，OWASP GenAI Security Project，2025-02-17
+18. [OWASP Large Language Model Security Verification Standard](https://owasp.org/www-project-llm-verification-standard/LLMSVS-v2.0-en.html)，OWASP，v2.0
+19. [MITRE ATLAS](https://atlas.mitre.org/)，MITRE
+
+### 法规、AI 治理与职业伦理
+
+1. [AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)，NIST；AI RMF 1.0 发布于 2023-01，2.0 草案发布于 2026-12-09
+2. [AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)，NIST AI RMF 1.0 第 5 节
+3. [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)，NIST AI 600-1，2024-07-26
+4. [Privacy Framework](https://www.nist.gov/privacy-framework)，NIST
+5. [ISO/IEC 42001:2023](https://www.iso.org/standard/81230.html)，AI 管理体系，ISO/IEC，2023
+6. [Regulation (EU) 2024/1689 (Artificial Intelligence Act)](https://eur-lex.europa.eu/legal-content/en/TXT/?uri=CELEX%3A32024R1689)，欧盟，2024-06-13
+7. [AI Act](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)，欧盟委员会实施页面
+8. [《中华人民共和国个人信息保护法》](http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html)，全国人民代表大会常务委员会，2021-08-20
+9. [《促进和规范数据跨境流动规定》](https://www.gov.cn/gongbao/2024/issue_11366/202405/content_6954192.html)，国家互联网信息办公室令第 16 号，2024
+10. [《生成式人工智能服务管理暂行办法》](https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm)，国家互联网信息办公室等，2023-08-15 施行
+11. [《人工智能拟人化互动服务管理暂行办法》](https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm)，国家互联网信息办公室等，2026-07-15 施行
+12. [《智能体规范应用与创新发展实施意见》](https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm)，中央网信办网站，2026-05-08 发布
+13. [Code of Ethics for Software Engineers](https://www.computer.org/education/code-of-ethics)，IEEE Computer Society、ACM
+14. [ACM Code of Ethics and Professional Conduct](https://www.acm.org/code-of-ethics)，ACM
+15. [The Open Source Initiative Announces the Release of the Industry’s First Open Source AI Definition](https://opensource.org/blog/the-open-source-initiative-announces-the-release-of-the-industrys-first-open-source-ai-definition)，Open Source Initiative，2024-10-28
+16. [Gemma Terms of Use](https://gemma.ai/resources/terms/)，Google
+17. [Gemma 4: Byte for byte, the most capable open models](https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/)，Google，2026-04-02
 
 ### AI、RAG、Agent 与评测
 
-1. [OpenAI Prompting 指南](https://developers.openai.com/api/docs/guides/prompting)
-2. [OpenAI Evals 指南](https://developers.openai.com/api/docs/guides/evals)
-3. [OpenAI Agent Evals](https://developers.openai.com/api/docs/guides/agent-evals)
-4. [Anthropic Prompt Engineering](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
-5. [Anthropic Agent Evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-6. [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
-7. [AWS Bedrock Knowledge Bases](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html)
-8. [AWS Bedrock Evaluation](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html)
-9. [Google Gemini Enterprise Agent Platform RAG Engine API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/rag-api)
-10. [Google Gemini Enterprise Agent Platform Model Evaluation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction)
-11. [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
-12. [RAG Evaluation Survey 2025](https://arxiv.org/abs/2504.14891)
-13. [OpenAI Responses API tools](https://developers.openai.com/api/docs/guides/tools)
-14. [OpenAI Code Interpreter tool](https://developers.openai.com/api/docs/guides/tools-code-interpreter)
-15. [OpenAI File Search tool](https://developers.openai.com/api/docs/guides/tools-file-search)
-16. [OpenAI Data controls in the platform](https://developers.openai.com/api/docs/guides/your-data)
-17. [OpenAI Agents SDK](https://developers.openai.com/api/docs/guides/agents)
-18. [Model Context Protocol specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)
-19. [Model Context Protocol governance](https://modelcontextprotocol.io/community/governance)
-20. [Linux Foundation Agentic AI Foundation announcement](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)
-21. [Ragas Documentation](https://docs.ragas.io/)
-22. [promptfoo Documentation](https://www.promptfoo.dev/docs/intro/)
-23. [Langfuse Documentation](https://langfuse.com/docs)
-24. [Arize Phoenix Documentation](https://arize.com/docs/phoenix)
-25. [Braintrust Documentation](https://www.braintrust.dev/docs)
+1. [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)，Patrick Lewis 等，2020
+2. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)，Lianmin Zheng 等，2023
+3. [Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned](https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned)，Anthropic，2022-08-22
+4. [Building effective AI agents](https://www.anthropic.com/engineering/building-effective-agents)，Anthropic，2024-12-19
+5. [New tools for building agents](https://openai.com/index/new-tools-for-building-agents/)，OpenAI，2025-03-11
+6. [Model Context Protocol Specification](https://modelcontextprotocol.io/specification/2026-07-28)，2026-07-28 版
+7. [Linux Foundation Announces the Formation of the Agentic AI Foundation (AAIF)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)，Linux Foundation，2025-12-09
+8. [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)，Anthropic
+9. [File search](https://developers.openai.com/api/docs/guides/tools-file-search)，OpenAI
+10. [Data controls in the OpenAI platform](https://developers.openai.com/api/docs/guides/your-data)，OpenAI
+11. [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)，OpenAI
+12. [Evaluate the performance of Amazon Bedrock resources](https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html)，AWS
+13. [Metrics](https://docs.ragas.io/en/stable/concepts/metrics/)，Ragas
 
-### 可观测性、SRE 与运维
+### 可观测性、SRE 与成本
 
-1. [OpenTelemetry 文档](https://opentelemetry.io/docs/)
-2. [OpenTelemetry Signals](https://opentelemetry.io/docs/concepts/signals/)
-3. [Google SRE Book](https://sre.google/sre-book/table-of-contents/)
-4. [Google SRE Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)
-5. [Google SRE Incident Management Guide](https://sre.google/resources/practices-and-processes/incident-management-guide/)
-6. [Prometheus Alerting Overview](https://prometheus.io/docs/alerting/latest/overview/)
-7. [Prometheus Naming Best Practices](https://prometheus.io/docs/practices/naming/)
-8. [Grafana Dashboard Best Practices](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/)
+1. [Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/)，OpenTelemetry
+2. [Signals](https://opentelemetry.io/docs/concepts/signals/)，OpenTelemetry
+3. [Semantic Conventions for Generative AI](https://github.com/open-telemetry/semantic-conventions-genai)，OpenTelemetry
+4. [Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)，Google SRE Book
+5. [Production Services Best Practices](https://sre.google/sre-book/service-best-practices/)，Google SRE Book
+6. [Launch Coordination Checklist](https://sre.google/sre-book/launch-checklist/)，Google SRE Book
+7. [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/)，Google SRE Book
+8. [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)，Google SRE Workbook
+9. [Canarying Releases](https://sre.google/workbook/canarying-releases/)，Google SRE Workbook
+10. [Incident Management Guide](https://sre.google/resources/practices-and-processes/incident-management-guide/)，Google SRE
+11. [FOCUS Specification](https://focus.finops.org/focus-specification/)，FinOps Foundation
 
-### 工具生态
+### 延伸阅读
 
-1. [Backstage 文档](https://backstage.io/docs/)
-2. [Dagger 文档](https://docs.dagger.io/)
-3. [Temporal 文档](https://docs.temporal.io/)
-4. [Dagster 文档](https://docs.dagster.io/)
-5. [Apache Airflow 文档](https://airflow.apache.org/docs/apache-airflow/stable/)
-6. [LangGraph 文档](https://docs.langchain.com/oss/python/langgraph/overview)
-7. [LlamaIndex 文档](https://developers.llamaindex.ai/python/framework/)
-8. [Ray 文档](https://docs.ray.io/)
-9. [MLflow 文档](https://mlflow.org/docs/latest/)
-10. [Milvus Documentation](https://milvus.io/docs/overview.md)
-11. [Weaviate Documentation](https://docs.weaviate.io/weaviate)
-12. [Qdrant Documentation](https://qdrant.tech/documentation/)
-13. [pgvector](https://github.com/pgvector/pgvector)
-14. [NVIDIA NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/overview)
-15. [Meta Llama Guard](https://developer.meta.com/ai/docs/model-cards-and-prompt-formats/llama-guard-3/)
-16. [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)
-17. [Azure AI Content Safety](https://learn.microsoft.com/azure/ai-services/content-safety/)
-18. [LiteLLM Documentation](https://docs.litellm.ai/)
-19. [Portkey Documentation](https://portkey.ai/docs)
-20. [Agent Router Documentation（原 Envoy AI Gateway）](https://theagentrouter.ai/docs/)
-21. [Kong AI Gateway Documentation](https://developer.konghq.com/ai-gateway/)
+正文没有直接引用以下资料，供进一步了解相关主题。
 
-### AI 算力与推理平台
-
-1. [NVIDIA H100 GPU](https://www.nvidia.com/en-us/data-center/h100/)
-2. [NVIDIA H200 GPU](https://www.nvidia.com/en-gb/data-center/h200/)
-3. [NVIDIA GB200 NVL72](https://www.nvidia.com/en-sg/data-center/gb200-nvl72/)
-4. [NVIDIA GB300 NVL72](https://www.nvidia.com/en-us/data-center/gb300-nvl72/)
-5. [AMD Instinct MI300 Series](https://www.amd.com/en/products/accelerators/instinct/mi300.html)
-6. [AMD Instinct MI350 Series](https://www.amd.com/en/products/accelerators/instinct/mi350.html)
-7. [Amazon EC2 Trn2 Instances](https://aws.amazon.com/ec2/instance-types/trn2)
-8. [Amazon EC2 Trn3 UltraServers](https://aws.amazon.com/ec2/instance-types/trn3/)
-9. [Amazon EC2 Inf2 Instances](https://aws.amazon.com/ec2/instance-types/inf2/)
-10. [Google Cloud TPU v6e Trillium](https://docs.cloud.google.com/tpu/docs/v6e)
-11. [Google Cloud TPU7x Ironwood](https://docs.cloud.google.com/tpu/docs/tpu7x)
-12. [Groq LPU Inference Engine](https://groq.com/blog/the-groq-lpu-explained)
-13. [Cerebras WSE-3](https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine/)
-14. [Tenstorrent Hardware](https://tenstorrent.com/hardware/cards)
-15. [华为昇腾计算](https://e.huawei.com/cn/products/computing/ascend)
-
-### 补充细分来源
-
-1. [DORA Capabilities](https://dora.dev/capabilities/)
-2. [Google Cloud Architecture Framework](https://docs.cloud.google.com/architecture/framework)
-3. [PeopleCert ITIL 4 Practitioner: Change Enablement](https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-practitioner-change-enablement-3794)
-4. [Kubernetes Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
-5. [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
-6. [Kubernetes Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)
-7. [Kubernetes Image Volumes](https://kubernetes.io/docs/tasks/configure-pod-container/image-volumes/)
-8. [Apache Iceberg Schema Evolution](https://iceberg.apache.org/docs/latest/evolution/)
-9. [Apache Kafka 4.3 Streams Documentation](https://kafka.apache.org/43/streams/)
-10. [OpenTelemetry GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai)
-11. [FinOps Unit Economics](https://www.finops.org/framework/capabilities/unit-economics/)
-12. [FinOps Anomaly Management](https://www.finops.org/framework/capabilities/anomaly-management/)
-13. [FOCUS Specification](https://focus.finops.org/focus-specification/)
-14. [EU AI Act implementation timeline](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
-15. [Google Gemma Terms of Use](https://ai.google.dev/gemma/terms)
-16. [Google Gemma 4 announcement](https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/)
-17. [OpenAI API Pricing](https://openai.com/api/pricing/)
-18. [GDS Public Guardian agile development case](https://gds.blog.gov.uk/2014/09/26/the-public-guardian-on-agile-development/)
-19. [JNCI M. D. Anderson Breaks With IBM Watson](https://academic.oup.com/jnci/article/109/5/djx113/3847623)
-
-### 高漂移来源处理原则
-
-招聘页、营销页、厂商产品页和价格页会频繁变化。对这类来源，应补充归档快照，或优先替换为更稳定的官方文档、标准文本、监管公告、论文或产品手册；正文不应把单个招聘 JD 或营销页作为唯一证据来源。
+1. [Trading Margin for Moat: Why the Forward Deployed Engineer Is the Hottest Job in Startups](https://a16z.com/services-led-growth/)，Joe Schmidt，Andreessen Horowitz，2025-06-04
+2. [The Four Big Risks](https://www.svpg.com/four-big-risks/)，Marty Cagan，SVPG，2017-12-04
+3. [User research](https://www.gov.uk/service-manual/user-research)，GOV.UK Service Manual
+4. [EventStorming](https://www.eventstorming.com/)，EventStorming 官方站点
+5. [Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics](https://www.vldb.org/cidrdb/2021/lakehouse-a-new-generation-of-open-platforms-that-unify-data-warehousing-and-advanced-analytics.html)，Michael Armbrust 等，CIDR 2021
+6. [Retrieval Augmented Generation Evaluation in the Era of Large Language Models: A Comprehensive Survey](https://arxiv.org/abs/2504.14891)，Aoran Gan 等，2025
+7. [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)，Anthropic，2026-01-09
+8. [Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)，NIST
+9. [Secure by Design](https://www.cisa.gov/securebydesign)，CISA
+10. [Software Bill of Materials for AI - Minimum Elements](https://www.cisa.gov/resources-tools/resources/software-bill-materials-ai-minimum-elements)，CISA、G7，2026-05-12
+11. [Site Reliability Engineering](https://sre.google/sre-book/table-of-contents/)，Google
+12. [Unit Economics](https://www.finops.org/framework/capabilities/unit-economics/)，FinOps Foundation

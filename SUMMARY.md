@@ -123,7 +123,7 @@
   * [15.5 职业路径与成长方法](15_organization/15.5_career.md)
   * [本章小结](15_organization/summary.md)
 * [第十六章 趋势与未来](16_future/README.md)
-  * [16.1 AI FDE 与自动化代理](16_future/16.1_ai_fde.md)
+  * [16.1 AI FDE 与自动化 Agent](16_future/16.1_ai_fde.md)
   * [16.2 多模态与机器人现场交付](16_future/16.2_multimodal.md)
   * [16.3 合规自动化与可信 AI](16_future/16.3_trust.md)
   * [16.4 开源生态的机会与治理](16_future/16.4_open_source.md)

@@ -1,9 +1,15 @@
 # Appendices
 
-The appendices collect reference material for the entire book. The main text focuses on capabilities and delivery processes. The appendices organize terminology, references, and tools for quick lookup while reading, reviewing past work, or working on a project.
-
-A list of tools cannot replace a methodology. FDE projects focus on identifying the right problem, defining system boundaries, delivering working results, and developing repeatable capabilities. Tools help teams achieve these goals under specific constraints.
+The appendices are for reference and hands-on use. A list of tools cannot replace a methodology, so adapt the tools and templates here to the constraints of each customer environment.
 
 ## How to Use the Appendices
 
-When you first encounter an abbreviation, engineering term, or tool name in the main text, start with the [Glossary](glossary.md). To verify a factual source, consult the [References](references.md). To check claims in the Chapter 14 case studies, use the [Claim Ledger](claim_ledger.md). To determine whether a category of external facts in the book may be out of date and where to verify it with an official source, use the [Verification Checklist for Rapidly Changing Facts](volatile_facts.md). The two tables serve different purposes. The claim ledger records when a particular piece of evidence was verified and how far the findings can be generalized. It is a historical record that never expires. The verification table tracks which categories of external facts can change and how often to recheck them. Its deadlines expire and trigger build failures. When choosing tools for field delivery, consult the [Tool Index](tools.md), then base your decision on the customer’s environment, permission boundaries, team capabilities, and compliance requirements. To turn discovery, architecture, launch, operations, and handover materials into reviewable artifacts, use the [Delivery Evidence Package Templates](templates.md). Then use the [Capstone Project](capstone.md) to conduct an end-to-end acceptance review from Discovery through customer takeover, and check your baseline, data contract, and acceptance decision against the [worked answer](capstone_answer.md).
+| What you need | Where to look |
+| --- | --- |
+| Look up an abbreviation, term, or tool name | [Glossary](glossary.md) |
+| Check the source of a fact | [References](references.md) |
+| Check a claim in the Chapter 14 case studies, including when the evidence was verified and how far it can be generalized | [Claim Ledger](claim_ledger.md) |
+| Find out whether external facts such as versions, products, and regulations may be out of date, and where to recheck them | [Verification Checklist for Rapidly Changing Facts](volatile_facts.md) |
+| Choose tools for field delivery | [Tool Index](tools.md), then decide based on the customer’s environment, permission boundaries, team capabilities, and compliance requirements |
+| Turn discovery, architecture, launch, operations, and handoff materials into reviewable artifacts | [Delivery Evidence Package Templates](templates.md) |
+| Practice a complete delivery from discovery through customer handoff | [Capstone Project](capstone.md), then check your baseline, thresholds, data contract, and pilot decision against the [worked answer](capstone_answer.md) |

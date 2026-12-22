@@ -2,11 +2,11 @@
 
 ### FDE
 
-FDE stands for Forward Deployed Engineering. In this practice, engineers work directly in customer or business environments to identify problems, design systems, write code, integrate data, deploy systems to production, govern operations, and provide product feedback, all in the context of real workflows. What defines FDE is accountability for the value a system delivers in production. Delivering a design document or a demo prototype alone falls short.
+FDE stands for Forward Deployed Engineering. It also refers to the engineers who do this work (Forward Deployed Engineers). In this practice, engineers work directly in customer or business environments to identify problems, design systems, write code, integrate data, deploy systems to production, govern operations, and provide product feedback, all in the context of real workflows. FDEs are accountable for the value a system delivers in production. Delivering a design document or a demo prototype alone falls short.
 
 ### AI FDE
 
-AI FDE integrates models, agents, and tool calls into the FDE lifecycle. AI helps retrieve information, generate content, draft changes, run tests, update runbooks, and analyze logs. Forward deployed engineers remain responsible for defining identities, permissions, budgets, environment boundaries, rollback procedures, and evidence requirements.
+AI FDE integrates models, agents, and tool calls into the FDE lifecycle. AI helps retrieve information, generate content, draft changes, run tests, update runbooks, and analyze logs. Engineers remain responsible for defining identities, permissions, budgets, environment boundaries, rollback procedures, and evidence requirements.
 
 ### FDSE
 
@@ -38,7 +38,7 @@ Productionization turns a working prototype into a system that can run over the 
 
 ### GitOps
 
-GitOps is a delivery approach that uses Git as the source of declarative definitions of the desired system state. Under the [OpenGitOps](https://opengitops.dev/) principles, teams describe the desired state declaratively and keep it versioned and immutable. Automated agents pull that state and continuously reconcile the actual state with it. In FDE, GitOps makes changes to customer environments reviewable, replayable, and auditable.
+GitOps is a delivery approach that uses Git as the source of declarative definitions of the desired system state. Under the [OpenGitOps](https://opengitops.dev/) principles, the desired state is declarative, versioned, and immutable, and software pulls it automatically and continuously reconciles the actual state with it. In FDE, GitOps makes changes to customer environments reviewable, replayable, and auditable.
 
 ### CI/CD
 
@@ -46,7 +46,7 @@ CI/CD stands for Continuous Integration and Continuous Delivery or Deployment. C
 
 ### IaC / Infrastructure as Code
 
-Infrastructure as code uses code or declarative configuration to manage cloud resources, networks, permissions, databases, and runtime environments. Terraform, OpenTofu, Pulumi, and Crossplane are all part of this ecosystem. FDE teams use infrastructure as code to reduce manual changes, control drift, and preserve evidence of approval. Uniformity for its own sake is not the goal.
+Infrastructure as code uses code or declarative configuration to manage cloud resources, networks, permissions, databases, and runtime environments. Related tools include Terraform, OpenTofu, Pulumi, and Crossplane. FDE teams use it to reduce manual changes, control drift, and preserve evidence of approval.
 
 ### Observability
 
@@ -54,11 +54,11 @@ Observability is the ability to understand a system’s internal state through s
 
 ### Service Level Objective
 
-A service level objective (SLO) is a reliability commitment for a user-facing aspect of system behavior. An SLO typically consists of a service level indicator (SLI) and a target threshold. FDE teams should derive SLOs from critical business workflows. CPU utilization or process availability alone is insufficient.
+A service level objective (SLO) is a reliability target for a user-facing aspect of system behavior. It combines a service level indicator (SLI) with a target value or range and a measurement window. An SLO is an internal engineering target. A contractual commitment that sets consequences for missing it is usually a service level agreement (SLA). FDE teams should derive SLOs from critical business workflows. CPU utilization or process availability alone is insufficient.
 
 ### SRE
 
-SRE stands for Site Reliability Engineering. It applies software engineering methods to operating systems in production. Core concepts include SLIs, SLOs, error budgets, alerting, incident response, and blameless postmortems. FDE draws on SRE to establish measurable reliability commitments and feedback mechanisms after launch. It does not require the customer’s on-site staff to become an operations team.
+SRE stands for Site Reliability Engineering. It applies software engineering methods to running systems in production. Core concepts include SLIs, SLOs, error budgets, alerting, incident response, and blameless postmortems. FDE draws on SRE to establish measurable reliability targets and feedback mechanisms after launch.
 
 ### Platform Engineering
 
@@ -67,10 +67,6 @@ Platform engineering provides self-service capabilities to development and opera
 ### DORA
 
 DORA stands for DevOps Research and Assessment. The term commonly refers to Google Cloud’s DORA research program and its software delivery performance metrics. The current DORA software delivery metrics are deployment frequency, change lead time, failed deployment recovery time, change fail rate, and deployment rework rate. FDE teams should use DORA metrics alongside the customer’s business KPIs and SLOs to avoid making delivery speed the sole objective.
-
-### SPACE
-
-SPACE is a framework for measuring developer productivity across five dimensions: Satisfaction and well-being, Performance, Activity, Communication and collaboration, and Efficiency and flow. It reminds teams that commit counts, hours worked, or deployment counts alone cannot measure engineering productivity.
 
 ### SBOM
 
@@ -98,7 +94,7 @@ A feature flag separates code deployment from feature availability. It lets team
 
 ### RAG
 
-RAG stands for Retrieval-Augmented Generation. It retrieves external knowledge and supplies the evidence to a model to generate an answer. In FDE, RAG is a systems engineering effort that covers integrating customer knowledge, managing the chain of evidence, controlling access, and evaluating answers. It involves much more than a vector database and a prompt.
+RAG stands for Retrieval-Augmented Generation. It retrieves external knowledge and supplies the evidence to a model to generate an answer. In an FDE project, RAG covers more than vector search and prompts. It also includes integrating customer knowledge, managing the chain of evidence, controlling access, and evaluating answers.
 
 ### Agent
 
@@ -110,7 +106,7 @@ Tool use is the ability of a model or agent to invoke external functions, APIs, 
 
 ### Context Window
 
-A context window is the amount of context a model can accept and process in a single request. Larger windows are not always better. Excessive context increases cost, latency, and the risk of prompt injection. FDE teams should test context budgets, trimming rules, and evidence priorities.
+A context window is the amount of context a model can process in a single request. Excessive context increases cost, latency, and the risk of prompt injection, so FDE teams should test context budgets, trimming rules, and evidence priorities.
 
 ### Token Budget
 
@@ -118,7 +114,7 @@ A token budget caps token consumption and spending for a task, tenant, or workfl
 
 ### Hallucination
 
-A hallucination occurs when a model generates content that lacks supporting evidence, contradicts facts, or exceeds the scope of its authorization. FDE projects should limit the business impact of hallucinations through citations in RAG responses, structured outputs, evaluations, human review, refusal policies, and a process for acting on audit findings. Prompts alone are insufficient.
+A hallucination occurs when a model generates content that lacks supporting evidence or contradicts facts. Prompts alone cannot control hallucinations. FDE projects should also limit their business impact through citations in RAG responses, structured outputs, evaluations, human review, refusal policies, and auditing.
 
 ### Model Card
 
@@ -138,7 +134,7 @@ MLOps encompasses engineering practices for machine learning models from experim
 
 ### Human–AI Collaboration
 
-Human–AI collaboration means that people and AI systems share responsibility for tasks, approvals, corrections, and decisions within the same business process. FDE projects should specify which actions can run automatically, which require human confirmation, when a person must take over, and how the system retains auditable evidence.
+Human–AI collaboration means that people and AI systems share responsibility for tasks, approvals, corrections, and decisions within the same business process. There are three main kinds of human involvement. In human confirmation, an authorized user approves a specific action before it runs. In human review, a person examines or samples the system’s results and approves, edits, or rejects them (human-in-the-loop, or HITL). In human takeover, a person handles the rest of the work. Each kind should leave audit evidence.
 
 ### Platformization
 
@@ -150,7 +146,7 @@ Productization turns validated, reusable capabilities with clear business meanin
 
 ### IDP
 
-IDP stands for Internal Developer Platform. An IDP typically brings together a service catalog, templates, environments, pipelines, permissions, runbooks, and access to observability tools in a self-service interface. Its goal is to reduce the cognitive load on teams delivering and operating software.
+IDP stands for Internal Developer Platform. It is not the identity provider that shares the abbreviation IdP. An IDP typically brings together a service catalog, templates, environments, pipelines, permissions, runbooks, and access to observability tools in a self-service interface to reduce the cognitive load on teams delivering and operating software.
 
 ### ADR
 
@@ -162,27 +158,27 @@ Customer autonomy is the customer team’s ability to operate, maintain, extend,
 
 ### MCP
 
-MCP stands for Model Context Protocol. Anthropic open-sourced it in 2024. This book consistently cites the [Model Context Protocol 2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28), the current revision. It removes the initialization handshake and protocol-level sessions from the previous revision, `2025-11-25`, making the protocol stateless. Roots, Sampling, and Logging have entered a deprecation period of at least twelve months. They remain available, but new implementations should avoid them. The book deliberately pins the version so that all references point to the same specification. MCP defines standard interfaces between LLM applications and external data sources and tools. Clients, hosts, and agent frameworks that support MCP can reuse tools without a separate adapter for each model SDK. According to public information from the Linux Foundation, MCP has joined the Agentic AI Foundation. Neutral protocol governance does not make production use secure by default. Teams must still manage MCP servers as supply chain assets and govern tool permissions.
+MCP stands for Model Context Protocol. Anthropic open-sourced it in 2024. It defines standard interfaces between LLM applications and external data sources and tools, so that clients, hosts, and agent frameworks that support MCP can reuse the same tools. To stay consistent throughout, this book deliberately cites the [2026-07-28 version of the specification](https://modelcontextprotocol.io/specification/2026-07-28). That version removes the initialization handshake and protocol-level sessions of `2025-11-25`, making the protocol stateless. Roots, Sampling, and Logging have entered a deprecation period of at least twelve months, and new implementations should avoid them. MCP is now governed by the Agentic AI Foundation under the Linux Foundation. Neutral governance does not make production use secure, so teams must still manage MCP servers as supply chain assets and control their tool permissions.
 
 ### Ontology
 
-In this book, ontology refers specifically to the semantic object layer in platforms such as Palantir Foundry. Palantir Foundry’s [Ontology documentation](https://www.palantir.com/docs/foundry/ontology/overview) describes how tables, properties, relationships, and actions map to objects expressed in business terms. Data pipelines, applications, and AI agents can then work with shared concepts instead of each integrating directly with raw tables.
+In this book, ontology refers specifically to the semantic object layer in platforms such as Palantir Foundry. According to Palantir’s [Ontology documentation](https://www.palantir.com/docs/foundry/ontology/overview), it sits on top of datasets, virtual tables, and models and connects these digital assets to their real-world counterparts. Data pipelines, applications, and AI agents can then work with shared business concepts instead of each integrating directly with raw tables.
 
 ### Evals
 
-Evals are repeatable evaluation sets and procedures for LLM and agent systems. They typically include sample inputs, expected behavior, scoring functions, and regression reports. Evals are a core LLMOps deliverable. Offline evals serve as release gates, while online evals monitor drift and quality.
+Evals are repeatable evaluation sets and procedures for LLM and agent systems. They typically include sample inputs, expected behavior, scoring functions, and regression reports. Offline evals serve as release gates, while online evals monitor drift and quality.
 
 ### Prompt Injection
 
-In prompt injection, an attacker embeds malicious instructions in a model’s context through user input, retrieved documents, web pages, or tool outputs to steer the model away from its intended behavior. [OWASP LLM01](https://owasp.org/www-project-top-10-for-large-language-model-applications/) is a starting point for assessing prompt injection risks. Defenses include separating inputs by trust level, labeling trusted content, granting tools only the permissions they need, and auditing outputs.
+In prompt injection, an attacker embeds malicious instructions in a model’s context through user input, retrieved documents, web pages, or tool outputs to steer the model away from its intended behavior. It is LLM01 in the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/top-10-for-llm-applications-2026/). Defenses include separating inputs by trust level, labeling trusted content, granting tools only the permissions they need, and auditing outputs.
 
 ### Guardrail
 
-A guardrail is a policy layer at the boundaries where a model receives input, produces output, or calls tools. It blocks policy violations, sensitive data leaks, unauthorized actions, and anomalous call patterns. Guardrails enforce policy and monitor behavior independently of the model’s own capabilities.
+A guardrail is a policy and monitoring layer at the boundaries where a model receives input, produces output, or calls tools. It is separate from the model it protects and blocks policy violations, sensitive data leaks, unauthorized actions, and anomalous calls. The guardrail metrics in Chapter 1 are something different: metrics paired with a primary metric to catch deterioration elsewhere.
 
 ### Service Mesh
 
-A service mesh inserts sidecars or a proxy layer into communication paths between services to handle identity, encryption, retries, traffic control, and observability consistently. Common implementations include [Istio](https://istio.io/) and Linkerd. In environments with multiple teams and tenants, FDE teams often use a service mesh to enforce zero trust policies on service-to-service calls.
+A service mesh inserts a proxy layer into communication paths between services to handle identity, encryption, retries, traffic control, and observability consistently. The proxies can run as a sidecar in each pod or be shared per node. Common implementations include [Istio](https://istio.io/) and Linkerd. Environments with multiple teams and tenants often use a service mesh to enforce zero trust policies on service-to-service calls.
 
 ### Lakehouse
 
@@ -210,8 +206,8 @@ OpenMetadata is an open-source metadata and governance platform that supports da
 
 ### Bounded Context
 
-A bounded context is a concept from domain-driven design that defines the semantic boundaries within which a domain model applies. The same term, such as “order,” may have different meanings and lifecycles in different contexts. FDE teams use bounded contexts to define the responsibilities of services, datasets, and AI agents and avoid misapplying a generic model across contexts.
+A bounded context is a concept from domain-driven design that defines the semantic boundaries within which a domain model applies. The same term, such as “order,” may have different meanings and lifecycles in different contexts. FDE teams use bounded contexts to define the responsibilities of services, datasets, and AI agents and avoid applying one domain model everywhere.
 
 ### Zero Trust
 
-As defined in [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final), zero trust grants no implicit trust to assets or user accounts based solely on their physical or network location. Access decisions are made dynamically for each request under the principle of least privilege. The industry often summarizes this approach as “never trust, always verify,” though that wording does not come from SP 800-207. Zero trust requires a dynamic assessment of identity, device, context, and policy for every access request, without relying on the network perimeter. In field engagements, FDE teams apply it through identity management, permissions, approvals, auditing, and granting only the privileges needed to perform each action.
+Zero trust grants no implicit trust to assets or user accounts based on their physical or network location. Each access request is evaluated dynamically by identity, device, context, and policy under the principle of least privilege. See [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final). The common phrase “never trust, always verify” does not come from that document. In field engagements, FDE teams apply zero trust through identity management, permissions, approvals, and auditing.
