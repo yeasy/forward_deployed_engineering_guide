@@ -8,20 +8,35 @@ Chapter 7 established data contracts, quality rules, lineage, semantic boundarie
 
 Running on the customer’s internal network is not grounds for trust, and a single prerelease scan does not secure a system. Security controls must span discovery, architecture, delivery, and operations. For the basis of zero trust, see [8.1 Identity, Permissions, and Zero Trust](8.1_identity.md).
 
+In the figure, applications and AI assets go through the same controls, whose evidence feeds security acceptance and decides whether a release goes live. Blue marks the sections of this chapter.
+
 ```mermaid
-flowchart LR
-    A["Identity and permissions"] --> B["Data classification and privacy"]
-    B --> C["Supply chain and build integrity"]
-    C --> D["Audit and compliance evidence"]
-    D --> E["Threat modeling and acceptance"]
-    E --> F["Go-live gates"]
-    F --> G["Governance cycle: Accountability, exceptions, review"]
-    G --> A
-    H["AI assets: Models, prompts, tools, evaluations, vector indexes"] -.-> A
-    H -.-> B
-    H -.-> C
-    H -.-> D
-    H -.-> E
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 24, "rankSpacing": 40, "padding": 12, "wrappingWidth": 300}}}%%
+flowchart TB
+    accTitle: How the controls in Chapter 8 feed the go-live gate
+    accDescr: Applications and AI assets go through the same controls for identity, privacy, supply chain, and auditing. Their evidence feeds threat modeling and security acceptance. A release goes live only when every blocking item is closed, and otherwise returns to fill the gaps. After go-live, a governance cycle reviews ownership, exceptions, and permission changes.
+    S("`**Applications, data, interfaces**`") --> P
+    AI("`**8.6 AI assets**
+    models, prompts, tools, indexes, eval sets`") --> P
+    subgraph P["One set of controls"]
+        direction LR
+        A("`**8.1 Identity**
+        who can access what`") ~~~ B("`**8.2 Privacy**
+        what may be processed`") ~~~ C("`**8.3 Supply chain**
+        is the artifact trusted`") ~~~ D("`**8.4 Audit**
+        can events be rebuilt`")
+    end
+    P -->|"controls and evidence"| T{{"8.5 Threat modeling, acceptance<br/>all blocking items closed?"}}
+    T -->|"yes"| G("`**Live operation**
+    keep reviewing owners, exceptions`")
+    T -->|"no"| X("`**Go-live blocked**
+    complete controls and evidence`")
+    G -.->|"governance cycle"| P
+    classDef blue fill:#EDF5FF,stroke:#4589FF,color:#161616
+    classDef bad fill:#FFF1F1,stroke:#FA4D56,color:#161616
+    class A,B,C,D,T,AI blue
+    class X bad
+    linkStyle 7 stroke:#FA4D56
 ```
 
 | Control Area | Key Question | Minimum Deliverables | Acceptance Criteria |

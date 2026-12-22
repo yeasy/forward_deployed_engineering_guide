@@ -8,20 +8,35 @@
 
 “在客户内网运行”不能作为信任依据，“上线前做一次扫描”也不构成安全闭环；安全控制要贯穿发现、架构、交付和运营。零信任的依据见 [8.1 身份、权限与零信任](8.1_identity.md)。
 
+下图中，应用与 AI 资产适用同一套控制，控制留下的证据汇入威胁验收，决定能否上线。蓝色为本章各节。
+
 ```mermaid
-flowchart LR
-    A["身份与权限"] --> B["数据分级与隐私"]
-    B --> C["供应链与构建可信"]
-    C --> D["审计与合规证据"]
-    D --> E["威胁建模与验收"]
-    E --> F["上线门禁"]
-    F --> G["治理循环：责任、例外、复核"]
-    G --> A
-    H["AI 资产：模型、提示词、工具、评测、向量索引"] -.-> A
-    H -.-> B
-    H -.-> C
-    H -.-> D
-    H -.-> E
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 24, "rankSpacing": 40, "padding": 12, "wrappingWidth": 300}}}%%
+flowchart TB
+    accTitle: 第八章的控制如何汇入上线门禁
+    accDescr: 应用系统与 AI 资产适用同一套控制，包括身份与权限、数据隐私、供应链、审计。四类控制的证据汇入威胁建模与安全验收，阻断项全部关闭才能上线，否则退回补齐控制。上线后通过治理循环复核责任、例外和权限变化。
+    S("`**应用、数据与接口**`") --> P
+    AI("`**8.6 AI 资产**
+    模型、提示词、工具、向量索引、评测集`") --> P
+    subgraph P["同一套控制"]
+        direction LR
+        A("`**8.1 身份与权限**
+        谁能访问什么`") ~~~ B("`**8.2 数据隐私**
+        数据能否处理`") ~~~ C("`**8.3 供应链**
+        制品是否可信`") ~~~ D("`**8.4 审计留痕**
+        事后能否还原`")
+    end
+    P -->|"控制与证据"| T{{"8.5 威胁建模与安全验收<br/>阻断项全部关闭？"}}
+    T -->|"是"| G("`**上线运行**
+    持续复核责任与例外`")
+    T -->|"否"| X("`**阻断上线**
+    补齐控制和证据`")
+    G -.->|"治理循环"| P
+    classDef blue fill:#EDF5FF,stroke:#4589FF,color:#161616
+    classDef bad fill:#FFF1F1,stroke:#FA4D56,color:#161616
+    class A,B,C,D,T,AI blue
+    class X bad
+    linkStyle 7 stroke:#FA4D56
 ```
 
 | 控制面 | 关键问题 | 最小交付物 | 验收信号 |

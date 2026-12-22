@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 720 372" id="ontology-layers" role="img" aria-labelledby="ontology-layers-title ontology-layers-desc">
+  <title id="ontology-layers-title">从数据集到业务对象和动作</title>
+  <desc id="ontology-layers-desc">inventory、orders、shipments 三个数据集分别映射为库存项、订单和运输三类对象。订单消耗库存项，由运输履行。运营人员对订单执行升级、改派、催单或冻结，动作随后进入审计与回写。</desc>
+  <style>
+    #ontology-layers { max-width: 100%; height: auto }
+    #ontology-layers text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 14px; fill: #161616; text-anchor: middle }
+    #ontology-layers .h { font-weight: 600 }
+    #ontology-layers .d, #ontology-layers .e { font-size: 13px }
+    #ontology-layers .p { font-size: 13px; fill: #525252 }
+  </style>
+  <rect width="720" height="372" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="704" height="84" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <rect x="8" y="130" width="704" height="92" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <rect x="8" y="268" width="704" height="92" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <text class="p" x="24" y="55" style="text-anchor: start">数据集</text>
+  <text class="p" x="24" y="181" style="text-anchor: start">业务对象</text>
+  <text class="p" x="24" y="319" style="text-anchor: start">动作</text>
+  <path d="M100 26V72A68 8 0 0 0 236 72V26" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <ellipse cx="168" cy="26" rx="68" ry="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="168" y="58">inventory</text>
+  <path d="M168 80L168 141" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M168 148L173 139L163 139Z" fill="#8D8D8D"/>
+  <path d="M318 26V72A68 8 0 0 0 454 72V26" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <ellipse cx="386" cy="26" rx="68" ry="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="386" y="58">orders</text>
+  <path d="M386 80L386 141" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M386 148L391 139L381 139Z" fill="#8D8D8D"/>
+  <path d="M536 26V72A68 8 0 0 0 672 72V26" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <ellipse cx="604" cy="26" rx="68" ry="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="604" y="58">shipments</text>
+  <path d="M604 80L604 141" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M604 148L609 139L599 139Z" fill="#8D8D8D"/>
+  <rect x="347" y="101" width="78" height="20" fill="#FFFFFF"/>
+  <text class="e" x="386" y="115.5">映射为对象</text>
+  <rect x="100" y="148" width="136" height="56" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="168" y="171">库存项</text>
+  <text class="d" x="168" y="191">InventoryItem</text>
+  <rect x="318" y="148" width="136" height="56" rx="5" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+  <text class="h" x="386" y="171">订单</text>
+  <text class="d" x="386" y="191">Order</text>
+  <rect x="536" y="148" width="136" height="56" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="604" y="171">运输</text>
+  <text class="d" x="604" y="191">Shipment</text>
+  <text class="e" x="277" y="167">消耗</text>
+  <text class="e" x="277" y="193">consumes</text>
+  <text class="e" x="495" y="167">由其履行</text>
+  <text class="e" x="495" y="193">fulfilled_by</text>
+  <path d="M318 176L243 176" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M236 176L245 171L245 181Z" fill="#8D8D8D"/>
+  <path d="M454 176L529 176" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M536 176L527 181L527 171Z" fill="#8D8D8D"/>
+  <path d="M386 204L386 277" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M386 284L391 275L381 275Z" fill="#8D8D8D"/>
+  <rect x="360" y="235" width="52" height="20" fill="#FFFFFF"/>
+  <text class="e" x="386" y="249.5">可执行</text>
+  <rect x="268" y="284" width="236" height="60" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="386" y="309">升级、改派、催单、冻结</text>
+  <text class="d" x="386" y="329">受权限边界约束</text>
+  <path d="M504 314L529 314" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M536 314L527 319L527 309Z" fill="#8D8D8D"/>
+  <rect x="536" y="284" width="136" height="60" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="604" y="309">审计与回写</text>
+  <text class="d" x="604" y="329">见 7.5 节</text>
+</svg>

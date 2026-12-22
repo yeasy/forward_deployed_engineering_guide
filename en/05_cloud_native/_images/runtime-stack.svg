@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470" id="runtime-stack" role="img" aria-labelledby="runtime-stack-title runtime-stack-desc">
+  <title id="runtime-stack-title">Layers of the cloud-native runtime and where each section sits</title>
+  <desc id="runtime-stack-desc">Requests enter through the gateways and service mesh in 5.4. Business services and the GPU and AI workloads in 5.6 are declared and scheduled by the Kubernetes objects in 5.2 and run on the containers and runtime in 5.1. Capacity and reliability in 5.5 constrain every layer. Section 5.3 takes one baseline with environment overrides to development and test, public cloud, dedicated cloud, and the customer intranet.</desc>
+  <style>
+    #runtime-stack { max-width: 100%; height: auto }
+    #runtime-stack text { font-family: Inter, Helvetica, Arial, sans-serif; font-size: 14px; fill: #161616; text-anchor: middle }
+    #runtime-stack .h { font-weight: 600 }
+    #runtime-stack .d, #runtime-stack .e { font-size: 13px }
+    #runtime-stack .p { font-size: 13px; fill: #525252 }
+  </style>
+  <rect width="720" height="470" fill="#FFFFFF"/>
+  <rect x="162" y="10" width="220" height="34" rx="17" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="272" y="32">Customer and internal calls</text>
+  <path d="M272 44L272 61" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M272 68L277 59L267 59Z" fill="#8D8D8D"/>
+  <rect x="12" y="68" width="520" height="56" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="272" y="91">5.4 Gateways and service mesh</text>
+  <text class="d" x="272" y="111">where requests enter and how services communicate</text>
+  <rect x="12" y="132" width="520" height="92" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <text class="p" x="26" y="154" style="text-anchor: start">Workloads</text>
+  <rect x="110" y="144" width="188" height="68" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="204" y="173">Business services</text>
+  <text class="d" x="204" y="193">stateless and stateful apps</text>
+  <rect x="312" y="144" width="208" height="68" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="416" y="173">5.6 GPU and AI workloads</text>
+  <text class="d" x="416" y="193">accelerators and inference</text>
+  <rect x="12" y="232" width="520" height="56" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="272" y="255">5.2 Core Kubernetes objects</text>
+  <text class="d" x="272" y="275">declare the desired state, controllers reconcile it</text>
+  <rect x="12" y="296" width="520" height="56" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="272" y="319">5.1 Containers and runtime</text>
+  <text class="d" x="272" y="339">pinned images on nodes that follow a runtime baseline</text>
+  <rect x="544" y="68" width="164" height="284" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="626" y="155">5.5 Capacity</text>
+  <text class="h" x="626" y="175">and reliability</text>
+  <text class="d" x="626" y="195">constrains every layer</text>
+  <text class="d" x="626" y="215"></text>
+  <text class="d" x="626" y="235">requests and scaling</text>
+  <text class="d" x="626" y="255">probes, failure domains</text>
+  <text class="d" x="626" y="275">load tests and limits</text>
+  <path d="M272 352L272 371" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M272 378L277 369L267 369Z" fill="#8D8D8D"/>
+  <rect x="12" y="378" width="696" height="80" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <rect x="24" y="390" width="190" height="56" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="119" y="413">5.3 Hybrid environments</text>
+  <text class="d" x="119" y="433">one baseline, local overrides</text>
+  <path d="M214 418L227 418" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M234 418L225 423L225 413Z" fill="#8D8D8D"/>
+  <rect x="234" y="398" width="100" height="40" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="284" y="423">Dev and test</text>
+  <rect x="339" y="398" width="100" height="40" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="389" y="423">Public cloud</text>
+  <rect x="444" y="398" width="122" height="40" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="505" y="423">Dedicated cloud</text>
+  <rect x="571" y="398" width="128" height="40" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="635" y="423">Customer intranet</text>
+</svg>

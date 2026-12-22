@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="282" viewBox="0 0 720 282" id="gateway-path" role="img" aria-labelledby="gateway-path-title gateway-path-desc">
+  <title id="gateway-path-title">外部请求经过的对象与管理边界</title>
+  <desc id="gateway-path-desc">客户端请求进入平台团队管理的 Gateway，Gateway 引用 GatewayClass 说明由哪类基础设施实现。请求再按应用团队管理的 HTTPRoute 匹配，转到 Service，最后到达 Pod。安全团队审查全程的 TLS、策略和审计。</desc>
+  <style>
+    #gateway-path { max-width: 100%; height: auto }
+    #gateway-path text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 14px; fill: #161616; text-anchor: middle }
+    #gateway-path .h { font-weight: 600 }
+    #gateway-path .d, #gateway-path .e { font-size: 13px }
+    #gateway-path .p { font-size: 13px; fill: #525252 }
+  </style>
+  <rect width="720" height="282" fill="#FFFFFF"/>
+  <rect x="130" y="12" width="432" height="120" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <text class="p" x="548" y="34" style="text-anchor: end">平台团队管理</text>
+  <rect x="130" y="150" width="432" height="120" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <text class="p" x="548" y="172" style="text-anchor: end">应用团队管理</text>
+  <rect x="10" y="56" width="90" height="56" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="55" y="89">客户端</text>
+  <path d="M100 84L137 84" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M144 84L135 89L135 79Z" fill="#8D8D8D"/>
+  <rect x="144" y="56" width="156" height="56" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="222" y="79">Gateway</text>
+  <text class="d" x="222" y="99">监听端口与证书</text>
+  <rect x="392" y="56" width="156" height="56" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="470" y="79">GatewayClass</text>
+  <text class="d" x="470" y="99">基础设施类别</text>
+  <path d="M300 84L385 84" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M392 84L383 89L383 79Z" fill="#8D8D8D"/>
+  <text class="e" x="344" y="76">引用类别</text>
+  <path d="M222 112L222 187" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M222 194L227 185L217 185Z" fill="#8D8D8D"/>
+  <rect x="144" y="194" width="156" height="64" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="222" y="221">HTTPRoute</text>
+  <text class="d" x="222" y="241">按主机、路径等匹配</text>
+  <path d="M300 226L321 226" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M328 226L319 231L319 221Z" fill="#8D8D8D"/>
+  <rect x="328" y="194" width="108" height="64" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="382" y="221">Service</text>
+  <text class="d" x="382" y="241">稳定访问名</text>
+  <path d="M436 226L453 226" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M460 226L451 231L451 221Z" fill="#8D8D8D"/>
+  <rect x="460" y="194" width="88" height="64" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="504" y="221">Pod</text>
+  <text class="d" x="504" y="241">后端实例</text>
+  <rect x="576" y="12" width="134" height="258" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text class="h" x="643" y="116">安全团队审查</text>
+  <text class="d" x="643" y="136">TLS</text>
+  <text class="d" x="643" y="156">访问策略</text>
+  <text class="d" x="643" y="176">审计</text>
+</svg>

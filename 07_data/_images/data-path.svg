@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" id="data-path" role="img" aria-labelledby="data-path-title data-path-desc">
+  <title id="data-path-title">第七章各节在数据路径上的位置</title>
+  <desc id="data-path-desc">数据从源系统经 7.2 的管道与索引形成数据产品，再进入 7.5 的运营应用，处置动作回写源系统。7.1 的契约约束接入，7.3 的质量与血缘决定数据产品能否发布，7.4 的语义层与本体统一运营应用使用的口径与对象。</desc>
+  <style>
+    #data-path { max-width: 100%; height: auto }
+    #data-path text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 14px; fill: #161616; text-anchor: middle }
+    #data-path .h { font-weight: 600 }
+    #data-path .d, #data-path .e { font-size: 13px }
+    #data-path .p { font-size: 13px; fill: #525252 }
+  </style>
+  <rect width="720" height="316" fill="#FFFFFF"/>
+  <rect x="180" y="8" width="536" height="104" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <text class="p" x="448" y="30">约束与口径</text>
+  <rect x="4" y="160" width="712" height="148" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <text class="p" x="18" y="182" style="text-anchor: start">数据路径</text>
+  <rect x="194" y="40" width="152" height="60" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="270" y="65">7.1 数据契约</text>
+  <text class="d" x="270" y="85">字段、语义、SLA</text>
+  <path d="M270 100L270 187" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M270 194L275 185L265 185Z" fill="#8D8D8D"/>
+  <rect x="238" y="126" width="64" height="20" fill="#FFFFFF"/>
+  <text class="e" x="270" y="140.5">约束接入</text>
+  <rect x="374" y="40" width="152" height="60" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="450" y="65">7.3 质量与血缘</text>
+  <text class="d" x="450" y="85">质量门、影响分析</text>
+  <path d="M450 100L450 187" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M450 194L455 185L445 185Z" fill="#8D8D8D"/>
+  <rect x="404" y="126" width="92" height="20" fill="#FFFFFF"/>
+  <text class="e" x="450" y="140.5">决定能否发布</text>
+  <rect x="554" y="40" width="152" height="60" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="630" y="65">7.4 语义层与本体</text>
+  <text class="d" x="630" y="85">指标口径、对象与动作</text>
+  <path d="M630 100L630 187" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M630 194L635 185L625 185Z" fill="#8D8D8D"/>
+  <rect x="578" y="126" width="104" height="20" fill="#FFFFFF"/>
+  <text class="e" x="630" y="140.5">统一口径与对象</text>
+  <rect x="14" y="194" width="152" height="60" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="90" y="219">源系统与事件</text>
+  <text class="d" x="90" y="239">订单、库存、运输</text>
+  <rect x="194" y="194" width="152" height="60" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="270" y="219">7.2 管道与索引</text>
+  <text class="d" x="270" y="239">批处理、流处理、编排</text>
+  <path d="M166 224L187 224" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M194 224L185 229L185 219Z" fill="#8D8D8D"/>
+  <rect x="374" y="194" width="152" height="60" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="450" y="219">数据产品</text>
+  <text class="d" x="450" y="239">有所有者、测试和 SLA</text>
+  <path d="M346 224L367 224" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M374 224L365 229L365 219Z" fill="#8D8D8D"/>
+  <rect x="554" y="194" width="152" height="60" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="630" y="219">7.5 运营应用</text>
+  <text class="d" x="630" y="239">对象队列、动作、审计</text>
+  <path d="M526 224L547 224" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M554 224L545 229L545 219Z" fill="#8D8D8D"/>
+  <path d="M630 254L630 278Q630 284 624 284L96 284Q90 284 90 278L90 261" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M90 254L85 263L95 263Z" fill="#8D8D8D"/>
+  <rect x="328" y="274" width="64" height="20" fill="#F7F8FA"/>
+  <text class="e" x="360" y="288.5">动作回写</text>
+</svg>

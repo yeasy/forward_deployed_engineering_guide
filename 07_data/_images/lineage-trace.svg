@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="276" viewBox="0 0 720 276" id="lineage-trace" role="img" aria-labelledby="lineage-trace-title lineage-trace-desc">
+  <title id="lineage-trace-title">沿血缘向上游查根因、向下游查影响</title>
+  <desc id="lineage-trace-desc">质量规则在事实表 fct_orders 上失败。沿技术血缘向上游可追到规范模型 stg_orders 和源表 customer_orders，沿业务血缘向下游可找到准时交付率，以及使用它的运营看板和调度优先级应用。资产目录页绑定质量结果、所有者、契约和 SLA。</desc>
+  <style>
+    #lineage-trace { max-width: 100%; height: auto }
+    #lineage-trace text { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 14px; fill: #161616; text-anchor: middle }
+    #lineage-trace .h { font-weight: 600 }
+    #lineage-trace .d, #lineage-trace .e { font-size: 13px }
+    #lineage-trace .p { font-size: 13px; fill: #525252 }
+  </style>
+  <rect width="720" height="276" fill="#FFFFFF"/>
+  <path d="M359 44L15 44" fill="none" stroke="#4589FF" stroke-width="1.2"/>
+  <path d="M8 44L17 39L17 49Z" fill="#4589FF"/>
+  <path d="M395 44L707 44" fill="none" stroke="#4589FF" stroke-width="1.2"/>
+  <path d="M714 44L705 49L705 39Z" fill="#4589FF"/>
+  <text x="184" y="32">技术血缘：向上游查根因</text>
+  <text x="554" y="32">业务血缘：向下游查影响</text>
+  <path d="M6 100V156A72 8 0 0 0 150 156V100" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <ellipse cx="78" cy="100" rx="72" ry="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="78" y="127">customer_orders</text>
+  <text class="d" x="78" y="147">源表</text>
+  <path d="M172 100V156A62 8 0 0 0 296 156V100" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <ellipse cx="234" cy="100" rx="62" ry="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="234" y="127">stg_orders</text>
+  <text class="d" x="234" y="147">规范模型</text>
+  <path d="M318 100V156A59 8 0 0 0 436 156V100" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+  <ellipse cx="377" cy="100" rx="59" ry="8" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+  <text class="h" x="377" y="127">fct_orders</text>
+  <text class="d" x="377" y="147">质量规则失败</text>
+  <rect x="458" y="100" width="116" height="64" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="516" y="127">准时交付率</text>
+  <text class="d" x="516" y="147">业务指标</text>
+  <rect x="600" y="72" width="116" height="48" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="658" y="101">运营看板</text>
+  <rect x="600" y="144" width="116" height="48" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="658" y="173">调度优先级应用</text>
+  <path d="M150 132L165 132" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M172 132L163 137L163 127Z" fill="#8D8D8D"/>
+  <path d="M296 132L311 132" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M318 132L309 137L309 127Z" fill="#8D8D8D"/>
+  <path d="M436 132L451 132" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M458 132L449 137L449 127Z" fill="#8D8D8D"/>
+  <path d="M574 132L581 132Q587 132 587 126L587 102Q587 96 593 96L593 96" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M600 96L591 101L591 91Z" fill="#8D8D8D"/>
+  <path d="M574 132L581 132Q587 132 587 138L587 162Q587 168 593 168L593 168" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M600 168L591 173L591 163Z" fill="#8D8D8D"/>
+  <path d="M377 164L377 212" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="257" y="212" width="240" height="54" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="377" y="234">资产目录页</text>
+  <text class="d" x="377" y="254">质量结果、所有者、契约、SLA</text>
+</svg>

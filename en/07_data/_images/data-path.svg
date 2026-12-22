@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" id="data-path" role="img" aria-labelledby="data-path-title data-path-desc">
+  <title id="data-path-title">Where each section of Chapter 7 acts on the data path</title>
+  <desc id="data-path-desc">Data moves from source systems through the pipelines and indexes in 7.2 to data products and on to the operational applications in 7.5, whose actions are written back to the source systems. Contracts in 7.1 constrain ingestion, quality and lineage in 7.3 decide what may be published, and the semantic layer and ontology in 7.4 align the definitions and objects that applications use.</desc>
+  <style>
+    #data-path { max-width: 100%; height: auto }
+    #data-path text { font-family: Inter, Helvetica, Arial, sans-serif; font-size: 14px; fill: #161616; text-anchor: middle }
+    #data-path .h { font-weight: 600 }
+    #data-path .d, #data-path .e { font-size: 13px }
+    #data-path .p { font-size: 13px; fill: #525252 }
+  </style>
+  <rect width="720" height="316" fill="#FFFFFF"/>
+  <rect x="180" y="8" width="536" height="104" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <text class="p" x="448" y="30">Rules and definitions</text>
+  <rect x="4" y="160" width="712" height="148" rx="4" fill="#F7F8FA" stroke="#DDE1E6"/>
+  <text class="p" x="18" y="182" style="text-anchor: start">Data path</text>
+  <rect x="194" y="40" width="152" height="60" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="270" y="65">7.1 Contracts</text>
+  <text class="d" x="270" y="85">schema, SLA, security</text>
+  <path d="M270 100L270 187" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M270 194L275 185L265 185Z" fill="#8D8D8D"/>
+  <rect x="209" y="126" width="122" height="20" fill="#FFFFFF"/>
+  <text class="e" x="270" y="140.5">constrain ingestion</text>
+  <rect x="374" y="40" width="152" height="60" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="450" y="65">7.3 Quality, lineage</text>
+  <text class="d" x="450" y="85">gates, impact analysis</text>
+  <path d="M450 100L450 187" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M450 194L455 185L445 185Z" fill="#8D8D8D"/>
+  <rect x="392" y="126" width="116" height="20" fill="#FFFFFF"/>
+  <text class="e" x="450" y="140.5">decide what ships</text>
+  <rect x="554" y="40" width="152" height="60" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="630" y="65">7.4 Semantic layer</text>
+  <text class="d" x="630" y="85">metrics, objects, actions</text>
+  <path d="M630 100L630 187" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M630 194L635 185L625 185Z" fill="#8D8D8D"/>
+  <rect x="576" y="126" width="108" height="20" fill="#FFFFFF"/>
+  <text class="e" x="630" y="140.5">align definitions</text>
+  <rect x="14" y="194" width="152" height="60" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="90" y="219">Source systems</text>
+  <text class="d" x="90" y="239">orders, stock, shipping</text>
+  <rect x="194" y="194" width="152" height="60" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="270" y="219">7.2 Pipelines</text>
+  <text class="d" x="270" y="239">batch, stream, index</text>
+  <path d="M166 224L187 224" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M194 224L185 229L185 219Z" fill="#8D8D8D"/>
+  <rect x="374" y="194" width="152" height="60" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text class="h" x="450" y="219">Data products</text>
+  <text class="d" x="450" y="239">owner, tests, SLA</text>
+  <path d="M346 224L367 224" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M374 224L365 229L365 219Z" fill="#8D8D8D"/>
+  <rect x="554" y="194" width="152" height="60" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text class="h" x="630" y="219">7.5 Operational apps</text>
+  <text class="d" x="630" y="239">queues, actions, audit</text>
+  <path d="M526 224L547 224" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M554 224L545 229L545 219Z" fill="#8D8D8D"/>
+  <path d="M630 254L630 278Q630 284 624 284L96 284Q90 284 90 278L90 261" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M90 254L85 263L95 263Z" fill="#8D8D8D"/>
+  <rect x="308" y="274" width="104" height="20" fill="#F7F8FA"/>
+  <text class="e" x="360" y="288.5">action writeback</text>
+</svg>

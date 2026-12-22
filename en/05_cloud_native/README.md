@@ -4,15 +4,8 @@ Chapter 4 defined the conditions for moving from a prototype to a pilot and into
 
 Containers provide reproducible delivery units. Kubernetes schedules workloads and reconciles their state. Environment-specific configuration accounts for differences between sites. Gateways and service meshes control communication, while capacity and reliability planning help sustain real workloads. The chapter closes with GPU scheduling and inference services.
 
-```mermaid
-flowchart LR
-    A["Container images"] --> B["Pods and workloads"]
-    B --> C["Kubernetes control loops"]
-    C --> D["Multiple environments and hybrid clouds"]
-    D --> E["Gateways and service meshes"]
-    E --> F["Resource capacity and reliability"]
-    F --> G["GPUs and AI workloads"]
-    G --> C
-```
+The figure shows where each section sits in the stack. Blue marks the sections of this chapter.
+
+![Requests enter through the gateways and service mesh in 5.4. Business services and the GPU and AI workloads in 5.6 are declared and scheduled by the Kubernetes objects in 5.2 and run on the containers and runtime in 5.1. Capacity and reliability in 5.5 constrain every layer. Section 5.3 takes one baseline with environment overrides to development and test, public cloud, dedicated cloud, and the customer intranet.](_images/runtime-stack.svg)
 
 One idea runs through the chapter. Express images, deployments, networking, identity, capacity, monitoring, and recovery as assets that teams can review, automate, and move between sites. Site differences then need no manual exceptions, and managing production risk does not depend on one engineer's experience.

@@ -6,19 +6,27 @@
 
 6.1 讨论持续集成与持续交付如何缩短反馈回路，并产出现场可验证的制品包；6.2 说明为什么把 Git 作为期望状态的协作边界，以及如何补齐运行态审计；6.3 用基础设施即代码管理网络、计算、权限和客户环境的版本；6.4 讨论环境提升、回滚和变更追溯；6.5 把发布策略、质量门禁、数据与 AI 资产、SLSA 和 SBOM 放到同一条发布控制线上。
 
+下图按一次变更的先后排列这些环节，蓝色为本章各节。
+
 ```mermaid
-flowchart LR
-  A["代码/数据/AI 资产变更"] --> B["CI: 快速反馈与系统验证"]
-  B --> C["可部署制品: 镜像/包 digest"]
-  B --> D["发布证据包: SBOM/provenance/签名/报告"]
-  C --> E["环境仓库: release manifest"]
-  D --> F{"证据验证与质量门禁"}
-  E --> F
-  G["IaC: 网络/计算/权限/底层资源"] --> F
-  F -- 通过 --> H["GitOps 收敛应用与策略状态"]
-  F -- 失败 --> X["阻断提升"]
-  H --> I["渐进发布与观察窗口"]
-  I -- 指标达标 --> J["生产运行与反馈"]
-  I -- 指标越界 --> K["暂停/回滚/降级"]
-  J --> B
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 30, "rankSpacing": 30, "padding": 10, "wrappingWidth": 300}}}%%
+flowchart TB
+    accTitle: 从变更到生产的发布控制线
+    accDescr: 变更经 6.1 持续集成产出制品和证据包。制品登记到环境仓库，基础设施由 6.3 的代码准备，二者与证据包一起进入 6.5 质量门禁。通过后由 6.2 的 GitOps 收敛环境，再按 6.5 渐进发布。指标达标则生产运行，越界则按 6.4 暂停、回滚或降级。未通过门禁的变更停止提升。
+    A(["代码、数据或 AI 资产变更"]) --> B("6.1 持续集成<br/>快速反馈、系统验证、固化证据")
+    B --> E("6.4 环境提升<br/>登记制品 digest 与 release manifest")
+    B -->|"发布证据包"| F{{"6.5 质量门禁<br/>证据与配置都通过？"}}
+    A ~~~ G("6.3 基础设施即代码<br/>准备网络、计算和权限")
+    G --> F
+    E --> F
+    F -->|"通过"| H("6.2 GitOps<br/>收敛应用与策略状态")
+    F -->|"未通过"| X("停止提升")
+    H --> I{{"6.5 渐进发布<br/>观察窗口内指标达标？"}}
+    I -->|"达标"| J(["生产运行<br/>反馈进入下一次变更"])
+    I -->|"越界"| K("6.4 暂停、回滚或降级")
+    classDef blue fill:#EDF5FF,stroke:#4589FF,color:#161616
+    classDef bad fill:#FFF1F1,stroke:#FA4D56,color:#161616
+    class B,E,F,G,H,I blue
+    class X,K bad
+    linkStyle 7,10 stroke:#FA4D56
 ```
