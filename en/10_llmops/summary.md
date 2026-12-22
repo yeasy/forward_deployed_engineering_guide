@@ -1,21 +1,11 @@
 ## 10.6 Chapter Summary
 
-Model evaluation and LLMOps establish whether the system remains reliable for defined tasks, under known constraints and risks. A leaderboard or demonstration alone cannot establish that. An FDE’s deliverables should include evaluation sets, traces, red team tests, cost and latency measurements, and regression gates.
+**Evaluation sets, traces, red team cases, and tiered gates are all deliverables. Only when they can be rerun and can block a release can the team show which tasks the system handles reliably and what each change affected.**
 
-1. Build evaluation sets from real tasks, failures, and business acceptance criteria. Each executable case needs inputs, context, expected and prohibited behavior, a grader, thresholds, blocking severity, and human review rules. Document the statistical basis of each threshold and calibrate it against human judgments.
-2. Evaluate prompts, retrieval, and tool calls separately. Test how RAG and tools handle unanswerable questions, conflicting documents, insufficient permissions, stale indexes, similar but irrelevant matches, and writes requiring approval.
-3. Trace model calls, retrieval, tool use, token consumption, cost, latency, content references or hashes, and key version fields.
-4. Cover the whole system in security evaluations and red team tests. Use the OWASP LLM Top 10 2026 and OWASP Agentic Applications 2026 to check for gaps in controls over system prompt disclosure, vector and embedding weaknesses, unbounded resource consumption, excessive agency, tool misuse, agent identity and permissions, and cascading failures.
-5. Version the system, replay incidents, and turn them into regression tests. Review model upgrades and prompt revisions as engineering changes.
-6. Apply CI/CD gates in stages. Combine local checks, rapid pull request checks, release candidate gates, production canaries, and periodic drift checks into a consistent release process.
+- **Evaluation sets and acceptance criteria.** Draw cases from real tasks and failures. Deterministic checks block releases. Model scores only rank results and trigger human review. Thresholds need a statistical basis.
+- **Layered evaluation.** Evaluate prompts, retrieval, generation, tools, and orchestration separately. RAG and tools need negative cases. Unanswerable questions, insufficient permissions, and writes requiring approval are hard blockers.
+- **Tracing and cost.** The application layer records versions, permission filtering, tool approvals, tokens, latency, and cost consistently, so answers can be reproduced, attributed, and audited.
+- **Security and red teaming.** Test the whole system. Use the OWASP LLM Top 10 2026 to add gates for hidden context exposure, vector and embedding weaknesses, unbounded consumption, and excessive agency. Check agents against the Agentic Applications 2026 list as well.
+- **Versioning, replay, and regression.** Version everything that affects behavior. Redact production failures and add them to the replay set, then set gates at five stages: pre-commit, PR, release candidate, canary, and periodic.
 
-| LLMOps capability | Deliverables | Signs of failure |
-| --- | --- | --- |
-| Evaluation sets | Examples, labels, scoring rubrics, thresholds, human review rules | The team relies on demos and skips regression tests |
-| Layered evaluation | Evaluations of prompts, RAG, tools, and orchestration, plus a matrix of negative cases | The answer is wrong, but the team cannot tell what to fix |
-| Trace governance | Traces, cost, latency, errors, attribution, and version fields | The team cannot reproduce production failures |
-| Security red teaming | OWASP risk cases, severity ratings, fixes, and gates | Prompts are the only defense against injection, leakage, or unauthorized access |
-| Replay and regression testing | Version matrix, replay set, release gates | The team judges model or prompt upgrades by intuition |
-| CI/CD gates | Local, PR, release candidate, canary, and drift checks | The team leaves all risk assessment to manual judgment just before launch |
-
-The next chapter covers the transition from prototype to production system, including how to integrate evaluation, tracing, and gates into deployment, hardening, and the operational handoff.
+Chapter 11 covers how to integrate evaluation, tracing, and gates into deployment, hardening, and the operational handoff.
