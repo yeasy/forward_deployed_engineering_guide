@@ -1,18 +1,11 @@
 ## 3.6 Chapter Summary
 
-Chapter 2 gathered field evidence. This chapter used that evidence to define boundaries, make architectural decisions, test integration, write contracts, and account for technical debt. Chapter 4 uses the resulting records to assess delivery readiness.
+**A prototype is ready to move toward a pilot and production only when field evidence has become five things a team can check: boundaries, decisions, integration paths, contracts, and a debt register.**
 
-```mermaid
-flowchart LR
-    A["System boundaries"] --> B["Architecture decisions"]
-    B --> C["Integration paths"]
-    C --> D["Interface contracts"]
-    D --> E["Technical debt governance"]
-    E --> A
-```
+- **System boundaries.** Base them on responsibility, data ownership, rates of change, operating constraints, access, and compliance. Do not let pages or tickets define them.
+- **Architecture decisions.** Record the context, alternatives, consequences, who accepts the risk, rollback limits, and review criteria. Otherwise, maintainers can only infer intent from the code.
+- **Integration paths.** Start with one real path that is narrow in business scope but complete in production constraints. It exposes problems with identity, data, failure handling, auditing, and human takeover early.
+- **Interface contracts.** Maintain them through versioning, compatibility rules, mocks, tests, and monitoring. The same applies to events, data, and AI tool calls.
+- **Technical debt.** The term covers only trade-offs with an accepted risk, a deadline, and repayment triggers. Fix or escalate everything else as a quality risk.
 
-Draw boundaries around responsibility, data ownership, rates of change, operating limits, authorization, compliance, and opportunities for reuse. Record the context, alternatives, consequences, risk acceptance, rollback limits, and review criteria behind consequential decisions. Test a real integration early enough to expose problems with identity, data, error handling, auditing, ownership, replay, and human takeover.
-
-Interfaces create lasting commitments between teams. Use contracts, versioning, compatibility rules, mocks, tests, and monitoring to detect changes in event, data, and tool behavior. Technical debt is a conscious trade-off with future costs. Make each item visible, assign responsibility for accepting and reviewing the risk, and repay it before it compromises security, data integrity, recovery, or scaling.
-
-Bring five items to delivery planning. Prepare a boundary diagram, one key ADR, a production-equivalent integration path, a set of contracts with test cases, and a debt register with owners and due dates. These give teams a basis for coordination, preserve the reasons behind design choices, expose implicit dependencies, and keep short-term gains from delaying future work.
+Before Chapter 4, the team should have at least a boundary diagram, one key ADR, a production-equivalent integration path, a set of contracts with test cases, and a debt register with owners and due dates.
