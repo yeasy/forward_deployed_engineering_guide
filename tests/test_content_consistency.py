@@ -183,32 +183,47 @@ class SharedFigureTests(unittest.TestCase):
                     self.assertIn(fact, read(edition, path), (edition, path))
 
     def test_quality_alert_thresholds_agree_with_the_incident(self):
-        rules = {
-            "zh": {"alert": "至少 50 条", "declare": ("100 条", "低于 92%"), "recover": ("满 200 条", "不低于 94%")},
-            "en": {"alert": "at least 50", "declare": ("100 recommendations", "below 92%"), "recover": ("200 recommendations", "at least 94%")},
+        runbook, incident = "12_operations/12.4_runbook.md", "12_operations/12.3_incident.md"
+        # The last row with the given label must state every fact.
+        expected = {
+            "zh": (
+                (runbook, "触发条件", ("至少 50 条", "低于 92%", "2 倍")),
+                (incident, "告警", ("至少 50 条", "低于 92%", "2 倍")),
+                (runbook, "何时声明事件", ("100 条", "低于 92%", "SEV-2")),
+                (incident, "SEV", ("超过 100 条", "低于 92%", "SEV-2")),
+                (runbook, "验证方式", ("满 200 条", "不低于 94%", "30 分钟")),
+                (incident, "恢复验证", ("超过 200 条", "高于 94%")),
+                ("appendix/templates.md", "时间线", ("11:35",)),
+                ("appendix/templates.md", "错误预算策略", ("20%", "burn rate 2")),
+            ),
+            "en": (
+                (runbook, "Trigger conditions", ("at least 50", "below 92%", "twice")),
+                (incident, "Alert", ("at least 50", "below 92%", "twice")),
+                (runbook, "When to declare an incident", ("100 recommendations", "below 92%", "SEV-2")),
+                (incident, "SEV", ("more than 100", "below 92%", "SEV-2")),
+                (runbook, "Verification", ("at least 200", "at least 94%", "30 minutes")),
+                (incident, "Recovery verification", ("more than 200", "above 94%")),
+                ("appendix/templates.md", "Timeline", ("11:35",)),
+                ("appendix/templates.md", "Error budget policy", ("20%", "burn rate 2")),
+            ),
         }
-        labels = {
-            "zh": {"alert": "| 触发条件 |", "declare": "| 何时声明事件 |", "recover": "| 验证方式 |"},
-            "en": {"alert": "| Trigger conditions |", "declare": "| When to declare an incident |", "recover": "| Verification |"},
-        }
-        for edition, expected in rules.items():
-            runbook = read(edition, "12_operations/12.4_runbook.md")
-            incident = read(edition, "12_operations/12.3_incident.md")
-            for step, facts in expected.items():
-                row = [line for line in runbook.splitlines() if line.startswith(labels[edition][step])][-1]
-                for fact in (facts,) if isinstance(facts, str) else facts:
-                    with self.subTest(edition=edition, step=step, fact=fact):
-                        self.assertIn(fact, row)
-                        self.assertIn(re.search(r"\d+%?", fact).group(), incident)
+        for edition, checks in expected.items():
+            for path, label, facts in checks:
+                found = [line for line in read(edition, path).splitlines() if line.startswith(f"| {label} |")]
+                self.assertTrue(found, (edition, path, label))
+                for fact in facts:
+                    with self.subTest(edition=edition, path=path, label=label, fact=fact):
+                        self.assertIn(fact, found[-1])
 
     def test_trace_example_has_the_fields_the_gates_read(self):
         for edition in EDITIONS:
             trace = json.loads(blocks(read(edition, "10_llmops/10.3_trace.md"), "json")[0])
-            for field in ("human_takeover", "slo_id", "feature_flag"):
+            for field in ("human_takeover", "slo_id", "feature_flag", "business_process", "actual_response_model"):
                 self.assertIn(field, trace)
             self.assertIn("time_to_first_token", trace["latency_ms"])
             for field in ("acl_filter_stage", "acl_policy_version", "deny_reason", "requested_scope"):
                 self.assertIn(field, trace["retrieval"])
+            self.assertIn("payload_hash", json.dumps(trace["tool_calls"]))
 
 
 @unittest.skipUnless(shutil.which("opa"), "opa is not installed")
