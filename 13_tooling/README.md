@@ -8,7 +8,7 @@
 - **交付平台**把成熟做法固化为模板和流水线模块，例如 [Dagger](https://docs.dagger.io/)。
 - **工作流与数据编排**让长周期任务可恢复、数据可追溯：[Temporal](https://docs.temporal.io/) 负责持久执行，[Airflow](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html) 以任务 DAG 为中心，[Dagster](https://docs.dagster.io/) 以数据资产为中心。
 - **AI 工程工具链**连接上下文、Agent 编排、计算和模型生命周期，例如 [LlamaIndex](https://developers.llamaindex.ai/python/framework/)、[LangGraph](https://docs.langchain.com/oss/python/langgraph/persistence)、[Ray](https://docs.ray.io/en/latest/ray-overview/index.html) 与 [MLflow](https://mlflow.org/docs/latest/ml/tracking/)。
-- **平台治理**划定自助与审批的边界，并保留审计证据。
+- **平台治理**划定自助与审批的边界，并保留审计证据，例如 [Open Policy Agent](https://www.openpolicyagent.org/docs)。
 
 ```mermaid
 flowchart LR

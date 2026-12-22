@@ -8,7 +8,7 @@ The chapter has five sections, one for each capability, with common open-source 
 - **Delivery platforms** package proven practices as templates and pipeline modules. [Dagger](https://docs.dagger.io/) is one example.
 - **Workflow and data orchestration** makes long-running tasks recoverable and data traceable. [Temporal](https://docs.temporal.io/) handles durable execution, [Airflow](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html) centers on task DAGs, and [Dagster](https://docs.dagster.io/) centers on data assets.
 - **AI engineering toolchains** connect context, agent orchestration, compute, and the model lifecycle. Examples are [LlamaIndex](https://developers.llamaindex.ai/python/framework/), [LangGraph](https://docs.langchain.com/oss/python/langgraph/persistence), [Ray](https://docs.ray.io/en/latest/ray-overview/index.html), and [MLflow](https://mlflow.org/docs/latest/ml/tracking/).
-- **Platform governance** sets the line between self-service and approval and keeps audit evidence.
+- **Platform governance** sets the line between self-service and approval and keeps audit evidence. [Open Policy Agent](https://www.openpolicyagent.org/docs) is one example.
 
 ```mermaid
 flowchart LR
