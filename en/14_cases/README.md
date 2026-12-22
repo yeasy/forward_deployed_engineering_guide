@@ -1,8 +1,6 @@
 # Chapter 14: Industry Case Studies
 
-Forward deployed engineers adapt software to the customer’s business problem, data, workflows, existing systems, and organizational constraints. This chapter examines five settings: government and public services, financial risk management, manufacturing and supply chains, healthcare and life sciences, and critical infrastructure in energy and telecommunications. It focuses on three questions. How do teams identify constraints at a customer site? How do engineering systems fit into existing business workflows? What public evidence supports the reported benefits, limitations, and risks of each case, and where might marketing claims overstate them?
-
-These cases do not establish a single correct approach for any industry. Each one puts different constraints first.
+The same forward deployed approach meets different constraints at each site. This chapter covers five settings whose constraints differ sharply, plus a set of publicly documented failures. It shows how teams identify those constraints and fit systems into existing business workflows.
 
 - **Government services** emphasize user research, compliance, and auditable governance.
 - **Payment risk management** requires millisecond response times and controls on false declines.
@@ -10,9 +8,7 @@ These cases do not establish a single correct approach for any industry. Each on
 - **Healthcare and life sciences** teams must address model validation, clinical workflows, and privacy before delivery.
 - **Critical infrastructure** places resilience, safety, and human oversight ahead of efficiency.
 
-Across these settings, forward deployed engineers share a responsibility to turn abstract capabilities into systems that people in the field can operate, explain, and maintain under their specific constraints.
-
-This chapter samples only five industries with markedly different constraints. It does not cover every setting, such as logistics, defense, retail, SaaS, or education. When applying these lessons elsewhere, look for similar patterns of constraints across industries. Regulatory responsibilities, real-time requirements, physical safety, financial exposure, data sensitivity, and the limits of human authorization have more influence on deployment decisions than the industry label.
+These cases do not define the one correct approach for an industry, and they leave out settings such as logistics, defense, retail, and education. When reusing them, compare constraints instead of industry names. Regulatory responsibility, real-time requirements, physical safety, financial exposure, data sensitivity, and the limits of human authorization shape a deployment more than the industry label does.
 
 | Section | Industry setting | Main engineering challenges | Public case sources |
 | --- | --- | --- | --- |
@@ -32,6 +28,8 @@ flowchart LR
     E --> B
 ```
 
-As you read this chapter, distinguish facts established by public evidence from engineering patterns that may apply elsewhere. Verify the facts against the linked sources. Adapt the patterns to your industry’s regulations, data quality, organizational capabilities, and risk tolerance.
+Keep facts established by public evidence separate from engineering patterns that may transfer. The facts can be checked against the links. The patterns must be redesigned for your own regulations, data quality, organizational capability, and risk tolerance. This chapter uses three levels of evidence:
 
-This chapter uses three levels of evidence. `Verified facts` include only claims directly supported by public materials. `Vendor or institutional claims` identify the source and scope of verification. `The authors’ inferences` serve only to identify engineering patterns. They do not establish the benefits of a case or the causes of a failure.
+- **Verified facts** are directly supported by regulatory documents, rulings, statutory disclosures, research papers, or independent reporting.
+- **Vendor or institutional claims** are results reported by the source itself. They have not been independently audited and do not promise similar benefits.
+- **The authors’ inferences** are engineering patterns drawn from the cases. In the case tables, “Key trade-offs,” “Limits on generalization,” and the metrics for local validation all belong here.
