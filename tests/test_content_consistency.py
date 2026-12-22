@@ -182,12 +182,32 @@ class SharedFigureTests(unittest.TestCase):
                 for fact in facts:
                     self.assertIn(fact, read(edition, path), (edition, path))
 
+    def test_quality_alert_thresholds_agree_with_the_incident(self):
+        rules = {
+            "zh": {"alert": "至少 50 条", "declare": ("100 条", "低于 92%"), "recover": ("满 200 条", "不低于 94%")},
+            "en": {"alert": "at least 50", "declare": ("100 recommendations", "below 92%"), "recover": ("200 recommendations", "at least 94%")},
+        }
+        labels = {
+            "zh": {"alert": "| 触发条件 |", "declare": "| 何时声明事件 |", "recover": "| 验证方式 |"},
+            "en": {"alert": "| Trigger conditions |", "declare": "| When to declare an incident |", "recover": "| Verification |"},
+        }
+        for edition, expected in rules.items():
+            runbook = read(edition, "12_operations/12.4_runbook.md")
+            incident = read(edition, "12_operations/12.3_incident.md")
+            for step, facts in expected.items():
+                row = [line for line in runbook.splitlines() if line.startswith(labels[edition][step])][-1]
+                for fact in (facts,) if isinstance(facts, str) else facts:
+                    with self.subTest(edition=edition, step=step, fact=fact):
+                        self.assertIn(fact, row)
+                        self.assertIn(re.search(r"\d+%?", fact).group(), incident)
+
     def test_trace_example_has_the_fields_the_gates_read(self):
         for edition in EDITIONS:
             trace = json.loads(blocks(read(edition, "10_llmops/10.3_trace.md"), "json")[0])
-            self.assertIn("human_takeover", trace)
+            for field in ("human_takeover", "slo_id", "feature_flag"):
+                self.assertIn(field, trace)
             self.assertIn("time_to_first_token", trace["latency_ms"])
-            for field in ("acl_filter_stage", "acl_policy_version", "deny_reason"):
+            for field in ("acl_filter_stage", "acl_policy_version", "deny_reason", "requested_scope"):
                 self.assertIn(field, trace["retrieval"])
 
 
@@ -215,6 +235,7 @@ class GovernancePolicyTests(unittest.TestCase):
     BROKEN = (
         ("create_resource", "resource", "owner", " "),
         ("create_resource", "resource", "cost_center", None),
+        ("create_resource", "resource", "data_classification", "restricted"),
         ("deploy_production", "change", "tests_passed", "false"),
         ("deploy_production", "change", "rollback_plan", ""),
         ("deploy_production", "approval", "change_id", ""),
