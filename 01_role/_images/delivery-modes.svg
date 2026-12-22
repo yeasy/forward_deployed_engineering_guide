@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="270" viewBox="0 0 720 270" role="img" aria-labelledby="fde-delivery-modes-title fde-delivery-modes-desc" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+  <title id="fde-delivery-modes-title">传统交付与现场嵌入的对比</title>
+  <desc id="fde-delivery-modes-desc">传统交付依次为确认需求文档、设计开发和测试、部署并培训、验收移交，之后由客户自行消化。现场嵌入依次为进入业务现场、为问题建模、验证原型、集成到生产、度量运行结果，再用度量结果修正问题模型，形成回路。</desc>
+  <rect width="720" height="270" fill="#FFFFFF"/>
+  <rect x="4" y="4" width="712" height="112" rx="4" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+  <text x="17" y="28" text-anchor="start" font-weight="600">传统交付：到移交为止</text>
+  <rect x="17" y="44" width="118" height="54" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="76" y="76.04" text-anchor="middle">确认需求文档</text>
+  <rect x="160" y="44" width="118" height="54" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="219" y="66.04" text-anchor="middle">设计、开发</text>
+  <text x="219" y="86.04" text-anchor="middle">和测试</text>
+  <path d="M136 71L151 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M159 71L150 75.5L150 66.5Z" fill="#8D8D8D"/>
+  <rect x="303" y="44" width="118" height="54" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="362" y="76.04" text-anchor="middle">部署并培训</text>
+  <path d="M279 71L294 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M302 71L293 75.5L293 66.5Z" fill="#8D8D8D"/>
+  <rect x="446" y="44" width="118" height="54" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="505" y="76.04" text-anchor="middle">验收移交</text>
+  <path d="M422 71L437 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M445 71L436 75.5L436 66.5Z" fill="#8D8D8D"/>
+  <rect x="589" y="44" width="118" height="54" rx="27" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="648" y="76.04" text-anchor="middle">客户自行消化</text>
+  <path d="M565 71L580 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M588 71L579 75.5L579 66.5Z" fill="#8D8D8D"/>
+  <rect x="4" y="130" width="712" height="136" rx="4" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+  <text x="17" y="154" text-anchor="start" font-weight="600">现场嵌入：按结果持续修正</text>
+  <rect x="17" y="170" width="118" height="54" rx="27" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="76" y="202.04" text-anchor="middle">进入业务现场</text>
+  <rect x="160" y="170" width="118" height="54" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="219" y="202.04" text-anchor="middle">为问题建模</text>
+  <path d="M136 197L151 197" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M159 197L150 201.5L150 192.5Z" fill="#8D8D8D"/>
+  <rect x="303" y="170" width="118" height="54" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="362" y="202.04" text-anchor="middle">验证原型</text>
+  <path d="M279 197L294 197" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M302 197L293 201.5L293 192.5Z" fill="#8D8D8D"/>
+  <rect x="446" y="170" width="118" height="54" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="505" y="202.04" text-anchor="middle">集成到生产</text>
+  <path d="M422 197L437 197" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M445 197L436 201.5L436 192.5Z" fill="#8D8D8D"/>
+  <rect x="589" y="170" width="118" height="54" rx="5" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+  <text x="648" y="202.04" text-anchor="middle">度量运行结果</text>
+  <path d="M565 197L580 197" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M588 197L579 201.5L579 192.5Z" fill="#8D8D8D"/>
+  <path d="M648 225L648 244Q648 250 642 250L225 250Q219 250 219 244L219 234" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M219 226L223.5 235L214.5 235Z" fill="#8D8D8D"/>
+  <rect x="366.5" y="240" width="134" height="20" fill="#F7F8FA"/>
+  <text x="433.5" y="254.68" text-anchor="middle" font-size="13">用度量结果修正问题</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="376" viewBox="0 0 720 376" role="img" aria-labelledby="fde-delivery-map-title fde-delivery-map-desc" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+  <title id="fde-delivery-map-title">第四章各节的关系</title>
+  <desc id="fde-delivery-map-desc">主线是 4.3 节的原型验证、试点运行、生产化，最后到客户自治。原型到试点要过试点准入，试点到生产化要过生产准入，未通过时缩小重做、暂停或停止，并记入项目决策日志；交给客户前要过撤场验收，未通过则继续陪跑。4.1 小队与 RACI、4.2 交付节奏、4.5 知识转移贯穿全程，4.4 反馈与变更从试点开始。</desc>
+  <rect width="720" height="376" fill="#FFFFFF"/>
+  <rect x="4" y="4" width="712" height="186" rx="4" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+  <text x="17" y="27" text-anchor="start" font-weight="600">4.3 从原型到生产化，经 4.5 的撤场验收交给客户</text>
+  <rect x="17.0" y="46" width="92" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="63" y="76.04" text-anchor="middle">原型验证</text>
+  <rect x="215.0" y="46" width="92" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="261" y="76.04" text-anchor="middle">试点运行</text>
+  <rect x="413.0" y="46" width="92" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="459" y="76.04" text-anchor="middle">生产化</text>
+  <rect x="611.0" y="46" width="92" height="50" rx="5" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+  <text x="657" y="76.04" text-anchor="middle">客户自治</text>
+  <path d="M110 71L111 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M119 71L110 75.5L110 66.5Z" fill="#8D8D8D"/>
+  <path d="M205 71L206 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M214 71L205 75.5L205 66.5Z" fill="#8D8D8D"/>
+  <path d="M120 71L130 48H194L204 71L194 94H130Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="162" y="67.82" text-anchor="middle" font-size="12">试点</text>
+  <text x="162" y="82.82" text-anchor="middle" font-size="12">准入</text>
+  <path d="M162 95L162 129" fill="none" stroke="#FA4D56" stroke-width="1.2"/>
+  <path d="M162 137L157.5 128L166.5 128Z" fill="#FA4D56"/>
+  <text x="170" y="120" text-anchor="start" font-size="12">未通过</text>
+  <path d="M308 71L309 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M317 71L308 75.5L308 66.5Z" fill="#8D8D8D"/>
+  <path d="M403 71L404 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M412 71L403 75.5L403 66.5Z" fill="#8D8D8D"/>
+  <path d="M318 71L328 48H392L402 71L392 94H328Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="360" y="67.82" text-anchor="middle" font-size="12">生产</text>
+  <text x="360" y="82.82" text-anchor="middle" font-size="12">准入</text>
+  <path d="M360 95L360 129" fill="none" stroke="#FA4D56" stroke-width="1.2"/>
+  <path d="M360 137L355.5 128L364.5 128Z" fill="#FA4D56"/>
+  <text x="368" y="120" text-anchor="start" font-size="12">未通过</text>
+  <path d="M506 71L507 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M515 71L506 75.5L506 66.5Z" fill="#8D8D8D"/>
+  <path d="M601 71L602 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M610 71L601 75.5L601 66.5Z" fill="#8D8D8D"/>
+  <path d="M516 71L526 48H590L600 71L590 94H526Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="558" y="67.82" text-anchor="middle" font-size="12">撤场</text>
+  <text x="558" y="82.82" text-anchor="middle" font-size="12">验收</text>
+  <path d="M558 95L558 129" fill="none" stroke="#FA4D56" stroke-width="1.2"/>
+  <path d="M558 137L553.5 128L562.5 128Z" fill="#FA4D56"/>
+  <text x="566" y="120" text-anchor="start" font-size="12">未通过</text>
+  <rect x="17" y="138" width="400.0" height="38" rx="5" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+  <text x="217" y="161.68" text-anchor="middle" font-size="13">缩小重做、暂停或停止，记入项目决策日志</text>
+  <rect x="439.0" y="138" width="264.0" height="38" rx="5" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+  <text x="571" y="161.68" text-anchor="middle" font-size="13">继续陪跑</text>
+  <rect x="4" y="204" width="712" height="35" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="17" y="226.5"><tspan font-weight="600">4.1 小队与 RACI</tspan><tspan dx="12" fill="#525252">谁执行，谁最终负责</tspan></text>
+  <rect x="4" y="247" width="712" height="35" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="17" y="269.5"><tspan font-weight="600">4.2 交付节奏</tspan><tspan dx="12" fill="#525252">何时检查证据，由谁决定</tspan></text>
+  <rect x="215.0" y="290" width="501.0" height="35" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="228" y="312.5"><tspan font-weight="600">4.4 反馈与变更</tspan><tspan dx="12" fill="#525252">试点开始后，反馈进入工程系统，变更分级审批</tspan></text>
+  <rect x="4" y="333" width="712" height="35" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="17" y="355.5"><tspan font-weight="600">4.5 知识转移</tspan><tspan dx="12" fill="#525252">从项目第一天开始，到客户能独立运行</tspan></text>
+</svg>

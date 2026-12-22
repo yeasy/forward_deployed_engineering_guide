@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="fde-value-loop-title fde-value-loop-desc" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+  <title id="fde-value-loop-title">The five steps of the value loop</title>
+  <desc id="fde-value-loop-desc">Starting from a business goal, the team works at the customer site: find a valuable problem, build the smallest working slice, connect real permissions, data, and workflows, and verify results with metrics. Repeatable patterns are captured on the product and platform side as templates, components, interfaces, or documentation, which improve the product and platform and support the next round.</desc>
+  <rect width="720" height="300" fill="#FFFFFF"/>
+  <rect x="4" y="4" width="712" height="132" rx="4" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+  <text x="17" y="27" text-anchor="start" font-weight="600">Customer site</text>
+  <rect x="4" y="186" width="712" height="110" rx="4" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+  <text x="17" y="209" text-anchor="start" font-weight="600">Product and platform</text>
+  <rect x="17" y="55" width="88" height="54" rx="27" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="61" y="77.04" text-anchor="middle">Business</text>
+  <text x="61" y="97.04" text-anchor="middle">goal</text>
+  <rect x="127" y="42" width="130" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="192" y="66.68" text-anchor="middle" font-size="13">①</text>
+  <text x="192" y="86.68" text-anchor="middle" font-size="13">Find a problem</text>
+  <text x="192" y="106.68" text-anchor="middle" font-size="13">worth solving</text>
+  <path d="M106 82L118 82" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M126 82L117 86.5L117 77.5Z" fill="#8D8D8D"/>
+  <rect x="279" y="42" width="118" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="338" y="66.68" text-anchor="middle" font-size="13">②</text>
+  <text x="338" y="86.68" text-anchor="middle" font-size="13">Build smallest</text>
+  <text x="338" y="106.68" text-anchor="middle" font-size="13">working slice</text>
+  <path d="M258 82L270 82" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M278 82L269 86.5L269 77.5Z" fill="#8D8D8D"/>
+  <rect x="419" y="42" width="142" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="490" y="66.68" text-anchor="middle" font-size="13">③</text>
+  <text x="490" y="86.68" text-anchor="middle" font-size="13">Connect real access,</text>
+  <text x="490" y="106.68" text-anchor="middle" font-size="13">data, and workflows</text>
+  <path d="M398 82L410 82" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M418 82L409 86.5L409 77.5Z" fill="#8D8D8D"/>
+  <rect x="583" y="42" width="118" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="642" y="66.68" text-anchor="middle" font-size="13">④</text>
+  <text x="642" y="86.68" text-anchor="middle" font-size="13">Verify results</text>
+  <text x="642" y="106.68" text-anchor="middle" font-size="13">with metrics</text>
+  <path d="M562 82L574 82" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M582 82L573 86.5L573 77.5Z" fill="#8D8D8D"/>
+  <rect x="583" y="220" width="118" height="58" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="642" y="243.68" text-anchor="middle" font-size="13">⑤</text>
+  <text x="642" y="263.68" text-anchor="middle" font-size="13">Capture patterns</text>
+  <rect x="127" y="220" width="130" height="58" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="192" y="243.68" text-anchor="middle" font-size="13">Improve product</text>
+  <text x="192" y="263.68" text-anchor="middle" font-size="13">and platform</text>
+  <path d="M642 123L642 211" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M642 219L637.5 210L646.5 210Z" fill="#8D8D8D"/>
+  <rect x="580" y="151" width="124" height="20" fill="#FFFFFF"/>
+  <text x="642" y="165.68" text-anchor="middle" font-size="13">repeatable patterns</text>
+  <path d="M582 249L266 249" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M258 249L267 244.5L267 253.5Z" fill="#8D8D8D"/>
+  <rect x="292" y="239" width="256" height="20" fill="#F7F8FA"/>
+  <text x="420" y="253.68" text-anchor="middle" font-size="13">templates, components, interfaces, or docs</text>
+  <path d="M192 219L192 131" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M192 123L196.5 132L187.5 132Z" fill="#8D8D8D"/>
+  <rect x="155" y="151" width="74" height="20" fill="#FFFFFF"/>
+  <text x="192" y="165.68" text-anchor="middle" font-size="13">next round</text>
+</svg>

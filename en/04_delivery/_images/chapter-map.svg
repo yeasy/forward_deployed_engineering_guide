@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="376" viewBox="0 0 720 376" role="img" aria-labelledby="fde-delivery-map-title fde-delivery-map-desc" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+  <title id="fde-delivery-map-title">How the sections of Chapter 4 relate</title>
+  <desc id="fde-delivery-map-desc">Section 4.3 is the main line: prototype, pilot, production, then customer autonomy. Moving from prototype to pilot requires pilot admission, and moving from pilot to production requires a readiness review; failing either means narrowing scope, pausing, or stopping, recorded in the project decision log. Handing over to the customer requires exit acceptance; failing means continued coaching. The squad and RACI in 4.1, the cadence in 4.2, and knowledge transfer in 4.5 run throughout. Feedback and change in 4.4 start with the pilot.</desc>
+  <rect width="720" height="376" fill="#FFFFFF"/>
+  <rect x="4" y="4" width="712" height="186" rx="4" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+  <text x="17" y="27" text-anchor="start" font-weight="600">4.3 Prototype to production, then handover through exit acceptance (4.5)</text>
+  <rect x="17.0" y="46" width="92" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="63" y="76.04" text-anchor="middle">Prototype</text>
+  <rect x="215.0" y="46" width="92" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="261" y="76.04" text-anchor="middle">Pilot</text>
+  <rect x="413.0" y="46" width="92" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="459" y="76.04" text-anchor="middle">Production</text>
+  <rect x="611.0" y="46" width="92" height="50" rx="5" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+  <text x="657" y="66.04" text-anchor="middle">Customer</text>
+  <text x="657" y="86.04" text-anchor="middle">autonomy</text>
+  <path d="M110 71L111 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M119 71L110 75.5L110 66.5Z" fill="#8D8D8D"/>
+  <path d="M205 71L206 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M214 71L205 75.5L205 66.5Z" fill="#8D8D8D"/>
+  <path d="M120 71L130 48H194L204 71L194 94H130Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="162" y="67.82" text-anchor="middle" font-size="12">Pilot</text>
+  <text x="162" y="82.82" text-anchor="middle" font-size="12">admission</text>
+  <path d="M162 95L162 129" fill="none" stroke="#FA4D56" stroke-width="1.2"/>
+  <path d="M162 137L157.5 128L166.5 128Z" fill="#FA4D56"/>
+  <text x="170" y="120" text-anchor="start" font-size="12">fail</text>
+  <path d="M308 71L309 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M317 71L308 75.5L308 66.5Z" fill="#8D8D8D"/>
+  <path d="M403 71L404 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M412 71L403 75.5L403 66.5Z" fill="#8D8D8D"/>
+  <path d="M318 71L328 48H392L402 71L392 94H328Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="360" y="67.82" text-anchor="middle" font-size="12">Production</text>
+  <text x="360" y="82.82" text-anchor="middle" font-size="12">readiness</text>
+  <path d="M360 95L360 129" fill="none" stroke="#FA4D56" stroke-width="1.2"/>
+  <path d="M360 137L355.5 128L364.5 128Z" fill="#FA4D56"/>
+  <text x="368" y="120" text-anchor="start" font-size="12">fail</text>
+  <path d="M506 71L507 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M515 71L506 75.5L506 66.5Z" fill="#8D8D8D"/>
+  <path d="M601 71L602 71" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M610 71L601 75.5L601 66.5Z" fill="#8D8D8D"/>
+  <path d="M516 71L526 48H590L600 71L590 94H526Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="558" y="67.82" text-anchor="middle" font-size="12">Exit</text>
+  <text x="558" y="82.82" text-anchor="middle" font-size="12">acceptance</text>
+  <path d="M558 95L558 129" fill="none" stroke="#FA4D56" stroke-width="1.2"/>
+  <path d="M558 137L553.5 128L562.5 128Z" fill="#FA4D56"/>
+  <text x="566" y="120" text-anchor="start" font-size="12">fail</text>
+  <rect x="17" y="138" width="400.0" height="38" rx="5" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+  <text x="217" y="161.68" text-anchor="middle" font-size="13">Narrow and redo, pause, or stop; record in the decision log</text>
+  <rect x="439.0" y="138" width="264.0" height="38" rx="5" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+  <text x="571" y="161.68" text-anchor="middle" font-size="13">Continue coaching</text>
+  <rect x="4" y="204" width="712" height="35" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="17" y="226.5"><tspan font-weight="600">4.1 Squad and RACI</tspan><tspan dx="12" fill="#525252">Who does the work, who is accountable</tspan></text>
+  <rect x="4" y="247" width="712" height="35" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="17" y="269.5"><tspan font-weight="600">4.2 Delivery cadence</tspan><tspan dx="12" fill="#525252">When evidence is reviewed, who decides</tspan></text>
+  <rect x="215.0" y="290" width="501.0" height="35" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="228" y="312.5"><tspan font-weight="600">4.4 Feedback and change</tspan><tspan dx="12" fill="#525252">Starts with the pilot; changes graded by risk</tspan></text>
+  <rect x="4" y="333" width="712" height="35" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="17" y="355.5"><tspan font-weight="600">4.5 Knowledge transfer</tspan><tspan dx="12" fill="#525252">From day one until the customer runs it alone</tspan></text>
+</svg>

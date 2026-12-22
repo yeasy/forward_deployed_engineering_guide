@@ -8,13 +8,33 @@ This chapter starts with the business context, then gathers evidence and identif
 
 Later chapters use several independent cases to cover architecture, pilots, production, and operational review. Look for the evidence, decision criteria, and responsibilities that each stage adds. The appendix templates bring these records together.
 
+The diagram shows how the output of each section feeds the next. When the exit criteria are not met, the team returns to facts and constraints to fill the gaps.
+
 ```mermaid
-flowchart LR
-  A["Understand the business scenario"] --> B["Gather facts and identify constraints"]
-  B --> C["Define domain language and model workflows"]
-  C --> D["Slice and prioritize requirements"]
-  D --> E["Formulate risk hypotheses and plan validation"]
-  E --> F["Begin delivery with an actionable scope"]
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 260}}}%%
+flowchart TB
+    accTitle: How the outputs of Chapter 2 connect
+    accDescr: The field map from 2.1 feeds fact gathering in 2.2 and domain modeling in 2.3. Their fact list and language package together inform the choice of slice in 2.4. Section 2.5 tests the risks of that slice. When every exit criterion is met the team moves to Chapter 3; otherwise it returns to 2.2 to fill the gaps.
+    A("`**2.1 Enter the scenario**
+    Who loses what, and at which step?`")
+    B("`**2.2 Facts and constraints**
+    What is confirmed? What is fixed?`")
+    C("`**2.3 Domain language**
+    Do terms, states, and rules agree?`")
+    D("`**2.4 Slice requirements**
+    Which slice comes first?`")
+    E("`**2.5 Validate risks**
+    Can the largest uncertainty be removed?`")
+    G(["Chapter 3: set system boundaries"])
+    A -->|"field map"| B
+    A -->|"field map"| C
+    B -->|"fact and constraint list"| D
+    C -->|"language package"| D
+    D -->|"chosen slice"| E
+    E -->|"all exit criteria met"| G
+    E -.->|"not met: fill gaps"| B
+    classDef neutral fill:#FFFFFF,stroke:#A8A8A8,color:#161616
+    class A,B,C,D,E,G neutral
 ```
 
 | Stage | Main question | Outputs |

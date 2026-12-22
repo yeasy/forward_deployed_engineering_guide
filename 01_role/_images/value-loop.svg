@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="fde-value-loop-title fde-value-loop-desc" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+  <title id="fde-value-loop-title">价值闭环的五个步骤</title>
+  <desc id="fde-value-loop-desc">从业务目标出发，在客户现场依次发现高价值问题、构建最小可运行切片、接入真实权限数据和流程、用指标验证结果。可重复的做法在产品与平台一侧沉淀为模板、组件、接口或文档，用来改进产品与平台，再支持下一轮问题发现。</desc>
+  <rect width="720" height="300" fill="#FFFFFF"/>
+  <rect x="4" y="4" width="712" height="132" rx="4" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+  <text x="17" y="27" text-anchor="start" font-weight="600">客户现场</text>
+  <rect x="4" y="186" width="712" height="110" rx="4" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+  <text x="17" y="209" text-anchor="start" font-weight="600">产品与平台</text>
+  <rect x="17" y="55" width="88" height="54" rx="27" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="61" y="87.04" text-anchor="middle">业务目标</text>
+  <rect x="127" y="42" width="130" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="192" y="67.04" text-anchor="middle">①</text>
+  <text x="192" y="87.04" text-anchor="middle">发现</text>
+  <text x="192" y="107.04" text-anchor="middle">高价值问题</text>
+  <path d="M106 82L118 82" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M126 82L117 86.5L117 77.5Z" fill="#8D8D8D"/>
+  <rect x="279" y="42" width="118" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="338" y="67.04" text-anchor="middle">②</text>
+  <text x="338" y="87.04" text-anchor="middle">构建最小</text>
+  <text x="338" y="107.04" text-anchor="middle">可运行切片</text>
+  <path d="M258 82L270 82" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M278 82L269 86.5L269 77.5Z" fill="#8D8D8D"/>
+  <rect x="419" y="42" width="142" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="490" y="67.04" text-anchor="middle">③</text>
+  <text x="490" y="87.04" text-anchor="middle">接入真实权限、</text>
+  <text x="490" y="107.04" text-anchor="middle">数据和流程</text>
+  <path d="M398 82L410 82" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M418 82L409 86.5L409 77.5Z" fill="#8D8D8D"/>
+  <rect x="583" y="42" width="118" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="642" y="67.04" text-anchor="middle">④</text>
+  <text x="642" y="87.04" text-anchor="middle">用指标</text>
+  <text x="642" y="107.04" text-anchor="middle">验证结果</text>
+  <path d="M562 82L574 82" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M582 82L573 86.5L573 77.5Z" fill="#8D8D8D"/>
+  <rect x="583" y="220" width="118" height="58" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="642" y="244.04" text-anchor="middle">⑤</text>
+  <text x="642" y="264.04" text-anchor="middle">沉淀可复用模式</text>
+  <rect x="127" y="220" width="130" height="58" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="192" y="254.04" text-anchor="middle">改进产品与平台</text>
+  <path d="M642 123L642 211" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M642 219L637.5 210L646.5 210Z" fill="#8D8D8D"/>
+  <rect x="597" y="151" width="90" height="20" fill="#FFFFFF"/>
+  <text x="642" y="165.68" text-anchor="middle" font-size="13">可重复的做法</text>
+  <path d="M582 249L266 249" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M258 249L267 244.5L267 253.5Z" fill="#8D8D8D"/>
+  <rect x="336" y="239" width="168" height="20" fill="#F7F8FA"/>
+  <text x="420" y="253.68" text-anchor="middle" font-size="13">模板、组件、接口或文档</text>
+  <path d="M192 219L192 131" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M192 123L196.5 132L187.5 132Z" fill="#8D8D8D"/>
+  <rect x="154" y="151" width="76" height="20" fill="#FFFFFF"/>
+  <text x="192" y="165.68" text-anchor="middle" font-size="13">支持下一轮</text>
+</svg>

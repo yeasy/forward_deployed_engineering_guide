@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="366" viewBox="0 0 720 366" role="img" aria-labelledby="fde-handover-title fde-handover-desc" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+  <title id="fde-handover-title">责任从 FDE 移交给客户的过程</title>
+  <desc id="fde-handover-desc">示意图。共同设计、共同交付、陪跑运行、客户主导四个阶段中，FDE 主导的部分逐步减少，客户主导的部分逐步增加。陪跑运行后要过撤场验收，未通过则继续陪跑，通过后由客户主导，FDE 按需支持。客户主导阶段定期复盘，沉淀能力，再用于运行。</desc>
+  <rect width="720" height="366" fill="#FFFFFF"/>
+  <text x="78" y="26" text-anchor="middle" font-weight="600">共同设计</text>
+  <rect x="4" y="40" width="148" height="142" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <rect x="4" y="186" width="148" height="78" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text x="78" y="93" text-anchor="middle" font-size="12" fill="#525252">FDE</text>
+  <text x="78" y="118.54" text-anchor="middle">主导需求澄清</text>
+  <text x="78" y="137.54" text-anchor="middle">和方案设计</text>
+  <text x="78" y="205" text-anchor="middle" font-size="12" fill="#525252">客户</text>
+  <text x="78" y="231.54" text-anchor="middle">参与澄清需求、</text>
+  <text x="78" y="250.54" text-anchor="middle">编写验收样例</text>
+  <text x="234" y="26" text-anchor="middle" font-weight="600">共同交付</text>
+  <rect x="160" y="40" width="148" height="118" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <rect x="160" y="162" width="148" height="102" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text x="234" y="81" text-anchor="middle" font-size="12" fill="#525252">FDE</text>
+  <text x="234" y="106.54" text-anchor="middle">主导集成、</text>
+  <text x="234" y="125.54" text-anchor="middle">测试和发布</text>
+  <text x="234" y="193" text-anchor="middle" font-size="12" fill="#525252">客户</text>
+  <text x="234" y="219.54" text-anchor="middle">参与编写</text>
+  <text x="234" y="238.54" text-anchor="middle">运行手册</text>
+  <text x="390" y="26" text-anchor="middle" font-weight="600">陪跑运行</text>
+  <rect x="316" y="40" width="148" height="80" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <rect x="316" y="124" width="148" height="140" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text x="390" y="72" text-anchor="middle" font-size="12" fill="#525252">FDE</text>
+  <text x="390" y="97.04" text-anchor="middle">陪跑生产任务</text>
+  <text x="390" y="174" text-anchor="middle" font-size="12" fill="#525252">客户</text>
+  <text x="390" y="200.54" text-anchor="middle">处理常见事件，</text>
+  <text x="390" y="219.54" text-anchor="middle">参与事故复盘</text>
+  <text x="642" y="26" text-anchor="middle" font-weight="600">客户主导</text>
+  <rect x="568" y="40" width="148" height="48" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <rect x="568" y="92" width="148" height="172" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+  <text x="642" y="59" text-anchor="middle" font-size="12" fill="#525252">FDE</text>
+  <text x="642" y="78" text-anchor="middle">按需支持</text>
+  <text x="642" y="158" text-anchor="middle" font-size="12" fill="#525252">客户</text>
+  <text x="642" y="184.54" text-anchor="middle">独立发布、回滚、</text>
+  <text x="642" y="203.54" text-anchor="middle">排障和复盘</text>
+  <path d="M465 118L467 118" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M475 118L466 122.5L466 113.5Z" fill="#8D8D8D"/>
+  <path d="M557 118L559 118" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M567 118L558 122.5L558 113.5Z" fill="#8D8D8D"/>
+  <path d="M476 118L486 94H546L556 118L546 142H486Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="516" y="114.82" text-anchor="middle" font-size="12">撤场</text>
+  <text x="516" y="129.82" text-anchor="middle" font-size="12">验收</text>
+  <path d="M516 143L516 284Q516 290 510 290L396 290Q390 290 390 284L390 274" fill="none" stroke="#FA4D56" stroke-width="1.2"/>
+  <path d="M390 266L394.5 275L385.5 275Z" fill="#FA4D56"/>
+  <rect x="395" y="280" width="116" height="20" fill="#FFFFFF"/>
+  <text x="453" y="294.68" text-anchor="middle" font-size="13">未通过，继续陪跑</text>
+  <rect x="652" y="304" width="64" height="34" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="684" y="325.32" text-anchor="middle" font-size="12">周期复盘</text>
+  <rect x="568" y="304" width="64" height="34" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+  <text x="600" y="325.32" text-anchor="middle" font-size="12">能力沉淀</text>
+  <path d="M684 265L684 295" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M684 303L679.5 294L688.5 294Z" fill="#8D8D8D"/>
+  <path d="M651 321L641 321" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M633 321L642 316.5L642 325.5Z" fill="#8D8D8D"/>
+  <path d="M600 303L600 274" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+  <path d="M600 266L604.5 275L595.5 275Z" fill="#8D8D8D"/>
+  <text x="4" y="358" text-anchor="start" font-size="12" fill="#525252">示意：色块高度表示双方主导程度的变化，不是实测比例</text>
+</svg>

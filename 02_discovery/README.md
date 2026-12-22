@@ -8,13 +8,33 @@ FDE 进入现场后，首先要找到可以用工程手段解决的问题，架�
 
 后续章节用多个相互独立的案例，分别演示架构、试点、生产化和运维复盘。读者应关注每个阶段新增了哪些证据、门禁和运行责任，附录模板汇总了这些产物。
 
+各节产物的衔接关系如下图，退出判据未满足时，要回到事实与约束补齐证据。
+
 ```mermaid
-flowchart LR
-  A["业务场景进入"] --> B["事实收集与约束识别"]
-  B --> C["领域语言与流程建模"]
-  C --> D["需求切片与优先级"]
-  D --> E["风险假设与验证计划"]
-  E --> F["可执行交付入口"]
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 260}}}%%
+flowchart TB
+    accTitle: 第二章各节的产物怎样衔接
+    accDescr: 2.1 的现场地图供 2.2 收集事实与约束、2.3 统一领域语言使用；两节的清单和语言包一起用于 2.4 选择切片；2.5 验证切片的风险，退出判据全部满足后进入第三章，未满足则回到 2.2 补齐证据。
+    A("`**2.1 场景进入**
+    谁在哪个环节受到什么损失`")
+    B("`**2.2 事实与约束**
+    什么已经确认，什么不能突破`")
+    C("`**2.3 领域语言与流程**
+    术语、状态和规则是否一致`")
+    D("`**2.4 需求切片**
+    第一个切片选什么`")
+    E("`**2.5 风险验证**
+    最大的不确定性能否排除`")
+    G(["第三章：划定系统边界"])
+    A -->|"现场地图"| B
+    A -->|"现场地图"| C
+    B -->|"事实与约束清单"| D
+    C -->|"领域语言包"| D
+    D -->|"选定的切片"| E
+    E -->|"退出判据全部满足"| G
+    E -.->|"未满足，补齐证据"| B
+    classDef neutral fill:#FFFFFF,stroke:#A8A8A8,color:#161616
+    class A,B,C,D,E,G neutral
 ```
 
 | 阶段 | 主要问题 | 产物 |
