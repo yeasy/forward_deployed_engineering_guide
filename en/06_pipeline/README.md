@@ -22,5 +22,3 @@ flowchart LR
   I -- Metrics exceed thresholds --> K["Pause/roll back/degrade gracefully"]
   J --> B
 ```
-
-This chapter draws on official sources, including the four GitOps principles defined by OpenGitOps, HashiCorp Terraform's descriptions of IaC workflows and state, the SLSA v1.2 Build Track and Source Track and build provenance format, the CISA/NTIA definition of an SBOM, and guidance from Kubernetes, Argo CD, Flux, and Argo Rollouts on rolling updates, synchronization, drift, canary releases, and blue-green deployments.
