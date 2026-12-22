@@ -10,14 +10,35 @@ The chapter has five sections, one for each capability, with common open-source 
 - **AI engineering toolchains** connect context, agent orchestration, compute, and the model lifecycle. Examples are [LlamaIndex](https://developers.llamaindex.ai/python/framework/), [LangGraph](https://docs.langchain.com/oss/python/langgraph/persistence), [Ray](https://docs.ray.io/en/latest/ray-overview/index.html), and [MLflow](https://mlflow.org/docs/latest/ml/tracking/).
 - **Platform governance** sets the line between self-service and approval and keeps audit evidence. [Open Policy Agent](https://www.openpolicyagent.org/docs) is one example.
 
+The figure below shows how the five capabilities work together. Requests enter through the portal and, once governance policy allows or approves them, call one of three engineering capabilities. Status and evidence then flow back to the service catalog.
+
 ```mermaid
-flowchart LR
-    A["Developer portal"] --> B["Service catalog and documentation"]
-    B --> C["Template-based delivery"]
-    C --> D["Workflow and data orchestration"]
-    D --> E["AI engineering toolchain"]
-    E --> F["Governance, auditing, and self-service"]
-    F --> A
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 200}}}%%
+flowchart TB
+    accTitle: How the five platform capabilities work together
+    accDescr: Delivery teams find services and submit self-service requests in the developer portal. After platform governance allows or approves a request, it calls one of three engineering capabilities: the delivery platform, workflow and data orchestration, or the AI engineering toolchain. Status and audit evidence flow back to the service catalog in the portal.
+    T(["Delivery team"])
+    P("`**13.1 Developer portal**
+    Catalog and self-service`")
+    G("`**13.5 Platform governance**
+    Policy, approval, audit`")
+    subgraph CAP["Three engineering capabilities"]
+        direction LR
+        D("`**13.2 Delivery platform**
+        Templates and
+        pipeline modules`")
+        W("`**13.3 Orchestration**
+        Workflow state and
+        data assets`")
+        A("`**13.4 AI toolchain**
+        Context, agents,
+        and models`")
+        D ~~~ W ~~~ A
+    end
+    T -->|"Find services"| P
+    P -->|"Self-service request"| G
+    G -->|"Allowed or approved"| CAP
+    CAP -->|"Status and evidence"| P
 ```
 
 This chapter does not repeat the engineering details of earlier ones. Chapter 6 covers pipeline design, quality gates, releases, and rollback. Here the question is how to package them as templates, modules, and self-service interfaces. Chapter 7 covers data quality, lineage, and data products. Here the question is how data capabilities connect to a common portal, access controls, and orchestration. Chapter 10 covers the LLMOps feedback loop. Here the question is how to replicate it across an organization: who maintains the templates, who approves high-risk actions, and what evidence goes into the catalog and audits.

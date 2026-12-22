@@ -19,13 +19,41 @@
 | 14.5 | 能源、通信与关键基础设施 | 自治网络、智能电网、韧性和人机协同 | [Ericsson DNB case](https://www.ericsson.com/en/cases/2024/digital-nasional-berhad-intent-based-operations)、[美国能源部](https://www.energy.gov/nepa/articles/cx-032183-cognitive-digital-twin-development-secure-and-resilient-smart-grid) |
 | 14.6 | 公开失败案例 | 高影响动作缺少限额和熔断、部署一致性缺失、演示与生产脱节（合成案例） | [JNCI Watson/MD Anderson 文章](https://academic.oup.com/jnci/article/109/5/djx113/3847623)、[Zillow SEC Form 8-K](https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/z-20211102.htm)、[Air Canada 裁决](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do)、[SEC Knight Capital](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf) |
 
+五类现场的首要约束不同，沿用的却是同一套部署方法；14.6 的失败案例用来对照检查这套方法。
+
 ```mermaid
-flowchart LR
-    A["现场问题"] --> B["数据与流程建模"]
-    B --> C["小范围验证"]
-    C --> D["嵌入业务系统"]
-    D --> E["监控与治理"]
-    E --> B
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 200, "minNodeWidth": 80}}}%%
+flowchart TB
+    accTitle: 五类现场约束与共同的部署方法
+    accDescr: 14.1 至 14.5 五类现场的首要约束各不相同，都按约束调整同一套部署方法：数据与流程建模、小范围验证、嵌入业务系统、监控与治理，监控结果再用于修正模型。这套方法还要对照 14.6 公开失败案例中的失败模式检查。
+    subgraph CASE["五类现场的首要约束"]
+        direction LR
+        A("`**14.1 政府**
+        用户研究
+        合规与审计`")
+        B("`**14.2 金融**
+        毫秒级响应
+        误杀控制`")
+        C("`**14.3 制造**
+        物料、设备与
+        工艺数据连续`")
+        D("`**14.4 医疗**
+        模型验证
+        隐私保护`")
+        E("`**14.5 基础设施**
+        韧性与安全
+        人工监督`")
+        A ~~~ B ~~~ C ~~~ D ~~~ E
+    end
+    subgraph WAY["同一套部署方法"]
+        direction LR
+        M("数据与流程建模") --> V("小范围验证") --> I("嵌入业务系统") --> G("监控与治理")
+        G -->|"持续修正"| M
+    end
+    F("`**14.6 公开失败案例**
+    失败模式与防御动作`")
+    CASE -->|"按约束调整"| WAY
+    WAY -->|"对照检查"| F
 ```
 
 阅读时要把公开材料证明的事实与可迁移的工程模式分开。前者可以通过链接核对，后者要结合自身的监管、数据质量、组织能力和风险承受度重新设计。本章按三档标注证据强度：

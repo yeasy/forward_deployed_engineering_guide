@@ -23,16 +23,31 @@
 | Ericsson DNB 意图驱动网络运营 | 网络拓扑、告警、配置、SLA 和客户体验数据可观测，且运维流程已有自动化基础 | DNB 多运营商核心网架构、Ericsson Operations Engine 实施路径、供应商公布的收益和 L4 验证结论 | SLA 达成率、告警压缩率、变更失败率、回滚时间、人工接管频率 |
 | 边界参考：DOE 智能电网认知数字孪生短例 | 能同时建模物理电力系统、通信、控制和运行状态，并有演练环境 | DOE 项目目标本身、任何未公开验证的可靠性收益 | 仿真保真度、控制边界、网络安全、故障模式、演练和人工授权 |
 
+下图用于判断一个案例能否用于自己的现场。
+
 ```mermaid
-flowchart TD
-    A["行业现场"] --> B{"首要约束"}
-    B --> C["合规与责任"]
-    B --> D["实时性与规模"]
-    B --> E["安全与韧性"]
-    C --> F["可审计交付"]
-    D --> F
-    E --> F
-    F --> G["持续运营"]
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 200}}}%%
+flowchart TB
+    accTitle: 案例复用的判断流程
+    accDescr: 先比较案例与本地现场的首要约束，约束不同的不套用。约束相近的再核对复用前提，前提不足的先补齐。前提齐备后去掉不能复用的部分，重设指标、阈值和回滚条件，在本地验证。达到上线阈值的进入可审计的持续运营，未达到的按回滚条件退回。
+    A{{"案例与本地的首要约束相近？<br/>合规与责任、实时性与规模<br/>安全与韧性"}}
+    B{{"可复用前提齐备？"}}
+    P("去掉不能复用的部分<br/>重设指标、阈值与回滚条件")
+    C{{"本地验证达到上线阈值？"}}
+    E(["可审计交付<br/>持续运营"])
+    X("不套用做法<br/>另选约束相近的案例")
+    Y("先补齐前提<br/>再重新评估")
+    Z("按回滚条件退回<br/>查明原因后重试")
+    A -->|"是"| B
+    A -->|"否"| X
+    B -->|"是"| P
+    B -->|"否"| Y
+    P --> C
+    C -->|"是"| E
+    C -->|"否"| Z
+    class Z bad
+    classDef bad fill:#FFF1F1,stroke:#FA4D56,color:#161616
+    linkStyle 6 stroke:#FA4D56
 ```
 
 复用任何案例之前，都要把公开证据和本书推断分开，并写明 owner、上线阈值、回滚条件、复审触发和风险接受人。即使已有相似案例，高影响的自动化也要在本地重新划定人工授权边界。

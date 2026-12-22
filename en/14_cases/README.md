@@ -19,13 +19,51 @@ These cases do not define the one correct approach for an industry, and they lea
 | 14.5 | Energy, telecommunications, and critical infrastructure | Autonomous networks, smart grids, resilience, and human-machine collaboration | [Ericsson DNB case](https://www.ericsson.com/en/cases/2024/digital-nasional-berhad-intent-based-operations), [U.S. Department of Energy](https://www.energy.gov/nepa/articles/cx-032183-cognitive-digital-twin-development-secure-and-resilient-smart-grid) |
 | 14.6 | Publicly documented failures | High-impact actions without limits or circuit breakers, inconsistent deployments, gaps between demos and production (composite case) | [JNCI article on Watson and MD Anderson](https://academic.oup.com/jnci/article/109/5/djx113/3847623), [Zillow SEC Form 8-K](https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/z-20211102.htm), [Air Canada ruling](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do), [SEC order on Knight Capital](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf) |
 
+The five settings have different primary constraints but use the same deployment method. The failures in 14.6 serve as a check on that method.
+
 ```mermaid
-flowchart LR
-    A["Problem in the field"] --> B["Data and process modeling"]
-    B --> C["Small-scale validation"]
-    C --> D["Integration into business systems"]
-    D --> E["Monitoring and governance"]
-    E --> B
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 200, "minNodeWidth": 80}}}%%
+flowchart TB
+    accTitle: Constraints at five kinds of sites and the shared deployment method
+    accDescr: The five settings in Sections 14.1 to 14.5 have different primary constraints. Each adapts the same deployment method to them. The method is data and process modeling, small-scale validation, integration into business systems, and monitoring and governance, and monitoring results feed back into the modeling. The method is also checked against the failure patterns in the public failures in Section 14.6.
+    subgraph CASE["Primary constraints in five settings"]
+        direction LR
+        A("`**14.1**
+        **Government**
+        User research,
+        compliance,
+        audit`")
+        B("`**14.2**
+        **Finance**
+        Milliseconds,
+        few false
+        declines`")
+        C("`**14.3**
+        **Manufacturing**
+        Continuous
+        material and
+        process data`")
+        D("`**14.4**
+        **Healthcare**
+        Model
+        validation,
+        privacy`")
+        E("`**14.5**
+        **Infrastructure**
+        Resilience,
+        safety, human
+        oversight`")
+        A ~~~ B ~~~ C ~~~ D ~~~ E
+    end
+    subgraph WAY["The same deployment method"]
+        direction LR
+        M("Model data<br/>and process") --> V("Validate at<br/>small scale") --> I("Integrate into<br/>business systems") --> G("Monitor<br/>and govern")
+        G -->|"Keep refining"| M
+    end
+    F("`**14.6 Public failures**
+    Failure patterns and defenses`")
+    CASE -->|"Adapt to the constraints"| WAY
+    WAY -->|"Check against"| F
 ```
 
 Keep facts established by public evidence separate from engineering patterns that may transfer. The facts can be checked against the links. The patterns must be redesigned for your own regulations, data quality, organizational capability, and risk tolerance. This chapter uses three levels of evidence:

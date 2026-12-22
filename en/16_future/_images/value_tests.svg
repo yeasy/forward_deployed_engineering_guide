@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 606" width="720" height="606" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Five tests of long-term value for a new capability</title>
+<desc id="d">A new capability passes through five tests in order: outcome, boundary, evidence, reuse, and exit. With no clear metric it is excluded from core delivery. With unclear boundaries, no audit trail, or no fallback path it is limited to experimental environments. If it can be used only once it is retained as a project asset. If it passes all five it goes on the platform roadmap.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="606" fill="#FFFFFF"/>
+<rect x="118.0" y="12" width="200" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8"/><text x="218.0" y="37" text-anchor="middle">New trend or tool</text>
+<path d="M218.0 52L218.0 79" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M32 80H404L420 111.0L404 142H32L16 111.0Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="218.0" y="106" text-anchor="middle" font-weight="600">Outcome test</text>
+<text x="218.0" y="126" text-anchor="middle" font-size="13">Does it improve a specific business metric?</text>
+<path d="M218.0 142L218.0 173" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="228.0" y="163" font-size="13" fill="#525252">Pass</text>
+<path d="M420 111.0L543 111.0" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="479.0" y="103.0" text-anchor="middle" font-size="12" fill="#525252">No clear metric</text>
+<path d="M32 174H404L420 205.0L404 236H32L16 205.0Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="218.0" y="193" text-anchor="middle" font-weight="600">Boundary test</text>
+<text x="218.0" y="210" text-anchor="middle" font-size="13">Are inputs, outputs, permissions, failure modes,</text>
+<text x="218.0" y="227" text-anchor="middle" font-size="13">and rollback procedures clear?</text>
+<path d="M218.0 236L218.0 267" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="228.0" y="257" font-size="13" fill="#525252">Pass</text>
+<path d="M420 205.0L543 205.0" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="479.0" y="197.0" text-anchor="middle" font-size="12" fill="#525252">Unclear boundaries</text>
+<path d="M32 268H404L420 299.0L404 330H32L16 299.0Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="218.0" y="287" text-anchor="middle" font-weight="600">Evidence test</text>
+<text x="218.0" y="304" text-anchor="middle" font-size="13">Can it automatically capture evaluation results,</text>
+<text x="218.0" y="321" text-anchor="middle" font-size="13">logs, approvals, and operational records?</text>
+<path d="M218.0 330L218.0 361" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="228.0" y="351" font-size="13" fill="#525252">Pass</text>
+<path d="M420 299.0L543 299.0" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="479.0" y="291.0" text-anchor="middle" font-size="12" fill="#525252">Cannot be audited</text>
+<path d="M32 362H404L420 393.0L404 424H32L16 393.0Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="218.0" y="381" text-anchor="middle" font-weight="600">Reuse test</text>
+<text x="218.0" y="398" text-anchor="middle" font-size="13">Can it become a reusable template, component,</text>
+<text x="218.0" y="415" text-anchor="middle" font-size="13">protocol, or method?</text>
+<path d="M218.0 424L218.0 455" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="228.0" y="445" font-size="13" fill="#525252">Pass</text>
+<path d="M420 393.0L543 393.0" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="479.0" y="385.0" text-anchor="middle" font-size="12" fill="#525252">One-time use only</text>
+<path d="M32 456H404L420 487.0L404 518H32L16 487.0Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="218.0" y="475" text-anchor="middle" font-weight="600">Exit test</text>
+<text x="218.0" y="492" text-anchor="middle" font-size="13">Is there a fallback if the model fails, costs rise,</text>
+<text x="218.0" y="509" text-anchor="middle" font-size="13">or the vendor changes?</text>
+<path d="M218.0 518L218.0 551" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="228.0" y="539" font-size="13" fill="#525252">Pass</text>
+<path d="M420 487.0L543 487.0" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="479.0" y="479.0" text-anchor="middle" font-size="12" fill="#525252">No fallback path</text>
+<rect x="544" y="86" width="160" height="50" rx="5" fill="#FFF1F1" stroke="#FA4D56"/>
+<text x="624.0" y="107.0" text-anchor="middle">Exclude from</text>
+<text x="624.0" y="125.0" text-anchor="middle">core delivery</text>
+<rect x="544" y="180" width="160" height="144" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="624.0" y="248.0" text-anchor="middle">Limit to experimental</text>
+<text x="624.0" y="266.0" text-anchor="middle">environments</text>
+<rect x="544" y="368" width="160" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="624.0" y="389.0" text-anchor="middle">Retain as a</text>
+<text x="624.0" y="407.0" text-anchor="middle">project asset</text>
+<rect x="544" y="462" width="160" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="624.0" y="483.0" text-anchor="middle">Limit to experimental</text>
+<text x="624.0" y="501.0" text-anchor="middle">environments</text>
+<rect x="108.0" y="552" width="220" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8"/><text x="218.0" y="577" text-anchor="middle">Add to the platform roadmap</text>
+</svg>

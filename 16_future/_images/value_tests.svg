@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 606" width="720" height="606" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">新能力的五个长期价值测试</title>
+<desc id="d">新能力依次经过结果、边界、证据、复用、退出五个测试。没有明确业务指标的不进入核心交付；边界不清、不可审计或没有降级路径的限制在实验环境；只能一次性使用的作为项目资产保留；五项都通过的进入平台化路线。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="606" fill="#FFFFFF"/>
+<rect x="118.0" y="12" width="200" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8"/><text x="218.0" y="37" text-anchor="middle">新趋势或新工具</text>
+<path d="M218.0 52L218.0 79" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M32 80H404L420 111.0L404 142H32L16 111.0Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="218.0" y="106" text-anchor="middle" font-weight="600">结果测试</text>
+<text x="218.0" y="126" text-anchor="middle" font-size="13">是否改善一个明确的业务指标？</text>
+<path d="M218.0 142L218.0 173" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="228.0" y="163" font-size="13" fill="#525252">通过</text>
+<path d="M420 111.0L543 111.0" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="479.0" y="103.0" text-anchor="middle" font-size="12" fill="#525252">无明确指标</text>
+<path d="M32 174H404L420 205.0L404 236H32L16 205.0Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="218.0" y="200" text-anchor="middle" font-weight="600">边界测试</text>
+<text x="218.0" y="220" text-anchor="middle" font-size="13">输入、输出、权限、失败模式和回滚是否清楚？</text>
+<path d="M218.0 236L218.0 267" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="228.0" y="257" font-size="13" fill="#525252">通过</text>
+<path d="M420 205.0L543 205.0" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="479.0" y="197.0" text-anchor="middle" font-size="12" fill="#525252">边界不清</text>
+<path d="M32 268H404L420 299.0L404 330H32L16 299.0Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="218.0" y="294" text-anchor="middle" font-weight="600">证据测试</text>
+<text x="218.0" y="314" text-anchor="middle" font-size="13">能否自动留下评测、日志、审批和运行记录？</text>
+<path d="M218.0 330L218.0 361" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="228.0" y="351" font-size="13" fill="#525252">通过</text>
+<path d="M420 299.0L543 299.0" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="479.0" y="291.0" text-anchor="middle" font-size="12" fill="#525252">不可审计</text>
+<path d="M32 362H404L420 393.0L404 424H32L16 393.0Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="218.0" y="388" text-anchor="middle" font-weight="600">复用测试</text>
+<text x="218.0" y="408" text-anchor="middle" font-size="13">能否沉淀为模板、组件、协议或方法？</text>
+<path d="M218.0 424L218.0 455" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="228.0" y="445" font-size="13" fill="#525252">通过</text>
+<path d="M420 393.0L543 393.0" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="479.0" y="385.0" text-anchor="middle" font-size="12" fill="#525252">只能一次性使用</text>
+<path d="M32 456H404L420 487.0L404 518H32L16 487.0Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="218.0" y="482" text-anchor="middle" font-weight="600">退出测试</text>
+<text x="218.0" y="502" text-anchor="middle" font-size="13">模型不可用、成本上升或供应商变化时能否降级？</text>
+<path d="M218.0 518L218.0 551" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="228.0" y="539" font-size="13" fill="#525252">通过</text>
+<path d="M420 487.0L543 487.0" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="479.0" y="479.0" text-anchor="middle" font-size="12" fill="#525252">无降级路径</text>
+<rect x="544" y="86" width="160" height="50" rx="5" fill="#FFF1F1" stroke="#FA4D56"/>
+<text x="624.0" y="116.0" text-anchor="middle">不进入核心交付</text>
+<rect x="544" y="180" width="160" height="144" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="624.0" y="257.0" text-anchor="middle">限制在实验环境</text>
+<rect x="544" y="368" width="160" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="624.0" y="398.0" text-anchor="middle">作为项目资产保留</text>
+<rect x="544" y="462" width="160" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="624.0" y="492.0" text-anchor="middle">限制在实验环境</text>
+<rect x="108.0" y="552" width="220" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8"/><text x="218.0" y="577" text-anchor="middle">进入平台化路线</text>
+</svg>

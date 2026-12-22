@@ -23,16 +23,31 @@
 | Ericsson DNB intent-based network operations | Visibility into network topology, alarms, configurations, SLAs, and customer experience data, plus some existing automation in operations workflows | DNB’s multi-operator core network architecture, the Ericsson Operations Engine implementation process, vendor-reported benefits, and the Level 4 validation result | SLA attainment, alarm volume reduction, change failure rate, rollback time, frequency of manual intervention |
 | Scope reference: DOE cognitive digital twin for the smart grid | The ability to model the physical power system, communications, controls, and operating conditions together, plus an environment for drills | The DOE project objectives themselves and any reliability gains that have not been publicly verified | Simulation fidelity, control boundaries, cybersecurity, failure modes, drills, human authorization |
 
+Use the figure below to decide whether a case can be applied at your own site.
+
 ```mermaid
-flowchart TD
-    A["Industry setting"] --> B{"Primary constraint"}
-    B --> C["Compliance and accountability"]
-    B --> D["Real-time performance and scale"]
-    B --> E["Safety, security, and resilience"]
-    C --> F["Auditable delivery"]
-    D --> F
-    E --> F
-    F --> G["Ongoing operations"]
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 200}}}%%
+flowchart TB
+    accTitle: Deciding whether a case can be reused
+    accDescr: First compare the primary constraints of the case with those of the local site. If they differ, do not apply the approach. If they are similar, check the prerequisites for reuse and fill any gaps. Once the prerequisites are met, drop what does not transfer, reset metrics, thresholds, and rollback criteria, and validate locally. If the launch thresholds are met, move to auditable, ongoing operations. If not, roll back under the criteria.
+    A{{"Similar primary constraints?<br/>Compliance, accountability,<br/>real-time performance, scale,<br/>safety, resilience"}}
+    B{{"Prerequisites met?"}}
+    P("Drop what does not transfer<br/>Reset metrics, thresholds,<br/>and rollback criteria")
+    C{{"Launch thresholds met<br/>in local validation?"}}
+    E(["Auditable delivery,<br/>ongoing operations"])
+    X("Do not apply the approach<br/>Find a closer case")
+    Y("Fill the gaps first<br/>Then assess again")
+    Z("Roll back<br/>Find the cause, then retry")
+    A -->|"Yes"| B
+    A -->|"No"| X
+    B -->|"Yes"| P
+    B -->|"No"| Y
+    P --> C
+    C -->|"Yes"| E
+    C -->|"No"| Z
+    class Z bad
+    classDef bad fill:#FFF1F1,stroke:#FA4D56,color:#161616
+    linkStyle 6 stroke:#FA4D56
 ```
 
 Before adapting any case, separate public evidence from the authors’ inferences, and document the owner, launch thresholds, rollback criteria, triggers for reassessment, and the person who accepts the risk. Even where a similar case exists, the limits of human authorization for high-impact automation must be set locally.
