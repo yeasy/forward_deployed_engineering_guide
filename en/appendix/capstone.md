@@ -113,7 +113,7 @@ Submit SLIs and SLOs, business and quality metrics, cost attribution, alerts, ru
 
 ### CAP-10 Customer Handoff and Product Feedback Package (10 Points)
 
-Submit a customer handoff checklist, a record of permissions transferred, an inventory of assets and data with assigned responsibilities, runbooks, open risks, training records, the scope and limits of ongoing support, and product feedback. Conduct one customer handoff drill. The customer owner must independently interpret the dashboard, handle a simulated alert, switch to a degraded mode or roll back, approve a risk exception, and review the results. The FDE team may only observe and take notes. It may not perform key steps on the customer’s behalf.
+Submit a customer handoff checklist, a record of permissions transferred, an inventory of assets and data with assigned responsibilities, runbooks, open risks, training records, the scope and limits of ongoing support, and product feedback. Conduct one customer handoff drill. The customer owner must independently interpret the dashboard, handle a simulated alert, lead one minor release and one rollback drill, approve a risk exception, and review the results. The FDE team may only observe and take notes. It may not perform key steps on the customer’s behalf.
 
 ## Automatic Failure Criteria
 
@@ -141,7 +141,7 @@ The following conditions override the score. Any one results in failure. Review 
 
 <!-- capstone-hard-fail: id=HF-06 -->
 
-6. The customer fails to perform independently at least one of the four handoff tasks: interpreting dashboards, handling alerts, switching to a degraded mode or rolling back, and approving a risk exception.
+6. The customer fails to perform independently at least one of the four handoff tasks: interpreting dashboards, handling alerts, releasing and rolling back, and approving a risk exception.
 
 <!-- capstone-hard-fail: id=HF-07 -->
 
