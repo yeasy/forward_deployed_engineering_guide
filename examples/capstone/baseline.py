@@ -16,6 +16,7 @@ import csv
 import json
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from fractions import Fraction
 from pathlib import Path
 from statistics import median
 
@@ -26,6 +27,8 @@ DATA = Path(__file__).resolve().parent / "data"
 PLANT_UTC_OFFSET = {"SZ": 8, "HP": 7, "MTY": -6}
 PLANTS = tuple(PLANT_UTC_OFFSET)
 TYPES = ("MATERIAL", "DELAY", "EQUIPMENT")
+PILOT_VERSION = "rules-0.3"
+PILOT_TYPES = TYPES  # Agree on the scope before collecting reviews.
 
 # Inclusive plant-local calendar days.
 WINDOWS = {
@@ -50,8 +53,9 @@ class Record:
     erp_status: str
     order_type: str
     customer_tier: str
-    planner_lock: bool
+    planner_lock: bool | None
     source: str
+    rule_version: str
     action: str
     decision: str
     reason: str
@@ -59,7 +63,7 @@ class Record:
 
     @property
     def incomplete(self) -> bool:
-        return not (self.exception_type and self.detected_at and self.customer_tier)
+        return self.planner_lock is None or not (self.exception_type and self.detected_at and self.customer_tier)
 
     @property
     def status_conflict(self) -> bool:
@@ -92,11 +96,39 @@ def local_day(moment: datetime, plant: str) -> date:
     return moment.astimezone(timezone(timedelta(hours=PLANT_UTC_OFFSET[plant]))).date()
 
 
+def validate_events(rows: list[dict[str, str]], orders: dict[str, dict[str, str]]) -> None:
+    """Check every receipt, including IDs that deduplication would discard."""
+    first: dict[str, tuple[int, dict[str, str]]] = {}
+    for line, row in enumerate(rows, 2):
+        event_id = row["event_id"]
+        if not event_id or not event_id.strip():
+            raise ValueError(f"mes_exceptions.csv line {line}: missing event_id")
+        payload = {key: value for key, value in row.items() if key != "received_at_utc"}
+        previous, original = first.setdefault(event_id, (line, payload))
+        if original != payload:
+            raise ValueError(f"{event_id}: conflicting payloads in mes_exceptions.csv lines "
+                             f"{previous} and {line}")
+        plant, order_id = row["plant"], row["order_id"]
+        if plant not in PLANT_UTC_OFFSET:
+            raise ValueError(f"{event_id}: no UTC offset for plant {plant!r}")
+        if order_id not in orders:
+            raise ValueError(f"{event_id}: unknown order {order_id}")
+        if plant != orders[order_id]["plant"]:
+            raise ValueError(f"{event_id}: plant differs from order {order_id}")
+        if row["mes_status"] not in ("RESUMED", "HOLD"):
+            raise ValueError(f"{event_id}: invalid MES status")
+        if row["exception_type"] and row["exception_type"] not in TYPES:
+            raise ValueError(f"{event_id}: invalid exception type")
+        parse_utc(row["received_at_utc"] or "")
+        if row["detected_at_local"]:
+            parse_local(row["detected_at_local"], plant)
+
+
 def deduplicate(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], dict[str, str]]:
     """Keep the first receipt of each exception and map every event ID to it.
 
     A resend may reuse the event ID or carry a new one, so the key is the business
-    fact: order, exception type, detection time. Without a detection time that key
+    fact: order, exception type, detection time. Without a type or detection time the key
     is not reliable, and only an identical event ID counts as a duplicate.
     """
     unique: list[dict[str, str]] = []
@@ -107,7 +139,7 @@ def deduplicate(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], dict[
         if event_id in canonical:
             continue
         key = (row["order_id"], row["exception_type"], row["detected_at_local"])
-        if row["detected_at_local"] and key in seen:
+        if all(key) and key in seen:
             canonical[event_id] = seen[key]
             continue
         seen[key] = canonical[event_id] = event_id
@@ -120,16 +152,19 @@ def load(data: Path = DATA) -> tuple[list[dict[str, str]], list[dict[str, str]],
     orders = read(data / "erp_orders.csv")
     raw_events = read(data / "mes_exceptions.csv")
     replans = read(data / "erp_replans.csv")
-    events, canonical = deduplicate(raw_events)
 
     order_by_id: dict[str, dict[str, str]] = {}
     for row in orders:
+        if not row["order_id"] or not row["order_id"].strip():
+            raise ValueError("missing order_id")
         if row["order_id"] in order_by_id:
             raise ValueError(f"{row['order_id']}: duplicate order")
         if row["plant"] not in PLANT_UTC_OFFSET:
             raise ValueError(f"{row['order_id']}: no UTC offset for plant {row['plant']!r}")
         order_by_id[row["order_id"]] = row
 
+    validate_events(raw_events, order_by_id)
+    events, canonical = deduplicate(raw_events)
     replan_by_event: dict[str, dict[str, str]] = {}
     for row in replans:
         if row["event_id"] not in canonical:
@@ -137,17 +172,15 @@ def load(data: Path = DATA) -> tuple[list[dict[str, str]], list[dict[str, str]],
         event_id = canonical[row["event_id"]]
         if event_id in replan_by_event:
             raise ValueError(f"{row['replan_id']}: second decision for {event_id}")
+        if row["decision"] not in ("", "ACCEPTED", "EDITED", "REJECTED"):
+            raise ValueError(f"{event_id}: invalid decision")
+        if row["erp_status"] == "CONFIRMED" and row["reverted_24h"] not in ("Y", "N"):
+            raise ValueError(f"{event_id}: missing or invalid reversal status")
         replan_by_event[event_id] = row
 
     records = []
     for event in events:
         event_id, plant = event["event_id"], event["plant"]
-        if plant not in PLANT_UTC_OFFSET:
-            raise ValueError(f"{event_id}: no UTC offset for plant {plant!r}")
-        if event["order_id"] not in order_by_id:
-            raise ValueError(f"{event_id}: unknown order {event['order_id']}")
-        if plant != order_by_id[event["order_id"]]["plant"]:
-            raise ValueError(f"{event_id}: plant differs from order {event['order_id']}")
         if event_id not in replan_by_event:
             raise ValueError(f"{event_id}: no rescheduling record")
         order, replan = order_by_id[event["order_id"]], replan_by_event[event_id]
@@ -174,7 +207,8 @@ def load(data: Path = DATA) -> tuple[list[dict[str, str]], list[dict[str, str]],
                 erp_status=replan["erp_status"],
                 order_type=order["order_type"],
                 customer_tier=order["customer_tier"],
-                planner_lock=order["planner_lock"] == "Y",
+                planner_lock={"Y": True, "N": False}.get(order.get("planner_lock")),
+                rule_version=(replan.get("rule_version") or "").strip(),
                 source=replan["suggestion_source"],
                 action=replan["suggested_action"],
                 decision=replan["decision"],
@@ -197,7 +231,7 @@ def in_window(day: date, window: str) -> bool:
 def summarize(records: list[Record], order_count: int | None = None) -> dict:
     """Every ratio is reported with its numerator and denominator."""
     minutes = [r.handling_minutes for r in records if r.handling_minutes is not None]
-    reviewed = [r for r in records if r.decision]
+    reviewed = [r for r in records if r.decision and r.source in ("MRP", "PILOT")]
     accepted = sum(r.decision == "ACCEPTED" for r in reviewed)
     edited = sum(r.decision == "EDITED" for r in reviewed)
     confirmed = [r for r in records if r.erp_status == "CONFIRMED"]
@@ -218,8 +252,9 @@ def summarize(records: list[Record], order_count: int | None = None) -> dict:
         "incomplete": incomplete,
         "incomplete_pct": ratio(incomplete, len(records)),
         "status_conflicts": sum(r.status_conflict for r in records),
-        "locked": sum(r.planner_lock for r in records),
-        "locked_moves": sum(r.planner_lock and r.action == "MOVE" for r in records),
+        "locked": sum(r.planner_lock is True for r in records),
+        "locked_moves": sum(r.planner_lock is True and r.action == "MOVE" for r in records),
+        "unknown_lock_orders": sorted({r.order_id for r in records if r.planner_lock is None}),
     }
     if order_count is not None:
         affected = len({r.order_id for r in records})
@@ -273,7 +308,7 @@ def common_mistakes(raw_events: list[dict[str, str]], records: list[Record]) -> 
         "rows_without_deduplication": len(raw),
         "count_deduplicated_by_order_only": len({r.order_id for r in baseline}),
         "negative_durations_if_local_read_as_utc": sum(value < 0 for value in shifted),
-        "median_if_local_read_as_utc": round(median(shifted), 1),
+        "median_if_local_read_as_utc": round(median(shifted), 1) if shifted else None,
         "undated_cases": len(undated),
         "undated_cases_received_after_confirmation": sum(
             r.confirmed_at is not None and r.received_at > r.confirmed_at for r in undated
@@ -284,28 +319,44 @@ def common_mistakes(raw_events: list[dict[str, str]], records: list[Record]) -> 
 
 
 def gates(report: dict) -> list[dict]:
-    """Thresholds agreed before the pilot, set from this baseline and local risk."""
-    before, after = report["baseline"]["SZ"], report["pilot"]["SZ"]
-    by_type = report["pilot_sz_by_type"]
-    weakest = min(by_type, key=lambda name: by_type[name]["acceptance_pct"])
-    limit = round(before["median_minutes"] * 0.7, 1)
-    rows = [
-        ("G1", "median_minutes", after["median_minutes"], f"<= {limit}",
-         after["median_minutes"] <= limit),
-        ("G2", "acceptance_pct", after["acceptance_pct"], ">= 50.0",
-         after["acceptance_pct"] >= 50),
-        ("G3", f"acceptance_pct[{weakest}]", by_type[weakest]["acceptance_pct"], ">= 40.0",
-         by_type[weakest]["acceptance_pct"] >= 40),
-        ("G4", "reverted_pct", after["reverted_pct"], f"<= {before['reverted_pct']}",
-         after["reverted_pct"] <= before["reverted_pct"]),
-        ("G5", "locked_moves", after["locked_moves"], "== 0", after["locked_moves"] == 0),
-        ("G6", "incomplete_pct", after["incomplete_pct"], "<= 5.0",
-         after["incomplete_pct"] <= 5),
-        ("G7", "reviewed", after["reviewed"], ">= 100", after["reviewed"] >= 100),
-    ]
-    return [
-        dict(zip(("gate", "metric", "actual", "threshold", "passed"), row)) for row in rows
-    ]
+    """Compare raw counts. A missing observation never authorizes writeback."""
+    before, window = report["baseline"]["SZ"], report["pilot"]["SZ"]
+    after, by_type = report["pilot_sz_rules"], report["pilot_sz_by_type"]
+    rows = []
+
+    def check(name, metric, actual, threshold, passed):
+        status = "INSUFFICIENT" if passed is None else ("PASS" if passed else "FAIL")
+        rows.append(dict(gate=name, metric=metric, actual=actual, threshold=threshold,
+                         passed=passed is True, status=status))
+
+    old, new = before["median_minutes"], after["median_minutes"]
+    # The timestamps have minute precision, so a median is a whole or half minute.
+    check("G1", "median_minutes", new, f"<= {old * 7 / 10}" if old is not None else "-",
+          new * 10 <= old * 7 if new is not None and old is not None else None)
+    check("G2", "acceptance_pct", after["acceptance_pct"], ">= 50.0",
+          after["accepted"] * 2 >= after["reviewed"] if after["reviewed"] else None)
+    missing = [name for name in PILOT_TYPES if not by_type[name]["reviewed"]]
+    if missing:
+        check("G3", f"acceptance_pct[{','.join(missing)}]", None, ">= 40.0", None)
+    else:
+        weakest = min(PILOT_TYPES, key=lambda t: Fraction(by_type[t]["accepted"], by_type[t]["reviewed"]))
+        group = by_type[weakest]
+        check("G3", f"acceptance_pct[{weakest}]", group["acceptance_pct"], ">= 40.0",
+              group["accepted"] * 5 >= group["reviewed"] * 2)
+    check("G4", "reverted_pct", after["reverted_pct"],
+          f"<= {before['reverted_pct']} ({before['reverted']}/{before['confirmed']})"
+          if before["confirmed"] else "-",
+          after["reverted"] * before["confirmed"] <= before["reverted"] * after["confirmed"]
+          if before["confirmed"] and after["confirmed"] else None)
+    # Safety and source-data quality apply to all cases, including unversioned ones.
+    locks_known = window["exceptions"] and not window["unknown_lock_orders"]
+    no_moves = window["locked_moves"] == 0
+    check("G5", "locked_moves", window["locked_moves"], "== 0",
+          None if no_moves and not locks_known else no_moves)
+    check("G6", "incomplete_pct", window["incomplete_pct"], "<= 5.0",
+          window["incomplete"] * 20 <= window["exceptions"] if window["exceptions"] else None)
+    check("G7", "reviewed", after["reviewed"], ">= 100", after["reviewed"] >= 100)
+    return rows
 
 
 def build_report(data: Path = DATA) -> dict:
@@ -326,12 +377,25 @@ def build_report(data: Path = DATA) -> dict:
             report[window][plant] = summarize(
                 [r for r in rows if r.plant == plant], order_count[plant]
             )
-    for window in WINDOWS:
-        rows = [r for r in records if r.plant == "SZ" and in_window(r.local_day, window)]
-        report[f"{window}_sz_by_type"] = split(rows, "exception_type", TYPES)
-    report["pilot_sz_failures"] = failure_samples(
-        [r for r in records if r.plant == "SZ" and in_window(r.local_day, "pilot")]
-    )
+    sz = [r for r in records if r.plant == "SZ"]
+    baseline = [r for r in sz if in_window(r.local_day, "baseline")]
+    pilot = [r for r in sz if in_window(r.local_day, "pilot")]
+    suggestions = [r for r in pilot if r.source == "PILOT"]
+    target = [r for r in suggestions if r.rule_version == PILOT_VERSION and r.exception_type in PILOT_TYPES]
+    report["pilot_sz_scope"] = {
+        "rule_version": PILOT_VERSION,
+        "included": len(target),
+        "other_source": len(pilot) - len(suggestions),
+        "out_of_scope_type": sum(r.rule_version == PILOT_VERSION and r.exception_type not in PILOT_TYPES
+                                 for r in suggestions),
+        "other_version": sum(bool(r.rule_version) and r.rule_version != PILOT_VERSION
+                             for r in suggestions),
+        "missing_version": sum(not r.rule_version for r in suggestions),
+    }
+    report["pilot_sz_rules"] = summarize(target)
+    report["baseline_sz_by_type"] = split(baseline, "exception_type", TYPES)
+    report["pilot_sz_by_type"] = split(target, "exception_type", TYPES)
+    report["pilot_sz_failures"] = failure_samples(target)
     everything = [r for r in records if in_window(r.local_day, "baseline")]
     report["baseline_by_type"] = split(everything, "exception_type", TYPES)
     report["baseline_by_order_type"] = split(everything, "order_type", ("STANDARD", "RUSH"))
@@ -356,16 +420,22 @@ def show(report: dict) -> None:
         print(f"\n[{section}]")
         if section == "gates":
             for gate in groups:
-                verdict = "PASS" if gate["passed"] else "FAIL"
-                print(f"{gate['gate']}  {verdict}  {gate['metric']:<26}"
-                      f"{gate['actual']:>6}  {gate['threshold']}")
+                actual = "-" if gate["actual"] is None else str(gate["actual"])
+                print(f"{gate['gate']}  {gate['status']}  {gate['metric']:<26}"
+                      f"{actual:>6}  {gate['threshold']}")
+            unknown = report["pilot"]["SZ"]["unknown_lock_orders"]
+            if unknown:
+                print("G5  Manual review (unknown lock): " + ", ".join(unknown))
         elif section == "pilot_sz_failures":
             for reason, event_ids in groups.items():
                 print(f"{reason:<26}{', '.join(event_ids)}")
-        elif section == "common_mistakes":
+        elif section in ("common_mistakes", "pilot_sz_scope"):
             for name, value in groups.items():
-                print(f"{name:<42}{value:>8}")
+                cell = "-" if value is None else str(value)
+                print(f"{name:<42}{cell:>10}")
         else:
+            if section == "pilot_sz_rules":
+                groups = {PILOT_VERSION: groups}
             print(f"{'':<10}" + "".join(f"{label:>11}" for _, label in columns))
             for group, values in groups.items():
                 cells = ("-" if values[key] is None else str(values[key]) for key, _ in columns)

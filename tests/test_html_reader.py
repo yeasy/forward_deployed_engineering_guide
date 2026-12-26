@@ -30,6 +30,13 @@ class StartTagCollector(HTMLParser):
 
 
 class HtmlReaderTests(unittest.TestCase):
+    def test_capstone_link_preserves_its_section_in_both_languages(self):
+        path = "appendix/capstone.md"
+        for anchor in ("硬失败条件", "automatic-failure-criteria"):
+            with self.subTest(anchor=anchor):
+                link = reader.process_file(f"[rubric]({path}#{anchor})", "", [], {path: "p4"})
+                self.assertEqual(link, f'[rubric](#{anchor}){{data-page="p4"}}')
+
     def make_book(self, root: Path, *, diagrams: int = 1) -> Path:
         book = root / "book"
         book.mkdir()

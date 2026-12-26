@@ -11,7 +11,7 @@ Totals taken straight from the export files produce the wrong baseline. The effe
 | The MES gateway resends messages, sometimes with the original ID and sometimes with a new one | The count rises from 60 exceptions to 66. Deduplicating by order number instead leaves only 57, because 3 orders each had two separate exceptions that get merged into one | Deduplicate by order, exception type, and detection time. Keep the first message received and map any new ID to the original | Production planning supervisor |
 | MES records plant-local time, while ERP records UTC | Reading local time as UTC gives a median handling time of −392 minutes. Durations in Monterrey stay positive but run 360 minutes too long, which is harder to notice | Convert to UTC by plant before subtracting. Continue to define windows by plant-local date | MES data owner |
 | ERP shows a confirmed schedule while MES shows the line still stopped | ERP counts 58 exceptions as handled. MES counts only 54 | Use the line status in MES. Exclude the 4 conflicts from handling time and list them separately | Production planning supervisor |
-| Exception type, detection time, or customer tier is missing | 9 exceptions lack at least one field, 6 of them in Monterrey | Do not fill in or delete them. Exclude cases without a detection time from handling time, and use the receipt time to place them in a window | Owner of the source system for each field |
+| Exception type, detection time, customer tier, or lock status is missing | 9 exceptions lack at least one field, 6 of them in Monterrey | Do not fill in or delete them. Exclude cases without a detection time from handling time, and use the receipt time to place them in a window | Owner of the source system for each field |
 
 Do not substitute the gateway receipt time for a missing detection time. In the baseline window, 5 exceptions have no detection time, 4 in Monterrey and 1 in Hai Phong. All of their messages arrived after the new schedule had been confirmed, so timing them from receipt gives negative durations.
 
@@ -63,11 +63,11 @@ The contract covers only the fields the pilot depends on and states what happens
 | MES exception messages | `exception_type` and `detected_at_local` are required | Make no suggestion, refer the case to a person, and count it in the missing data rate | Shift lead at each plant |
 | ERP orders | `order_id` is unique, and the plant matches the one in the exception message | Stop the calculation | Planning data owner |
 | ERP orders | `customer_tier` is required | Treat the customer as high value and let a person decide | Planning data owner |
-| ERP orders | `planner_lock` is read again when a suggestion is generated | If the read fails or the order is locked, do not suggest a move. Refer the case to a person | Planning data owner |
+| ERP orders | `planner_lock` is read again when a suggestion is generated | Only `N` means unlocked. For `Y`, a failed read, or an invalid value, withhold the move and request manual review | Planning data owner |
 | ERP rescheduling records | Each exception has one valid decision, and its `event_id` matches an MES message | Stop the calculation if the exception is missing or has a second decision | Planning data owner |
 | Status in both systems | `mes_status` determines whether the line has resumed | Add the case to the conflict list and check it during the same shift | Production planning supervisor |
 
-The script checks for unknown plants, duplicate or unmatched IDs, and repeated decisions. It exits with an error rather than skipping them. A contract for a real project must also state the sensitivity level, permitted uses, de-identification method, access roles, retention period, and person responsible for deletion. Without them, the first automatic failure criterion applies. [Connecting Data Sources and Defining Contracts](../07_data/7.1_contract.md) lists the contract fields, and the [Delivery Evidence Package Templates](templates.md) list the data handling fields.
+Before deduplication, the script checks the order, plant, and receipt time of each message. Resends with the same ID may differ only in receipt time. On a conflict, the script reports both row numbers and stops. If the exception type or detection time is missing, only resends with the same ID can be merged. A contract for a real project must also state the sensitivity level, permitted uses, de-identification method, access roles, retention period, and person responsible for deletion. Without them, the first automatic failure criterion applies. [Connecting Data Sources and Defining Contracts](../07_data/7.1_contract.md) lists the contract fields, and the [Delivery Evidence Package Templates](templates.md) list the data handling fields.
 
 ## Acceptance Decision
 
@@ -84,6 +84,10 @@ The pilot ran from 2026-04-06 to 2026-04-19 in Suzhou local dates on rule versio
 | G5 Suggestions to move locked orders | 3 | 2 | 0 | **Fail** |
 | G6 Missing data rate | 3.8% | 4.5% | ≤ 5% | Pass |
 | G7 Suggestions reviewed, for writeback only | N/A | 22 | ≥ 100 | **Fail** |
+
+G1–G4 and G7 use Suzhou records for the three agreed exception types with source `PILOT` and version `rules-0.3`. The report lists other sources, other versions, and missing versions separately. G5 and G6 cover all Suzhou exceptions in the pilot window. The script compares raw counts and rounds percentages only for display.
+
+If timing data or a reversal rate denominator is missing, or any agreed type has no reviews, the affected gate reports `INSUFFICIENT` and blocks writeback. An unknown lock status prevents G5 from passing. The report lists the order IDs for manual review and counts those cases as incomplete in G6. The other gates still run.
 
 G1 counts only 21 cases. `EV-0101` is confirmed in ERP but still shows `HOLD` in MES, so it is left out and added to the conflict list.
 
@@ -115,9 +119,9 @@ Take the next steps in this order.
 | --- | --- | --- |
 | Read the lock status again when generating a suggestion, and stop suggesting moves for locked orders | FDE technical lead | All 8 failure cases pass regression, and G5 is 0 after two more weeks on the new rule version |
 | Refer equipment problems to people, and ask maintenance crews to enter an estimated repair time in MES | Equipment maintenance owner | The field is filled in for every case for four consecutive weeks (about 10 cases at the pilot rate), at which point the team reconsiders suggestions |
-| Continue to collect reviewed suggestions | Suzhou production planning supervisor | The new rule version reaches 100 reviews and passes every other gate, at which point writeback can be discussed. The two-week pilot had 17 suggestions for material shortages and delays. Without the 2 locked orders and 1 case of out-of-date inventory, which will no longer get suggestions, that leaves about 14 every two weeks, so this takes about fourteen weeks |
+| Continue to collect reviewed suggestions | Suzhou production planning supervisor | Before the next pilot, sign off on a narrower scope covering only shortages and delays. Discuss writeback only after the new version has 100 reviews of its own and passes every other gate. The two-week pilot had 17 suggestions for material shortages and delays. Without the 2 locked orders and 1 case of out-of-date inventory, which will no longer get suggestions, that leaves about 14 every two weeks, so this takes about fourteen weeks |
 
-Throughout, if anyone confirms a suggestion that breaks a hard constraint, or if the reversal rate over the last two weeks exceeds the baseline of 7.7%, the Suzhou production planning supervisor must turn suggestions off within the same shift and return schedulers to the original process.
+Throughout, if anyone confirms a suggestion that breaks a hard constraint, or if the reversal rate over the last two weeks exceeds the baseline of 2/26 (about 7.7%), the Suzhou production planning supervisor must turn suggestions off within the same shift and return schedulers to the original process.
 
 ## Checking Your Answer
 

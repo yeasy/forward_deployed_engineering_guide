@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import csv
+import io
 import importlib.util
 import re
 import shutil
@@ -128,6 +130,173 @@ class BrokenExportTests(unittest.TestCase):
         for message, (name, change) in cases.items():
             with self.subTest(message), self.assertRaisesRegex(ValueError, message):
                 self.mutate(name, change)
+
+
+class GateTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.data = Path(tmp.name) / "data"
+        shutil.copytree(EXAMPLE / "data", self.data)
+
+    def change(self, name, edit):
+        path = self.data / name
+        rows = baseline.read(path)
+        fields = list(rows[0])
+        edit(rows)
+        with path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fields)
+            writer.writeheader()
+            writer.writerows(rows)
+
+    @staticmethod
+    def gate(report, name):
+        return next(row for row in report["gates"] if row["gate"] == name)
+
+    def test_lock_evidence(self):
+        orders = {"SO-0315", "SO-0349"}
+        for lock in ("Y", "N", "", "?", "n"):
+            with self.subTest(lock=lock):
+                def edit(rows):
+                    for row in rows:
+                        if row["order_id"] in orders:
+                            row["planner_lock"] = lock
+                self.change("erp_orders.csv", edit)
+                report = baseline.build_report(self.data)
+                gate = self.gate(report, "G5")
+                self.assertEqual(gate["passed"], lock == "N")
+                if lock not in ("Y", "N"):
+                    self.assertEqual(gate["status"], "INSUFFICIENT")
+                    self.assertEqual(set(report["pilot"]["SZ"]["unknown_lock_orders"]), orders)
+                    self.assertFalse(self.gate(report, "G6")["passed"])
+                    self.assertIn("SO-0315", self.display(report))
+
+    def display(self, report):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            baseline.show(report)
+        return output.getvalue()
+
+    def test_validate_resends_before_deduplication(self):
+        for update in (dict(order_id="ABSENT"), dict(plant="SZ"),
+                       dict(exception_type="DELAY"), dict(mes_status="HOLD"),
+                       dict(detected_at_local="2026-03-04 10:37")):
+            with self.subTest(update=update):
+                def edit(rows):
+                    resend = dict(rows[0], received_at_utc="2026-03-04T03:48Z", **update)
+                    rows[1:] = [r for r in rows[1:] if r["event_id"] != "EV-0001"]
+                    rows.insert(1, resend)
+                self.change("mes_exceptions.csv", edit)
+                with self.assertRaisesRegex(ValueError, r"EV-0001.*2.*3"):
+                    baseline.build_report(self.data)
+
+    def test_missing_or_invalid_identifiers_and_receipt(self):
+        for update in (dict(event_id=""), dict(received_at_utc="invalid"), dict(order_id="")):
+            with self.subTest(update=update):
+                def edit(rows):
+                    rows[1:] = [r for r in rows[1:] if r["event_id"] not in ("", "EV-0001")]
+                    rows.insert(1, dict(rows[0], **update))
+                self.change("mes_exceptions.csv", edit)
+                with self.assertRaises(ValueError):
+                    baseline.build_report(self.data)
+
+    def add_reviews(self, count, source="PILOT", version="rules-0.3", *, missing=0, reversed_=0, prefix=""):
+        """Add Suzhou cases that differ only in the conditions under test."""
+        orders, events, replans = [], [], []
+        for n in range(count):
+            key = f"{prefix}{source}-{version}-{n}"
+            orders.append(dict(order_id=key, plant="SZ", order_type="STANDARD", planner_lock="N",
+                               customer_tier="" if n < missing else "C",
+                               released_at_utc="2026-04-06T00:00Z"))
+            events.append(dict(event_id=key, order_id=key, plant="SZ", mes_status="RESUMED",
+                               exception_type=baseline.TYPES[n % 3], detected_at_local="2026-04-07 09:00",
+                               received_at_utc="2026-04-07T01:02Z"))
+            replans.append(dict(replan_id=key, event_id=key, suggestion_source=source,
+                                rule_version=version, suggested_action="MOVE", decision="ACCEPTED",
+                                erp_status="CONFIRMED", confirmed_at_utc="2026-04-07T01:25Z",
+                                reverted_24h="Y" if n < reversed_ else "N"))
+        for name, extra in (("erp_orders.csv", orders), ("mes_exceptions.csv", events),
+                            ("erp_replans.csv", replans)):
+            self.change(name, lambda rows: rows.extend(extra))
+
+    def test_pilot_evidence_is_version_and_source_specific(self):
+        original = baseline.build_report(self.data)
+        self.add_reviews(78, version="rules-0.2")
+        self.add_reviews(2, version="")
+        self.add_reviews(1, source="MRP")
+        report = baseline.build_report(self.data)
+        self.assertEqual(self.gate(report, "G7")["actual"], 22)
+        self.assertFalse(self.gate(report, "G7")["passed"])
+        self.assertEqual(report["pilot_sz_by_type"], original["pilot_sz_by_type"])
+        self.assertEqual(report["pilot_sz_failures"], original["pilot_sz_failures"])
+        for name in ("G1", "G2", "G3", "G4"):
+            self.assertEqual(self.gate(report, name), self.gate(original, name))
+        self.assertEqual(report["pilot_sz_scope"]["other_version"], 78)
+        self.assertEqual(report["pilot_sz_scope"]["missing_version"], 2)
+        self.assertEqual(report["pilot_sz_scope"]["other_source"], 1)
+        self.add_reviews(78)
+        self.assertTrue(self.gate(baseline.build_report(self.data), "G7")["passed"])
+
+    def test_overruns_block_writeback_even_when_display_rounds_to_the_limit(self):
+        def unlock(rows):
+            for row in rows:
+                if row["order_id"] in {"SO-0315", "SO-0349"}:
+                    row["planner_lock"] = "N"
+        self.change("erp_orders.csv", unlock)
+        # Start with 22 cases, one incomplete and one reversed.
+        self.add_reviews(97, missing=5)
+        report = baseline.build_report(self.data)
+        self.assertEqual(self.gate(report, "G6")["actual"], 5.0)
+        self.assertEqual([g["gate"] for g in report["gates"] if not g["passed"]], ["G6"])
+        self.add_reviews(101, reversed_=16, prefix="extra")
+        report = baseline.build_report(self.data)
+        self.assertEqual(self.gate(report, "G4")["actual"], 7.7)
+        self.assertEqual([g["gate"] for g in report["gates"] if not g["passed"]], ["G4"])
+
+    def test_percentages_use_counts_on_both_sides_of_the_cutoff(self):
+        for gate, field, numerator, denominator, cases in (
+            ("G2", "acceptance_pct", "accepted", "reviewed", [(4999, 10000), (1, 2), (5001, 10000)]),
+            ("G3", "acceptance_pct", "accepted", "reviewed", [(3999, 10000), (2, 5), (4001, 10000)]),
+            ("G4", "reverted_pct", "reverted", "confirmed", [(17, 220), (2, 26), (16, 220)]),
+            ("G6", "incomplete_pct", "incomplete", "exceptions", [(6, 119), (6, 120), (6, 121)]),
+        ):
+            for (part, whole), expected in zip(cases, (False, True, True)):
+                with self.subTest(gate=gate, part=part, whole=whole):
+                    report = baseline.build_report(self.data)
+                    summary = report["pilot"]["SZ"]
+                    if gate == "G3":
+                        summary = report["pilot_sz_by_type"]["EQUIPMENT"]
+                    elif gate in ("G2", "G4"):
+                        summary = report["pilot_sz_rules"]
+                    summary.update({numerator: part, denominator: whole, field: baseline.ratio(part, whole)})
+                    report["gates"] = baseline.gates(report)
+                    self.assertEqual(self.gate(report, gate)["passed"], expected)
+
+    def test_unobserved_type_and_missing_durations_do_not_abort_the_report(self):
+        def edit(rows):
+            for row in rows:
+                if row["plant"] == "SZ" and row["exception_type"] == "EQUIPMENT":
+                    row["exception_type"] = "DELAY"
+        self.change("mes_exceptions.csv", edit)
+        report = baseline.build_report(self.data)
+        gate = self.gate(report, "G3")
+        self.assertFalse(gate["passed"])
+        self.assertIn("EQUIPMENT", gate["metric"])
+        self.assertEqual(gate["status"], "INSUFFICIENT")
+        self.assertIn("INSUFFICIENT", self.display(report))
+
+        def clear(rows):
+            for row in rows:
+                row["confirmed_at_utc"] = ""
+                row["erp_status"] = "OPEN"
+                row["decision"] = ""
+        self.change("erp_replans.csv", clear)
+        report = baseline.build_report(self.data)
+        self.assertEqual(len(report["gates"]), 7)
+        for name in ("G1", "G2", "G3", "G4"):
+            self.assertEqual(self.gate(report, name)["status"], "INSUFFICIENT")
+            self.assertFalse(self.gate(report, name)["passed"])
+        self.assertIn("INSUFFICIENT", self.display(report))
 
 
 class PublishedNumberTests(unittest.TestCase):

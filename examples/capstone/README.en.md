@@ -26,6 +26,10 @@ The data covers one production line at each of three plants: Suzhou (`SZ`, UTC+8
 
 The week between the windows was used for deployment. Its records remain in the export but belong to neither window.
 
+`pilot` covers the whole window. In Suzhou, G1–G4 and G7 count only suggestions from `PILOT` for the agreed exception types on `rules-0.3` (`pilot_sz_rules`). The `pilot_sz_scope` section counts other sources, other versions, missing versions, and out-of-scope types separately. Set `PILOT_VERSION` and `PILOT_TYPES` before each trial. Each new version needs its own reviews.
+
+G5 and G6 cover all Suzhou exceptions in the window. A gate marked `INSUFFICIENT` blocks writeback while the other gates still run. The script compares raw counts and rounds percentages only for display.
+
 ## Files
 
 `data/erp_orders.csv` has one row per order.
@@ -35,7 +39,7 @@ The week between the windows was used for deployment. Its records remain in the 
 | `order_id`, `plant` | Order number and plant |
 | `order_type` | `STANDARD` or `RUSH` |
 | `customer_tier` | Customer tier. `A` marks a high-value customer |
-| `planner_lock` | `Y` means a planner has locked the order and it must not move |
+| `planner_lock` | `Y` means locked and `N` means unlocked. Blank or invalid values count as missing and require manual review |
 | `released_at_utc` | Release time in UTC |
 
 `data/mes_exceptions.csv` has one row per exception message received by the gateway.

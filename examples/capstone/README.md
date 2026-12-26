@@ -26,6 +26,10 @@ python3 examples/capstone/baseline.py --json
 
 两个窗口之间的一周用于部署，记录留在导出文件里，不计入任何窗口。
 
+`pilot` 汇总窗口内的全部异常。苏州验收时，G1 至 G4 和 G7 只计来源为 `PILOT`、版本为 `rules-0.3`、类型在试点范围内的记录（`pilot_sz_rules`）。`pilot_sz_scope` 另列其他来源、其他版本、未标版本和范围外的条数。下一轮先约定 `PILOT_VERSION` 和 `PILOT_TYPES`，换版后重新累计评审。
+
+G5、G6 检查苏州窗口内的全部异常。缺少必要证据时，相关门禁显示 `INSUFFICIENT`，禁止写回，其余项目继续计算。脚本按原始计数比较比例，仅在展示时舍入。
+
 ## 文件
 
 `data/erp_orders.csv`，每行一张订单。
@@ -35,7 +39,7 @@ python3 examples/capstone/baseline.py --json
 | `order_id`、`plant` | 订单号、工厂 |
 | `order_type` | `STANDARD` 常规单，`RUSH` 急单 |
 | `customer_tier` | 客户等级，`A` 为高价值客户 |
-| `planner_lock` | `Y` 表示计划员已锁定，不得移动 |
+| `planner_lock` | `Y` 已锁定，`N` 未锁定。空值或其他值表示状态未知，订单转人工核对，计入缺失率 |
 | `released_at_utc` | 下达时间，UTC |
 
 `data/mes_exceptions.csv`，每行一条网关收到的异常消息。
