@@ -58,7 +58,7 @@ G5 and G6 cover all Suzhou exceptions in the window. A gate marked `INSUFFICIENT
 | --- | --- |
 | `replan_id`, `event_id` | Rescheduling ID and the exception message it answers |
 | `suggestion_source`, `rule_version` | Source of the suggestion (`MRP`, `PILOT`, or `NONE` when there was no suggestion) and rule version |
-| `suggested_action` | `MOVE` the order or `HOLD_SLOT` to keep the current schedule |
+| `suggested_action` | `MOVE` the order or `HOLD_SLOT` to keep the current schedule. Leave blank only for source `NONE` with no rule version, decision, or reason. A missing or invalid action on a locked order blocks G5 and requires manual review |
 | `decision` | The scheduler's review: `ACCEPTED` as is, `EDITED` before use, or `REJECTED`. Blank means no review |
 | `reason` | Why the suggestion was edited or rejected: `STALE_STOCK` (out-of-date inventory data), `LOCKED_ORDER`, `NO_REPAIR_ETA` (no estimated repair time), or `CUSTOMER_PRIORITY` (conflict with customer priority) |
 | `confirmed_at_utc` | Time the scheduler confirmed the new schedule in ERP, in UTC |

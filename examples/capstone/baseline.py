@@ -66,6 +66,12 @@ class Record:
         return self.planner_lock is None or not (self.exception_type and self.detected_at and self.customer_tier)
 
     @property
+    def action_known(self) -> bool:
+        if self.source == "NONE":
+            return not (self.action or self.decision or self.reason or self.rule_version)
+        return self.source in ("MRP", "PILOT") and self.action in ("MOVE", "HOLD_SLOT")
+
+    @property
     def status_conflict(self) -> bool:
         """ERP says the new schedule is confirmed; the line is still stopped."""
         return self.erp_status == "CONFIRMED" and self.mes_status == "HOLD"
@@ -210,7 +216,7 @@ def load(data: Path = DATA) -> tuple[list[dict[str, str]], list[dict[str, str]],
                 planner_lock={"Y": True, "N": False}.get(order.get("planner_lock")),
                 rule_version=(replan.get("rule_version") or "").strip(),
                 source=replan["suggestion_source"],
-                action=replan["suggested_action"],
+                action=replan.get("suggested_action") or "",
                 decision=replan["decision"],
                 reason=replan["reason"],
                 reverted=replan["reverted_24h"] == "Y",
@@ -255,6 +261,8 @@ def summarize(records: list[Record], order_count: int | None = None) -> dict:
         "locked": sum(r.planner_lock is True for r in records),
         "locked_moves": sum(r.planner_lock is True and r.action == "MOVE" for r in records),
         "unknown_lock_orders": sorted({r.order_id for r in records if r.planner_lock is None}),
+        "unknown_action_orders": sorted({r.order_id for r in records
+                                         if r.planner_lock is True and not r.action_known}),
     }
     if order_count is not None:
         affected = len({r.order_id for r in records})
@@ -349,10 +357,11 @@ def gates(report: dict) -> list[dict]:
           after["reverted"] * before["confirmed"] <= before["reverted"] * after["confirmed"]
           if before["confirmed"] and after["confirmed"] else None)
     # Safety and source-data quality apply to all cases, including unversioned ones.
-    locks_known = window["exceptions"] and not window["unknown_lock_orders"]
+    evidence_known = (window["exceptions"] and not window["unknown_lock_orders"]
+                      and not window["unknown_action_orders"])
     no_moves = window["locked_moves"] == 0
     check("G5", "locked_moves", window["locked_moves"], "== 0",
-          None if no_moves and not locks_known else no_moves)
+          None if no_moves and not evidence_known else no_moves)
     check("G6", "incomplete_pct", window["incomplete_pct"], "<= 5.0",
           window["incomplete"] * 20 <= window["exceptions"] if window["exceptions"] else None)
     check("G7", "reviewed", after["reviewed"], ">= 100", after["reviewed"] >= 100)
@@ -426,6 +435,9 @@ def show(report: dict) -> None:
             unknown = report["pilot"]["SZ"]["unknown_lock_orders"]
             if unknown:
                 print("G5  Manual review (unknown lock): " + ", ".join(unknown))
+            unknown = report["pilot"]["SZ"]["unknown_action_orders"]
+            if unknown:
+                print("G5  Manual review (unknown action): " + ", ".join(unknown))
         elif section == "pilot_sz_failures":
             for reason, event_ids in groups.items():
                 print(f"{reason:<26}{', '.join(event_ids)}")

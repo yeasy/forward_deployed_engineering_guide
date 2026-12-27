@@ -159,7 +159,7 @@ The operations evidence package puts SLOs, alerts, incidents, costs, and evidenc
 | Exclusions | Samples from periods when the customer’s approval system was unavailable, and samples with missing human annotations that cannot be reviewed again |
 | Service owner | FDE technical lead, then the customer operations owner after handoff |
 | Business owner | Customer’s procurement operations lead |
-| Error budget policy | Freeze changes to models, prompts, and tools and prioritize quality regressions when the 30-day budget is exhausted or more than 20% of it is spent in 3 days (burn rate 2). Lift the freeze once the budget is positive and the review pass rate has stayed at or above 95% for 7 days. The business owner approves exceptions |
+| Error budget policy | The budget is 5% of the high-value approval recommendations reviewed in the past 30 days. Freeze changes to models, prompts, and tools and prioritize quality regressions if the budget is exhausted or the number of failed reviews in the past 3 days exceeds 20% of that budget. Lift the freeze once the budget is positive and the review pass rate has stayed at or above 95% for 7 days. The business owner approves exceptions |
 | Alerts | `ApprovalRecommendationQualityDrop`, with the trigger conditions in [12.4.5](../12_operations/12.4_runbook.md), plus burn-rate alerts set as described in 12.2.2, with the rates lowered for a 95% target, such as paging at a 6-hour burn rate of 3 (15% failures) |
 | Runbook | `runbooks/approval-recommendation-quality.md` |
 | Reporting and review schedule | Report monthly to the business owner and the customer operations owner. Review early after a model switch, prompt change, change to approval policy or amount thresholds, or an incident of SEV-2 or higher severity |

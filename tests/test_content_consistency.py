@@ -182,6 +182,17 @@ class SharedFigureTests(unittest.TestCase):
                 for fact in facts:
                     self.assertIn(fact, read(edition, path), (edition, path))
 
+    def test_freeze_uses_the_actual_budget_when_review_volume_varies(self):
+        budget = 10000 * 0.05
+        spent = 120 / budget
+        rate = (120 / 2000) / 0.05
+        for edition in EDITIONS:
+            template = read(edition, "appendix/templates.md")
+            self.assertNotIn("burn rate 2", template)
+            text = read(edition, "12_operations/12.2_slo.md")
+            self.assertIn(f"{spent:.0%}", text)
+            self.assertRegex(text, rf"burn rate (of |为 )?{rate:g}(?!\d)")
+
     def test_quality_alert_thresholds_agree_with_the_incident(self):
         runbook, incident = "12_operations/12.4_runbook.md", "12_operations/12.3_incident.md"
         # The last row with the given label must state every fact.
@@ -194,7 +205,7 @@ class SharedFigureTests(unittest.TestCase):
                 (runbook, "验证方式", ("满 200 条", "不低于 94%", "30 分钟")),
                 (incident, "恢复验证", ("超过 200 条", "高于 94%")),
                 ("appendix/templates.md", "时间线", ("11:35",)),
-                ("appendix/templates.md", "错误预算策略", ("20%", "burn rate 2")),
+                ("appendix/templates.md", "错误预算策略", ("30 天", "5%", "3 天", "20%")),
             ),
             "en": (
                 (runbook, "Trigger conditions", ("at least 50", "below 92%", "twice")),
@@ -204,7 +215,7 @@ class SharedFigureTests(unittest.TestCase):
                 (runbook, "Verification", ("at least 200", "at least 94%", "30 minutes")),
                 (incident, "Recovery verification", ("more than 200", "above 94%")),
                 ("appendix/templates.md", "Timeline", ("11:35",)),
-                ("appendix/templates.md", "Error budget policy", ("20%", "burn rate 2")),
+                ("appendix/templates.md", "Error budget policy", ("30 days", "5%", "3 days", "20%")),
             ),
         }
         for edition, checks in expected.items():

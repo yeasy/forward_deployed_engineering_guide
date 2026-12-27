@@ -87,7 +87,7 @@ The pilot ran from 2026-04-06 to 2026-04-19 in Suzhou local dates on rule versio
 
 G1–G4 and G7 use Suzhou records for the three agreed exception types with source `PILOT` and version `rules-0.3`. The report lists other sources, other versions, and missing versions separately. G5 and G6 cover all Suzhou exceptions in the pilot window. The script compares raw counts and rounds percentages only for display.
 
-If timing data or a reversal rate denominator is missing, or any agreed type has no reviews, the affected gate reports `INSUFFICIENT` and blocks writeback. An unknown lock status prevents G5 from passing. The report lists the order IDs for manual review and counts those cases as incomplete in G6. The other gates still run.
+If timing data or a reversal rate denominator is missing, or any agreed type has no reviews, the affected gate reports `INSUFFICIENT` and blocks writeback. The report lists orders for manual review if their lock status is unknown or the suggested action on a locked order is unclear. Any confirmed suggestion to move a locked order fails G5. Otherwise G5 reports `INSUFFICIENT` until those orders are checked. G6 still counts missing values in its original four fields. The other gates still run.
 
 G1 counts only 21 cases. `EV-0101` is confirmed in ERP but still shows `HOLD` in MES, so it is left out and added to the conflict list.
 

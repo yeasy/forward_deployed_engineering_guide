@@ -58,7 +58,7 @@ G5、G6 检查苏州窗口内的全部异常。缺少必要证据时，相关门
 | --- | --- |
 | `replan_id`、`event_id` | 重排编号、对应的异常消息编号 |
 | `suggestion_source`、`rule_version` | 建议来源（`MRP`、`PILOT`，`NONE` 表示没有建议）和规则版本 |
-| `suggested_action` | `MOVE` 移动订单，`HOLD_SLOT` 保留原排程 |
+| `suggested_action` | `MOVE` 移动订单，`HOLD_SLOT` 保留原排程。只有来源为 `NONE` 且无规则版本、决策和原因时才可留空。锁定订单的动作缺失或无效时，G5 不得通过，订单转人工核对 |
 | `decision` | 调度员的评审结果：`ACCEPTED` 原样采纳，`EDITED` 修改后使用，`REJECTED` 拒绝；空值表示没有评审 |
 | `reason` | 修改或拒绝的原因：`STALE_STOCK` 库存数据过期，`LOCKED_ORDER` 订单已锁定，`NO_REPAIR_ETA` 没有预计修复时间，`CUSTOMER_PRIORITY` 与客户优先级冲突 |
 | `confirmed_at_utc` | 调度员在 ERP 确认新排程的时间，UTC |

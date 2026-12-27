@@ -171,6 +171,40 @@ class GateTests(unittest.TestCase):
                     self.assertFalse(self.gate(report, "G6")["passed"])
                     self.assertIn("SO-0315", self.display(report))
 
+    def test_action_evidence_for_locked_orders(self):
+        for action, status in (("", "INSUFFICIENT"), ("?", "INSUFFICIENT"),
+                               ("HOLD_SLOT", "PASS")):
+            with self.subTest(action=action):
+                def edit(rows):
+                    for row in rows:
+                        if row["event_id"] in ("EV-0067", "EV-0073"):
+                            row["suggested_action"] = action
+                self.change("erp_replans.csv", edit)
+                report = baseline.build_report(self.data)
+                self.assertEqual(self.gate(report, "G5")["status"], status)
+                if status == "INSUFFICIENT":
+                    self.assertEqual(report["pilot"]["SZ"]["unknown_action_orders"],
+                                     ["SO-0315", "SO-0349"])
+                    self.assertIn("SO-0315, SO-0349", self.display(report))
+
+    def test_no_suggestion_is_distinct_from_a_missing_action(self):
+        def edit(rows):
+            for row in rows:
+                if row["event_id"] in ("EV-0067", "EV-0073"):
+                    row.update(suggestion_source="NONE", rule_version="", suggested_action="",
+                               decision="", reason="")
+        self.change("erp_replans.csv", edit)
+        report = baseline.build_report(self.data)
+        self.assertEqual(self.gate(report, "G5")["status"], "PASS")
+
+    def test_known_locked_move_still_fails_with_another_action_missing(self):
+        def edit(rows):
+            next(r for r in rows if r["event_id"] == "EV-0067")["suggested_action"] = ""
+        self.change("erp_replans.csv", edit)
+        report = baseline.build_report(self.data)
+        self.assertEqual(self.gate(report, "G5")["status"], "FAIL")
+        self.assertEqual(len(report["pilot"]["SZ"]["unknown_action_orders"]), 1)
+
     def display(self, report):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
@@ -410,12 +444,15 @@ class PublishedNumberTests(unittest.TestCase):
         field_figures = [
             *(group["exceptions"] for group in by_type.values()),
             before["ALL"]["exceptions"],
+            before["ALL"]["timed"],
             before["ALL"]["median_minutes"],
             before["ALL"]["accepted"],
             before["ALL"]["reviewed"],
             before["MTY"]["exceptions"],
             before["MTY"]["incomplete"],
+            before["SZ"]["timed"],
             before["SZ"]["median_minutes"],
+            after["SZ"]["timed"],
             after["SZ"]["median_minutes"],
             after["SZ"]["accepted"],
             after["SZ"]["reviewed"],
