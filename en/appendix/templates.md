@@ -153,7 +153,7 @@ The operations evidence package puts SLOs, alerts, incidents, costs, and evidenc
 | slo_id | `SLO-APPROVAL-QUALITY-001` |
 | User journey and related feature | Procurement approval recommendations, from generation until the approver completes the review |
 | Limits of the customer commitment | Internal quality target, not part of the contractual SLA |
-| SLI formula | Number of recommendations that pass review / number of high-value approval recommendations reviewed, grouped by `model_version`, `prompt_version`, and amount range. The generation success rate is a separate SLI |
+| SLI formula | Number of reviewed high-value approval recommendations that pass review / number of high-value approval recommendations reviewed, grouped by `model_version`, `prompt_version`, and amount range. The generation success rate is a separate SLI |
 | SLO and measurement window | At least 95% over a rolling 30-day window |
 | Data sources | Approval recommendation traces, manual review results, approval system status |
 | Exclusions | Samples from periods when the customer’s approval system was unavailable, and samples with missing human annotations that cannot be reviewed again |
@@ -163,7 +163,7 @@ The operations evidence package puts SLOs, alerts, incidents, costs, and evidenc
 | Alerts | `ApprovalRecommendationQualityDrop`, with the trigger conditions in [12.4.5](../12_operations/12.4_runbook.md), plus burn-rate alerts set as described in 12.2.2, with the rates lowered for a 95% target, such as paging at a 6-hour burn rate of 3 (15% failures) |
 | Runbook | `runbooks/approval-recommendation-quality.md` |
 | Reporting and review schedule | Report monthly to the business owner and the customer operations owner. Review early after a model switch, prompt change, change to approval policy or amount thresholds, or an incident of SEV-2 or higher severity |
-| Data handling | Traces and reviewed samples are `confidential` and used only for quality monitoring and incident review, never for training, as authorized by the customer data owner. Keep only de-identified inputs, evidence IDs, and handling results. Restrict access to the on-call FDE, the customer’s procurement operations lead, and platform SREs. FDE access ends on the day of handoff. Retain for 90 days or the period in the contract. The customer data owner is responsible for deletion |
+| Data handling | Traces and reviewed samples are `confidential` and used only for quality monitoring and incident review, never for training, as authorized by the customer data owner. Keep only de-identified inputs, evidence IDs, and handling results. Restrict access to the on-call FDE, the customer’s procurement operations lead, and platform SREs. FDE access ends on the day of handoff. Retain for 90 days from collection, or the period in the contract if it differs. The customer data owner is responsible for deletion. The deletion record goes in the evidence package |
 
 ### Incident Log Entry
 
